@@ -161,18 +161,28 @@
 
 ### 过程中撞到的既有问题（不是本次改动引入的）
 
+0. **原生 `<a>` 不吃 basePath**：Next 的 `basePath` 只作用于 `next/link`。
+   资料区卡片一开始写成 `<a href="/styles/atlas/">`，静态产物里就是
+   `/styles/atlas/`——站点嵌在 `/plugins/innate-site/` 子路径下时，点它会跳到**壳的根**。
+   改成 `next/link` 后产物里是 `/plugins/innate-site/styles/atlas/` ✓。
+   （首页原有的「默认版 / Eden 变体」两张卡也是同一个毛病，一并修了。）
 1. **本机 `innate-fe-cli` 二进制过期**（`~/.local/bin/innate-fe-cli`，10/31）——
    早于 iframe `buildCommand` 支持，于是 `prepare` 用默认的
    `pnpm --filter innate-site build`，在 repo root 跑 → 「No projects matched」→
    **静默跳过构建**。注册表那条 `PLUGIN_BASE_PATH=/plugins/innate-site pnpm build`
-   （在插件目录执行）才正确。新版 CLI 需要 bun，本机没装 bun。
+   （在插件目录执行）才正确。新版 CLI 需要 bun，本机原先没装 bun。
 2. **两份框架检出**：`plugins.registry.yaml` 的 `shell:` 指向
-   `../../framework/innate-fe/shells/webshell`，而跑着的壳来自
-   `../../base/innate-fe/shells/webshell` —— import 落点和实际服务的目录可能不是同一份。
-3. **`pnpm lint` 整体失败**：项目用 `typescript ^7`，typescript-eslint 还不支持 TS 7，
+   `../../framework/innate-fe/shells/webshell`，而实际跑着的壳来自
+   `../../base/innate-fe/shells/webshell` —— 其实 `framework/innate-fe` 是
+   `base/innate-fe` 的**软链**，物理上是同一份；但 workspace glob 两条都命中，
+   `pnpm --filter @innate/webshell exec vite` 会起**两个** vite（4020 / 4021）。
+   注意：`cli dev` 是 fail-fast 的，kill 掉其中一个会连带把整组服务拆掉。
+3. **`cli import` 写错目录**：它落到 `<repo>/shells/webshell/public/plugins/`，而不是
+   profile 的 `shell:` 指向的那份——`prepare` 才会用 profile 的 shell 解析。
+4. **`pnpm lint` 整体失败**：项目用 `typescript ^7`，typescript-eslint 还不支持 TS 7，
    eslint 直接报错退出（对未改动文件同样失败）。
-4. **本机 `pnpm install` 会卡住**（多 agent 并发 + pnpm store 状态），
-   本次验证用 npm 装依赖完成（脚本本身与包管理器无关）。
+5. **本机 `pnpm install` 会卡住**（多 agent 并发 + pnpm store 状态），
+   本次验证用 npm 装依赖完成（构建脚本本身与包管理器无关）。
 
 ## 六、本地验证基线
 

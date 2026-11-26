@@ -165,7 +165,7 @@ export default function DesignStylesHome() {
         <section className="border-b border-border/60">
           <div className="mx-auto max-w-[1360px] px-5 py-12 sm:px-8 sm:py-16">
             <Reveal className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {[
+              {([
                 {
                   href: "/default/",
                   eyebrow: "Default / 默认版",
@@ -184,12 +184,10 @@ export default function DesignStylesHome() {
                   title: "docs/styles/",
                   note: "设计风格图鉴的原文（design-styles.html）就在站内，31 款风格的样张与实测数字。",
                 },
-              ].map((item) => (
-                <a
+              ] as const).map((item) => (
+                <Link
                   key={item.href}
                   href={item.href}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                   className="lift group flex flex-col gap-2 rounded-xl border border-border/80 bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.025)]"
                 >
                   <span className="flex items-center justify-between">
@@ -200,7 +198,7 @@ export default function DesignStylesHome() {
                     {item.title}
                   </span>
                   <span className="prose-note text-[13px]">{item.note}</span>
-                </a>
+                </Link>
               ))}
             </Reveal>
           </div>
@@ -223,7 +221,7 @@ export default function DesignStylesHome() {
             </Reveal>
 
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {[
+              {([
                 {
                   href: "/styles/atlas/",
                   eyebrow: "Design / 设计",
@@ -254,9 +252,9 @@ export default function DesignStylesHome() {
                   title: "好价情报雷达",
                   note: "降价信息逐条验证：价格解析、时效、基线对比、风险标记。",
                 },
-              ].map((item) => (
+              ] as const).map((item) => (
                 <Reveal key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     className="lift group flex flex-col gap-2 rounded-xl border border-border/80 bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.025)]"
                   >
@@ -268,7 +266,7 @@ export default function DesignStylesHome() {
                       {item.title}
                     </span>
                     <span className="prose-note text-[13px]">{item.note}</span>
-                  </a>
+                  </Link>
                 </Reveal>
               ))}
             </div>
