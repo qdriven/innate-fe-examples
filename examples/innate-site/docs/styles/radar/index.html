@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计情报雷达 · 46 条</title>
+<style>
+  :root { --paper:#f7f5f0; --card:#fff; --line:#e9e3d6; --ink:#14171e; --soft:#7c7a72; --accent:#2f6f5e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--paper); color:var(--ink); font:15px/1.6 "PingFang SC","Hiragino Sans GB",system-ui,sans-serif; padding:32px 24px 64px; }
+  header { max-width:1400px; margin:0 auto 18px; }
+  h1 { font:400 clamp(24px,3vw,34px)/1.2 Georgia,"Songti SC",serif; }
+  .meta { color:var(--soft); font:12px/1.6 ui-monospace,Menlo,monospace; margin-top:6px; }
+  .bar { max-width:1400px; margin:0 auto 22px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .chip { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px; font:12px ui-monospace,Menlo,monospace; color:var(--ink); cursor:pointer; }
+  .chip:hover { border-color:var(--ink); }
+  .chip.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  input[type=search] { flex:1; min-width:220px; border:1px solid var(--line); border-radius:999px; padding:7px 16px; font:13px/1 sans-serif; background:var(--card); }
+  .wall { max-width:1400px; margin:0 auto; columns:4 260px; column-gap:16px; }
+  .card { break-inside:avoid; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:16px; display:flex; flex-direction:column; }
+  .card.hidden { display:none; }
+  .visual { display:block; position:relative; background:#efece5; }
+  .visual img { width:100%; display:block; }
+  .open { position:absolute; right:8px; top:8px; width:24px; height:24px; display:grid; place-items:center; background:rgba(20,23,30,.82); color:#fff; border-radius:999px; font-size:13px; opacity:0; transition:opacity .15s; }
+  .visual:hover .open { opacity:1; }
+  .nopic { display:grid; place-items:center; gap:4px; aspect-ratio:16/9; color:var(--soft); font-size:13px; padding:12px; text-align:center; }
+  .nopic span { font:10px ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
+  .card.broken .visual img { display:none; }
+  .card.broken .visual::after { content:"图挂了 · 点 ↗ 看原页"; display:grid; place-items:center; aspect-ratio:16/9; color:var(--soft); font-size:13px; }
+  figcaption { padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px; }
+  .row { display:flex; justify-content:space-between; gap:8px; font:10.5px ui-monospace,Menlo,monospace; color:var(--soft); letter-spacing:.06em; text-transform:uppercase; }
+  .title { font-size:14px; font-weight:600; line-height:1.45; color:var(--ink); text-decoration:none; }
+  .title:hover { text-decoration:underline; text-underline-offset:3px; }
+  .sum { font-size:12.5px; color:var(--soft); line-height:1.55; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .tag { font-size:10.5px; padding:2px 9px; color:var(--accent); border-color:var(--accent); cursor:pointer; }
+  footer { max-width:1400px; margin:28px auto 0; color:var(--soft); font-size:12.5px; }
+  code { font:11.5px ui-monospace,Menlo,monospace; background:#eee9dd; padding:2px 6px; border-radius:5px; }
+</style></head><body>
+<header>
+  <h1>设计情报雷达</h1>
+  <p class="meta">46 条 · 采集于 2026-11-17T00:22:28.506Z · 重新采集：<code>pnpm radar</code> · 无图条目补全页截图：<code>node scripts/design-shot.mjs</code></p>
+</header>
+<div class="bar">
+  <button class="chip src-chip on" data-src="all">全部</button>
+  <button class="chip src-chip" data-src="one-page-love">One Page Love · 单页画廊 (8)</button><button class="chip src-chip" data-src="recent-design">Recent (Godly) · 策展画廊 (7)</button><button class="chip src-chip" data-src="landingfolio">Landingfolio · 落地页画廊 (8)</button><button class="chip src-chip" data-src="awwwards">Awwwards · SOTD (8)</button><button class="chip src-chip" data-src="smashing">Smashing Magazine · 深度文章 (4)</button><button class="chip src-chip" data-src="css-tricks">CSS-Tricks · 实现文章 (5)</button><button class="chip src-chip" data-src="dev-to">dev.to · 社区实现 (3)</button><button class="chip src-chip" data-src="github">GitHub · 聚合仓库 (3)</button>
+  <input type="search" placeholder="搜标题 / 标签…（回车清筛选）">
+</div>
+<div class="wall" id="wall"><figure class="card" data-source="one-page-love" data-idx="0">
+        <a class="visual" href="https://onepagelove.com/wowww-studio" target="_blank" rel="noreferrer"><img loading="lazy" src="img/one-page-love-3bb8680907.png" alt="Website Inspiration: Wowww studio" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">One Page Love · 单页画廊</span><time>2026-11-13</time></div>
+          <a class="title" href="https://onepagelove.com/wowww-studio" target="_blank" rel="noreferrer">Website Inspiration: Wowww studio</a>
+          <p class="sum">The Wowww design studio website combines iridescent 3D lettering, particles and playful scroll-driven transformations, unique rotating testimonials, and fun contact mailbox all against a black canvas </p>
+          <div class="chips"><button class="chip tag" data-tag="3D">3D</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="one-page-love" data-idx="1">
+        <a class="visual" href="https://onepagelove.com/justin-schuler" target="_blank" rel="noreferrer"><img loading="lazy" src="img/one-page-love-cb45cfa02f.jpg" alt="Website Inspiration: Justin Schüler" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">One Page Love · 单页画廊</span><time>2026-11-12</time></div>
+          <a class="title" href="https://onepagelove.com/justin-schuler" target="_blank" rel="noreferrer">Website Inspiration: Justin Schüler</a>
+          <p class="sum">Justin is a designer and founder who runs Smalltribe, a branding studio, and Tribehouse, a creative community in Leipzig. The site uses a narrow editorial column, abundant white space, restrained sans</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="one-page-love" data-idx="2">
+        <a class="visual" href="https://onepagelove.com/clips" target="_blank" rel="noreferrer"><img loading="lazy" src="img/one-page-love-6981cc2cbe.jpg" alt="Website Inspiration: Clips" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">One Page Love · 单页画廊</span><time>2026-11-11</time></div>
+          <a class="title" href="https://onepagelove.com/clips" target="_blank" rel="noreferrer">Website Inspiration: Clips</a>
+          <p class="sum">Plastic Audio Clips turns songs into batches of vertical lyric and lip-sync videos, automatically cutting sections on the beat and synchronizing lyrics word by word. The dark, high-contrast landing pa</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="one-page-love" data-idx="3">
+        <a class="visual" href="https://onepagelove.com/ilnaz-khasanshin" target="_blank" rel="noreferrer"><img loading="lazy" src="img/one-page-love-f89deb02eb.jpg" alt="Website Inspiration: Ilnaz Khasanshin" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">One Page Love · 单页画廊</span><time>2026-11-10</time></div>
+          <a class="title" href="https://onepagelove.com/ilnaz-khasanshin" target="_blank" rel="noreferrer">Website Inspiration: Ilnaz Khasanshin</a>
+          <p class="sum">Ilnaz Khasanshin is a senior product designer, showcasing design systems, industrial design, web design and AI-generated artwork. The portfolio resembles an interactive retro television interface, com</p>
+          <div class="chips"><button class="chip tag" data-tag="复古">复古</button><button class="chip tag" data-tag="作品集">作品集</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="one-page-love" data-idx="4">
+        <a class="visual" href="https://onepagelove.com/la-coignardiere" target="_blank" rel="noreferrer"><img loading="lazy" src="img/one-page-love-0853196f32.jpg" alt="Website Inspiration: La Coignardière" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">One Page Love · 单页画廊</span><time>2026-11-09</time></div>
+          <a class="title" href="https://onepagelove.com/la-coignardiere" target="_blank" rel="noreferrer">Website Inspiration: La Coignardière</a>
+          <p class="sum">La Coignardière houses René Coignard&amp;#8217;s music archive, preserving and providing access to his musical organ recordings and compositions. The stark monochrome interface uses bold typography, thin </p>
+          <div class="chips"><button class="chip tag" data-tag="排版">排版</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="one-page-love" data-idx="5">
+        <a class="visual" href="https://onepagelove.com/oluwatobi-salawu" target="_blank" rel="noreferrer"><img loading="lazy" src="img/one-page-love-0ea5e88147.jpg" alt="Website Inspiration: Oluwatobi Salawu" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">One Page Love · 单页画廊</span><time>2026-11-08</time></div>
+          <a class="title" href="https://onepagelove.com/oluwatobi-salawu" target="_blank" rel="noreferrer">Website Inspiration: Oluwatobi Salawu</a>
+          <p class="sum">Oluwatobi Salawu is a full-stack engineer who built a portfolio to look and feel like his 10 year old self when he first started coding. Its centered single-column layout mixes playful handwritten ann</p>
+          <div class="chips"><button class="chip tag" data-tag="作品集">作品集</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="one-page-love" data-idx="6">
+        <a class="visual" href="https://onepagelove.com/tegra" target="_blank" rel="noreferrer"><img loading="lazy" src="img/one-page-love-d90144ab6e.jpg" alt="Website Inspiration: Tegra" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">One Page Love · 单页画廊</span><time>2026-11-07</time></div>
+          <a class="title" href="https://onepagelove.com/tegra" target="_blank" rel="noreferrer">Website Inspiration: Tegra</a>
+          <p class="sum">Tegra, a New York interior-construction company, has a website that uses a disciplined white layout, bold geometric branding, red accents and large construction photography to communicate strength, pr</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="one-page-love" data-idx="7">
+        <a class="visual" href="https://onepagelove.com/jungle" target="_blank" rel="noreferrer"><img loading="lazy" src="img/one-page-love-fc7307942c.jpg" alt="Website Inspiration: JUNGLE" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">One Page Love · 单页画廊</span><time>2026-11-06</time></div>
+          <a class="title" href="https://onepagelove.com/jungle" target="_blank" rel="noreferrer">Website Inspiration: JUNGLE</a>
+          <p class="sum">Jungle is an independent graphic design and art direction studio based in Neuchâtel, Switzerland. The playful portfolio resembles a factory conveyor belt, using raw interface controls, horizontal thum</p>
+          <div class="chips"><button class="chip tag" data-tag="作品集">作品集</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="recent-design" data-idx="8">
+        <a class="visual" href="https://recent.design/i/f6w6klo-grokbot-on-the-sphere" target="_blank" rel="noreferrer"><img loading="lazy" src="img/recent-design-c14c9e7ffd.png" alt="GrokBot on The Sphere — Recent" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Recent (Godly) · 策展画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://recent.design/i/f6w6klo-grokbot-on-the-sphere" target="_blank" rel="noreferrer">GrokBot on The Sphere — Recent</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="recent-design" data-idx="9">
+        <a class="visual" href="https://recent.design/i/yxjp23s-allo-variable-font" target="_blank" rel="noreferrer"><img loading="lazy" src="img/recent-design-8ceacd022c.png" alt="Allo Variable Font — Recent" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Recent (Godly) · 策展画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://recent.design/i/yxjp23s-allo-variable-font" target="_blank" rel="noreferrer">Allo Variable Font — Recent</a>
+          
+          <div class="chips"><button class="chip tag" data-tag="排版">排版</button><button class="chip tag" data-tag="字体">字体</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="recent-design" data-idx="10">
+        <a class="visual" href="https://recent.design/i/c5eums8-crayon-textured-app-icons" target="_blank" rel="noreferrer"><img loading="lazy" src="img/recent-design-f2970eb895.png" alt="Textured App Icons — Recent" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Recent (Godly) · 策展画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://recent.design/i/c5eums8-crayon-textured-app-icons" target="_blank" rel="noreferrer">Textured App Icons — Recent</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="recent-design" data-idx="11">
+        <a class="visual" href="https://recent.design/i/n8vaetb-joby-sans-custom-typeface" target="_blank" rel="noreferrer"><img loading="lazy" src="img/recent-design-9a4f0a2395.png" alt="Joby Sans — Recent" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Recent (Godly) · 策展画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://recent.design/i/n8vaetb-joby-sans-custom-typeface" target="_blank" rel="noreferrer">Joby Sans — Recent</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="recent-design" data-idx="12">
+        <a class="visual" href="https://recent.design/i/e4nb43w-graphic-ticket-rolls" target="_blank" rel="noreferrer"><img loading="lazy" src="img/recent-design-a33e4fe49c.png" alt="Graphic Ticket Rolls — Recent" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Recent (Godly) · 策展画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://recent.design/i/e4nb43w-graphic-ticket-rolls" target="_blank" rel="noreferrer">Graphic Ticket Rolls — Recent</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="recent-design" data-idx="13">
+        <a class="visual" href="https://recent.design/i/1xh94om-geometric-logo-mark-animation" target="_blank" rel="noreferrer"><img loading="lazy" src="img/recent-design-737beeccec.png" alt="Geometric Logo Animation — Recent" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Recent (Godly) · 策展画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://recent.design/i/1xh94om-geometric-logo-mark-animation" target="_blank" rel="noreferrer">Geometric Logo Animation — Recent</a>
+          
+          <div class="chips"><button class="chip tag" data-tag="动效">动效</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="recent-design" data-idx="14">
+        <a class="visual" href="https://recent.design/i/01nuhob-prefer-taste-quiz" target="_blank" rel="noreferrer"><img loading="lazy" src="img/recent-design-114503d9db.png" alt="Prefer Taste Quiz — Recent" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Recent (Godly) · 策展画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://recent.design/i/01nuhob-prefer-taste-quiz" target="_blank" rel="noreferrer">Prefer Taste Quiz — Recent</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="landingfolio" data-idx="15">
+        <a class="visual" href="https://landingfolio.com/" target="_blank" rel="noreferrer"><img loading="lazy" src="img/landingfolio-166b70dbab.jpg" alt="RingOtter" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Landingfolio · 落地页画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://landingfolio.com/" target="_blank" rel="noreferrer">RingOtter</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="landingfolio" data-idx="16">
+        <a class="visual" href="https://landingfolio.com/" target="_blank" rel="noreferrer"><img loading="lazy" src="img/landingfolio-49c0a3a871.jpg" alt="clankerinbox" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Landingfolio · 落地页画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://landingfolio.com/" target="_blank" rel="noreferrer">clankerinbox</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="landingfolio" data-idx="17">
+        <a class="visual" href="https://landingfolio.com/" target="_blank" rel="noreferrer"><img loading="lazy" src="img/landingfolio-3db737a9b7.jpg" alt="Loaf" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Landingfolio · 落地页画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://landingfolio.com/" target="_blank" rel="noreferrer">Loaf</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="landingfolio" data-idx="18">
+        <a class="visual" href="https://landingfolio.com/" target="_blank" rel="noreferrer"><img loading="lazy" src="img/landingfolio-7bd986f590.jpg" alt="Highseat" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Landingfolio · 落地页画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://landingfolio.com/" target="_blank" rel="noreferrer">Highseat</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="landingfolio" data-idx="19">
+        <a class="visual" href="https://landingfolio.com/" target="_blank" rel="noreferrer"><img loading="lazy" src="img/landingfolio-d7bf64b6d9.jpg" alt="FinalLap" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Landingfolio · 落地页画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://landingfolio.com/" target="_blank" rel="noreferrer">FinalLap</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="landingfolio" data-idx="20">
+        <a class="visual" href="https://landingfolio.com/" target="_blank" rel="noreferrer"><img loading="lazy" src="img/landingfolio-e37ec1ca64.jpg" alt="ProIntro" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Landingfolio · 落地页画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://landingfolio.com/" target="_blank" rel="noreferrer">ProIntro</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="landingfolio" data-idx="21">
+        <a class="visual" href="https://landingfolio.com/" target="_blank" rel="noreferrer"><img loading="lazy" src="img/landingfolio-d5fd4a2396.jpg" alt="Juicy" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Landingfolio · 落地页画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://landingfolio.com/" target="_blank" rel="noreferrer">Juicy</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="landingfolio" data-idx="22">
+        <a class="visual" href="https://landingfolio.com/" target="_blank" rel="noreferrer"><img loading="lazy" src="img/landingfolio-cb3799c5af.jpg" alt="Lindy" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Landingfolio · 落地页画廊</span><time>本轮抓取</time></div>
+          <a class="title" href="https://landingfolio.com/" target="_blank" rel="noreferrer">Lindy</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="awwwards" data-idx="23">
+        <a class="visual" href="https://www.awwwards.com/sites/the-sugar-coated-cult" target="_blank" rel="noreferrer"><img loading="lazy" src="img/awwwards-b5f68ddfd9.jpg" alt="The Sugar Coated Cult" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Awwwards · SOTD</span><time>本轮抓取</time></div>
+          <a class="title" href="https://www.awwwards.com/sites/the-sugar-coated-cult" target="_blank" rel="noreferrer">The Sugar Coated Cult</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="awwwards" data-idx="24">
+        <a class="visual" href="https://www.awwwards.com/sites/mg-museum-of-curiosities" target="_blank" rel="noreferrer"><img loading="lazy" src="img/awwwards-123e2e0165.png" alt="MG - MUSEUM OF CURIOSITIES" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Awwwards · SOTD</span><time>本轮抓取</time></div>
+          <a class="title" href="https://www.awwwards.com/sites/mg-museum-of-curiosities" target="_blank" rel="noreferrer">MG - MUSEUM OF CURIOSITIES</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="awwwards" data-idx="25">
+        <a class="visual" href="https://www.awwwards.com/sites/house-of-giants" target="_blank" rel="noreferrer"><img loading="lazy" src="img/awwwards-0b8dc58d65.jpg" alt="House of Giants" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Awwwards · SOTD</span><time>本轮抓取</time></div>
+          <a class="title" href="https://www.awwwards.com/sites/house-of-giants" target="_blank" rel="noreferrer">House of Giants</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="awwwards" data-idx="26">
+        <a class="visual" href="https://www.awwwards.com/sites/the-moral-catch" target="_blank" rel="noreferrer"><img loading="lazy" src="img/awwwards-3f3e78df95.jpg" alt="The Moral Catch" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Awwwards · SOTD</span><time>本轮抓取</time></div>
+          <a class="title" href="https://www.awwwards.com/sites/the-moral-catch" target="_blank" rel="noreferrer">The Moral Catch</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="awwwards" data-idx="27">
+        <a class="visual" href="https://www.awwwards.com/sites/department-of-emotions" target="_blank" rel="noreferrer"><img loading="lazy" src="img/awwwards-70a55d3933.png" alt="Department of Emotions" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Awwwards · SOTD</span><time>本轮抓取</time></div>
+          <a class="title" href="https://www.awwwards.com/sites/department-of-emotions" target="_blank" rel="noreferrer">Department of Emotions</a>
+          
+          <div class="chips"><button class="chip tag" data-tag="动效">动效</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="awwwards" data-idx="28">
+        <a class="visual" href="https://www.awwwards.com/sites/the-contenders" target="_blank" rel="noreferrer"><img loading="lazy" src="img/awwwards-5dce610096.png" alt="The Contenders" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Awwwards · SOTD</span><time>本轮抓取</time></div>
+          <a class="title" href="https://www.awwwards.com/sites/the-contenders" target="_blank" rel="noreferrer">The Contenders</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="awwwards" data-idx="29">
+        <a class="visual" href="https://www.awwwards.com/sites/the-aviator" target="_blank" rel="noreferrer"><img loading="lazy" src="img/awwwards-0048a6210c.jpg" alt="The Aviator" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Awwwards · SOTD</span><time>本轮抓取</time></div>
+          <a class="title" href="https://www.awwwards.com/sites/the-aviator" target="_blank" rel="noreferrer">The Aviator</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="awwwards" data-idx="30">
+        <a class="visual" href="https://www.awwwards.com/sites/the-rechabite" target="_blank" rel="noreferrer"><img loading="lazy" src="img/awwwards-7486d6bbd0.png" alt="The Rechabite" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Awwwards · SOTD</span><time>本轮抓取</time></div>
+          <a class="title" href="https://www.awwwards.com/sites/the-rechabite" target="_blank" rel="noreferrer">The Rechabite</a>
+          
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="smashing" data-idx="31">
+        <a class="visual" href="https://smashingmagazine.com/2026/11/ux-insiders-community-in-house-ux-people/" target="_blank" rel="noreferrer"><img loading="lazy" src="shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png" alt="A New Community For In-House UX People" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Smashing Magazine · 深度文章</span><time>2026-11-06</time></div>
+          <a class="title" href="https://smashingmagazine.com/2026/11/ux-insiders-community-in-house-ux-people/" target="_blank" rel="noreferrer">A New Community For In-House UX People</a>
+          <p class="sum">We’ve been working on something new! We’ve teamed up for a **new small community** for people doing UX-inside organizations &amp;mdash; with weekly calls and a shared library of the business cases, templa</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="smashing" data-idx="32">
+        <a class="visual" href="https://smashingmagazine.com/2026/11/modern-css-might-make-your-front-end-more-complex/" target="_blank" rel="noreferrer"><img loading="lazy" src="shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png" alt="Modern CSS Might Make Your Front-End More Complex" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Smashing Magazine · 深度文章</span><time>2026-11-03</time></div>
+          <a class="title" href="https://smashingmagazine.com/2026/11/modern-css-might-make-your-front-end-more-complex/" target="_blank" rel="noreferrer">Modern CSS Might Make Your Front-End More Complex</a>
+          <p class="sum">Replacing JavaScript with a modern CSS feature can simplify a piece of code while making the wider application harder to reason about. Gabriel Shoyombo explores what happens when logic is split betwee</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="smashing" data-idx="33">
+        <a class="visual" href="https://smashingmagazine.com/2026/10/desktop-wallpaper-calendars-november-2026/" target="_blank" rel="noreferrer"><img loading="lazy" src="shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png" alt="A Spark Of Color In November’s Gray (2026 Wallpapers Edition)" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Smashing Magazine · 深度文章</span><time>2026-10-31</time></div>
+          <a class="title" href="https://smashingmagazine.com/2026/10/desktop-wallpaper-calendars-november-2026/" target="_blank" rel="noreferrer">A Spark Of Color In November’s Gray (2026 Wallpapers Edition)</a>
+          <p class="sum">Let’s kick of November with a new collection of desktop wallpapers! Designed by creatives from across the globe, the wallpapers come in a variety of screen resolutions and can be downloaded for free. </p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="smashing" data-idx="34">
+        <a class="visual" href="https://smashingmagazine.com/2026/10/embracing-playful-imperfection-css-random-function/" target="_blank" rel="noreferrer"><img loading="lazy" src="shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png" alt="Embracing Playful Imperfection With The CSS `random()` Function" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">Smashing Magazine · 深度文章</span><time>2026-10-20</time></div>
+          <a class="title" href="https://smashingmagazine.com/2026/10/embracing-playful-imperfection-css-random-function/" target="_blank" rel="noreferrer">Embracing Playful Imperfection With The CSS `random()` Function</a>
+          <p class="sum">Design systems thrive on consistency, so where does randomness fit in? Through playful demos of organic typography, bouncing letters, and splayed cards, Brecht De Ruyte shows how the new CSS `random()</p>
+          <div class="chips"><button class="chip tag" data-tag="排版">排版</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="css-tricks" data-idx="35">
+        <a class="visual" href="https://css-tricks.com/staggering-scroll-driven-animations-with-animation-range-start/" target="_blank" rel="noreferrer"><div class="nopic">无图 · 可用 design-shot 补<span>css-tricks</span></div><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">CSS-Tricks · 实现文章</span><time>2026-11-16</time></div>
+          <a class="title" href="https://css-tricks.com/staggering-scroll-driven-animations-with-animation-range-start/" target="_blank" rel="noreferrer">Staggering Scroll-Driven Animations with animation-range-start</a>
+          <p class="sum">Imagine a CSS karaoke machine that displays a ball bouncing on text that incrementally highlights, based on progress through via speech recognition and running that kind of animation as a single predi</p>
+          <div class="chips"><button class="chip tag" data-tag="动效">动效</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="css-tricks" data-idx="36">
+        <a class="visual" href="https://css-tricks.com/css-using-declarations-just-once/" target="_blank" rel="noreferrer"><div class="nopic">无图 · 可用 design-shot 补<span>css-tricks</span></div><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">CSS-Tricks · 实现文章</span><time>2026-11-10</time></div>
+          <a class="title" href="https://css-tricks.com/css-using-declarations-just-once/" target="_blank" rel="noreferrer">CSS Optimization: Is Using Declarations Just Once (UDJO) Still Effective Today?</a>
+          <p class="sum">Is the technique inspired by the DRY principle by identifying and reducing (if not eliminating) CSS declaration repetition still a relevant optimization strategy? CSS Optimization: Is Using Declaratio</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="css-tricks" data-idx="37">
+        <a class="visual" href="https://css-tricks.com/css-tricks-version-20/" target="_blank" rel="noreferrer"><div class="nopic">无图 · 可用 design-shot 补<span>css-tricks</span></div><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">CSS-Tricks · 实现文章</span><time>2026-11-09</time></div>
+          <a class="title" href="https://css-tricks.com/css-tricks-version-20/" target="_blank" rel="noreferrer">CSS-Tricks, Version 20</a>
+          <p class="sum">Things look a little different around here? I hope so because we just pushed a site redesign! Here's everything new with the 20th(!!) version of CSS-Tricks. CSS-Tricks, Version 20 originally handwritt</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="css-tricks" data-idx="38">
+        <a class="visual" href="https://css-tricks.com/css-tricks-redesign-preview/" target="_blank" rel="noreferrer"><div class="nopic">无图 · 可用 design-shot 补<span>css-tricks</span></div><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">CSS-Tricks · 实现文章</span><time>2026-11-06</time></div>
+          <a class="title" href="https://css-tricks.com/css-tricks-redesign-preview/" target="_blank" rel="noreferrer">RSS Club: CSS-Tricks Redesign Preview</a>
+          <p class="sum">Hey you wonderful RSS subscribers! We just soft-pushed a site redesign and wanted to give ya'll the first heads-up. A full write-up is coming but here are the high-level details. RSS Club: CSS-Tricks </p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="css-tricks" data-idx="39">
+        <a class="visual" href="https://css-tricks.com/taming-typography-modern-css-reset/" target="_blank" rel="noreferrer"><div class="nopic">无图 · 可用 design-shot 补<span>css-tricks</span></div><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">CSS-Tricks · 实现文章</span><time>2026-11-05</time></div>
+          <a class="title" href="https://css-tricks.com/taming-typography-modern-css-reset/" target="_blank" rel="noreferrer">Taming Typography: Building a Modern CSS Reset</a>
+          <p class="sum">Stu created tidy-typography.css: a style reset for taming typography with modern CSS features for everything from fluid typography and vertical rhythm, to hyphens and variable fonts. Taming Typography</p>
+          <div class="chips"><button class="chip tag" data-tag="排版">排版</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="dev-to" data-idx="40">
+        <a class="visual" href="https://dev.to/akhourianmolkumar/are-you-a-css-developer-or-a-css-expert-9-tests-i-failed-styling-a-12400-line-photo-editor-161p" target="_blank" rel="noreferrer"><img loading="lazy" src="img/dev-to-83e9585ac9.png" alt="Are You a CSS Developer or a CSS Expert? 9 Tests I Failed Styling a 12,400-Line Photo Editor" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">dev.to · 社区实现</span><time>2026-11-15</time></div>
+          <a class="title" href="https://dev.to/akhourianmolkumar/are-you-a-css-developer-or-a-css-expert-9-tests-i-failed-styling-a-12400-line-photo-editor-161p" target="_blank" rel="noreferrer">Are You a CSS Developer or a CSS Expert? 9 Tests I Failed Styling a 12,400-Line Photo Editor</a>
+          <p class="sum">Most developers can make a button blue, centre a div and copy a flexbox cheat sheet.  CSS experts...</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="dev-to" data-idx="41">
+        <a class="visual" href="https://dev.to/dday9/css-only-offcanvas-with-native-html-1jee" target="_blank" rel="noreferrer"><div class="nopic">无图 · 可用 design-shot 补<span>dev-to</span></div><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">dev.to · 社区实现</span><time>2026-11-16</time></div>
+          <a class="title" href="https://dev.to/dday9/css-only-offcanvas-with-native-html-1jee" target="_blank" rel="noreferrer">CSS-only Offcanvas with Native HTML</a>
+          <p class="sum">I previously wrote an article on my rewrite of PicoCSS. One of the components that I introduced in...</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="dev-to" data-idx="42">
+        <a class="visual" href="https://dev.to/cascadedev/how-modern-css-anchor-positioning-replaces-popperjs-zero-javascript-4671" target="_blank" rel="noreferrer"><img loading="lazy" src="img/dev-to-a984833ec4.png" alt="How Modern CSS Anchor Positioning Replaces Popper.js (Zero JavaScript)" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">dev.to · 社区实现</span><time>2026-11-16</time></div>
+          <a class="title" href="https://dev.to/cascadedev/how-modern-css-anchor-positioning-replaces-popperjs-zero-javascript-4671" target="_blank" rel="noreferrer">How Modern CSS Anchor Positioning Replaces Popper.js (Zero JavaScript)</a>
+          <p class="sum">For years, whenever you needed a tooltip or dropdown that dynamically stays attached to a button and...</p>
+          <div class="chips"></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="github" data-idx="43">
+        <a class="visual" href="https://github.com/FNX-Labs-1971/lafabulosa-moratalaz" target="_blank" rel="noreferrer"><div class="nopic">图没拿到<span>github</span></div><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">GitHub · 聚合仓库</span><time>2026-11-16</time></div>
+          <a class="title" href="https://github.com/FNX-Labs-1971/lafabulosa-moratalaz" target="_blank" rel="noreferrer">FNX-Labs-1971/lafabulosa-moratalaz · ★0</a>
+          <p class="sum">Landing de La Fabulosa, cafetería ficticia en Moratalaz (proyecto de portfolio)</p>
+          <div class="chips"><button class="chip tag" data-tag="作品集">作品集</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="github" data-idx="44">
+        <a class="visual" href="https://github.com/jsanhuezamolina-ai/web_superc" target="_blank" rel="noreferrer"><img loading="lazy" src="img/github-316d30803e.jpg" alt="jsanhuezamolina-ai/web_superc · ★0" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">GitHub · 聚合仓库</span><time>2026-11-16</time></div>
+          <a class="title" href="https://github.com/jsanhuezamolina-ai/web_superc" target="_blank" rel="noreferrer">jsanhuezamolina-ai/web_superc · ★0</a>
+          <p class="sum">Landing 3D de producto (vitamina C) con despiece por scroll: modelo y animación en Blender, scrollytelling en canvas, visor 3D, WhatsApp y cookies conforme a la ley chilena.</p>
+          <div class="chips"><button class="chip tag" data-tag="3D">3D</button></div>
+        </figcaption>
+      </figure>
+<figure class="card" data-source="github" data-idx="45">
+        <a class="visual" href="https://github.com/MaxiPerlo15/design-honex" target="_blank" rel="noreferrer"><img loading="lazy" src="img/github-8194427eff.jpg" alt="MaxiPerlo15/design-honex · ★0" onerror="this.closest('.card').classList.add('broken')"><span class="open">↗</span></a>
+        <figcaption>
+          <div class="row"><span class="src">GitHub · 聚合仓库</span><time>2026-11-16</time></div>
+          <a class="title" href="https://github.com/MaxiPerlo15/design-honex" target="_blank" rel="noreferrer">MaxiPerlo15/design-honex · ★0</a>
+          <p class="sum">Landing de Design Honex: branding, diseño gráfico y contenido para redes, portfolio y diagnóstico interactivo con contacto por WhatsApp.</p>
+          <div class="chips"><button class="chip tag" data-tag="作品集">作品集</button></div>
+        </figcaption>
+      </figure></div>
+<footer>
+  点图跳原页 · 标签来自标题自动识别 · 这个页面是纯静态离线文件，随仓库走。<br>
+  方法与源清单见 <code>docs/styles/README.md</code> 第五节。
+</footer>
+<script>
+  let src = "all", q = "";
+  const apply = () => {
+    document.querySelectorAll(".card").forEach((c) => {
+      const i = +c.dataset.idx, item = window.__items[i];
+      const okSrc = src === "all" || c.dataset.source === src;
+      const hay = (item.title + " " + (item.tags || []).join(" ")).toLowerCase();
+      const okQ = !q || hay.includes(q);
+      c.classList.toggle("hidden", !(okSrc && okQ));
+    });
+  };
+  document.querySelectorAll(".src-chip").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".src-chip").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on"); src = b.dataset.src; apply();
+  }));
+  document.querySelectorAll(".tag").forEach((b) => b.addEventListener("click", () => {
+    const input = document.querySelector("input[type=search]");
+    input.value = b.dataset.tag; q = b.dataset.tag.toLowerCase(); apply();
+  }));
+  document.querySelector("input[type=search]").addEventListener("input", (e) => {
+    q = e.target.value.trim().toLowerCase(); apply();
+  });
+  window.__items = [{"title":"Website Inspiration: Wowww studio","url":"https://onepagelove.com/wowww-studio","date":"2026-11-13T10:52:49.000Z","image":"https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/wowww.art_.png","summary":"The Wowww design studio website combines iridescent 3D lettering, particles and playful scroll-driven transformations, unique rotating testimonials, and fun contact mailbox all against a black canvas ","source":"one-page-love","sourceLabel":"One Page Love · 单页画廊","imageFile":"img/one-page-love-3bb8680907.png","tags":["3D"]},{"title":"Website Inspiration: Justin Schüler","url":"https://onepagelove.com/justin-schuler","date":"2026-11-12T11:48:14.000Z","image":"https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-justin-schueler-1794321231950-desktop.jpg","summary":"Justin is a designer and founder who runs Smalltribe, a branding studio, and Tribehouse, a creative community in Leipzig. The site uses a narrow editorial column, abundant white space, restrained sans","source":"one-page-love","sourceLabel":"One Page Love · 单页画廊","imageFile":"img/one-page-love-cb45cfa02f.jpg","tags":[]},{"title":"Website Inspiration: Clips","url":"https://onepagelove.com/clips","date":"2026-11-11T10:25:33.000Z","image":"https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-clips-c2b7-1794319289435-desktop.jpg","summary":"Plastic Audio Clips turns songs into batches of vertical lyric and lip-sync videos, automatically cutting sections on the beat and synchronizing lyrics word by word. The dark, high-contrast landing pa","source":"one-page-love","sourceLabel":"One Page Love · 单页画廊","imageFile":"img/one-page-love-6981cc2cbe.jpg","tags":[]},{"title":"Website Inspiration: Ilnaz Khasanshin","url":"https://onepagelove.com/ilnaz-khasanshin","date":"2026-11-10T10:57:41.000Z","image":"https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-ilnaz-khasanshin-1794041202692-desktop.jpg","summary":"Ilnaz Khasanshin is a senior product designer, showcasing design systems, industrial design, web design and AI-generated artwork. The portfolio resembles an interactive retro television interface, com","source":"one-page-love","sourceLabel":"One Page Love · 单页画廊","imageFile":"img/one-page-love-f89deb02eb.jpg","tags":["复古","作品集"]},{"title":"Website Inspiration: La Coignardière","url":"https://onepagelove.com/la-coignardiere","date":"2026-11-09T11:48:45.000Z","image":"https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-la-coignardiere-1793986315636-desktop.jpg","summary":"La Coignardière houses René Coignard&#8217;s music archive, preserving and providing access to his musical organ recordings and compositions. The stark monochrome interface uses bold typography, thin ","source":"one-page-love","sourceLabel":"One Page Love · 单页画廊","imageFile":"img/one-page-love-0853196f32.jpg","tags":["排版"]},{"title":"Website Inspiration: Oluwatobi Salawu","url":"https://onepagelove.com/oluwatobi-salawu","date":"2026-11-08T11:50:24.000Z","image":"https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-oluwatobi-salawu-1793810183735-desktop.jpg","summary":"Oluwatobi Salawu is a full-stack engineer who built a portfolio to look and feel like his 10 year old self when he first started coding. Its centered single-column layout mixes playful handwritten ann","source":"one-page-love","sourceLabel":"One Page Love · 单页画廊","imageFile":"img/one-page-love-0ea5e88147.jpg","tags":["作品集"]},{"title":"Website Inspiration: Tegra","url":"https://onepagelove.com/tegra","date":"2026-11-07T08:31:47.000Z","image":"https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-tegra-1793808856344-desktop.jpg","summary":"Tegra, a New York interior-construction company, has a website that uses a disciplined white layout, bold geometric branding, red accents and large construction photography to communicate strength, pr","source":"one-page-love","sourceLabel":"One Page Love · 单页画廊","imageFile":"img/one-page-love-d90144ab6e.jpg","tags":[]},{"title":"Website Inspiration: JUNGLE","url":"https://onepagelove.com/jungle","date":"2026-11-06T11:09:41.000Z","image":"https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-jungle-1793803469928-desktop.jpg","summary":"Jungle is an independent graphic design and art direction studio based in Neuchâtel, Switzerland. The playful portfolio resembles a factory conveyor belt, using raw interface controls, horizontal thum","source":"one-page-love","sourceLabel":"One Page Love · 单页画廊","imageFile":"img/one-page-love-fc7307942c.jpg","tags":["作品集"]},{"source":"recent-design","sourceLabel":"Recent (Godly) · 策展画廊","title":"GrokBot on The Sphere — Recent","url":"https://recent.design/i/f6w6klo-grokbot-on-the-sphere","image":"https://cdn.recent.design/posts/f6w6klo/og/740c3d132a2435f6829c29a319352153c0705738c49e5a98b00b4da6d036e174.png","imageFile":"img/recent-design-c14c9e7ffd.png","tags":[]},{"source":"recent-design","sourceLabel":"Recent (Godly) · 策展画廊","title":"Allo Variable Font — Recent","url":"https://recent.design/i/yxjp23s-allo-variable-font","image":"https://cdn.recent.design/posts/yxjp23s/og/e8919a0d16cefde0a2173792846f6cf3647f40767a0d9053af1e3e09524d55e7.png","imageFile":"img/recent-design-8ceacd022c.png","tags":["排版","字体"]},{"source":"recent-design","sourceLabel":"Recent (Godly) · 策展画廊","title":"Textured App Icons — Recent","url":"https://recent.design/i/c5eums8-crayon-textured-app-icons","image":"https://cdn.recent.design/posts/c5eums8/og/670c01d9c710c0da0e3087f70110b991095846ef4302b9859532bb33eee11c92.png","imageFile":"img/recent-design-f2970eb895.png","tags":[]},{"source":"recent-design","sourceLabel":"Recent (Godly) · 策展画廊","title":"Joby Sans — Recent","url":"https://recent.design/i/n8vaetb-joby-sans-custom-typeface","image":"https://cdn.recent.design/posts/n8vaetb/og/bac9e070497d7a8d2bb8fc33cd7d874881dc4b3a0d4671be49c321cf27a89f72.png","imageFile":"img/recent-design-9a4f0a2395.png","tags":[]},{"source":"recent-design","sourceLabel":"Recent (Godly) · 策展画廊","title":"Graphic Ticket Rolls — Recent","url":"https://recent.design/i/e4nb43w-graphic-ticket-rolls","image":"https://cdn.recent.design/posts/e4nb43w/og/267825a2cd1720a56d5cecd36d2b92b30b3ba06a01d6a406a448a0e69f7cabef.png","imageFile":"img/recent-design-a33e4fe49c.png","tags":[]},{"source":"recent-design","sourceLabel":"Recent (Godly) · 策展画廊","title":"Geometric Logo Animation — Recent","url":"https://recent.design/i/1xh94om-geometric-logo-mark-animation","image":"https://cdn.recent.design/posts/1xh94om/og/71257d6e693fa5b7f3fdbcfd8487ec35e5af827ccb0e56986679dde5ff499a4f.png","imageFile":"img/recent-design-737beeccec.png","tags":["动效"]},{"source":"recent-design","sourceLabel":"Recent (Godly) · 策展画廊","title":"Prefer Taste Quiz — Recent","url":"https://recent.design/i/01nuhob-prefer-taste-quiz","image":"https://cdn.recent.design/posts/01nuhob/og/e4afe1ebb897e214bc1c88dda32c6db8be3a1f1a2c8fa9f198a68aba724db942.png","imageFile":"img/recent-design-114503d9db.png","tags":[]},{"source":"landingfolio","sourceLabel":"Landingfolio · 落地页画廊","title":"RingOtter","url":"https://landingfolio.com/","image":"https://landingfoliocom.imgix.net/inspiration/1794796739585-your-business-numbers-one-phone-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800","imageFile":"img/landingfolio-166b70dbab.jpg","tags":[]},{"source":"landingfolio","sourceLabel":"Landingfolio · 落地页画廊","title":"clankerinbox","url":"https://landingfolio.com/","image":"https://landingfoliocom.imgix.net/inspiration/1794384165105-clankerinbox-safe-email-for-any-coding-agent-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800","imageFile":"img/landingfolio-49c0a3a871.jpg","tags":[]},{"source":"landingfolio","sourceLabel":"Landingfolio · 落地页画廊","title":"Loaf","url":"https://landingfolio.com/","image":"https://landingfoliocom.imgix.net/inspiration/1794449851594-loaf-free-baby-tracker-for-newborns-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800","imageFile":"img/landingfolio-3db737a9b7.jpg","tags":[]},{"source":"landingfolio","sourceLabel":"Landingfolio · 落地页画廊","title":"Highseat","url":"https://landingfolio.com/","image":"https://landingfoliocom.imgix.net/inspiration/1794384170852-highseat-see-which-traffic-makes-money-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800","imageFile":"img/landingfolio-7bd986f590.jpg","tags":[]},{"source":"landingfolio","sourceLabel":"Landingfolio · 落地页画廊","title":"FinalLap","url":"https://landingfolio.com/","image":"https://landingfoliocom.imgix.net/inspiration/1793921882613-finallap-the-weekly-online-car-auction-event-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800","imageFile":"img/landingfolio-d7bf64b6d9.jpg","tags":[]},{"source":"landingfolio","sourceLabel":"Landingfolio · 落地页画廊","title":"ProIntro","url":"https://landingfolio.com/","image":"https://landingfoliocom.imgix.net/inspiration/1792636425599-free-digital-business-card-no-app-required-prointro-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800","imageFile":"img/landingfolio-e37ec1ca64.jpg","tags":[]},{"source":"landingfolio","sourceLabel":"Landingfolio · 落地页画廊","title":"Juicy","url":"https://landingfolio.com/","image":"https://landingfoliocom.imgix.net/inspiration/1792550572309-juicy-custom-mac-battery-alerts-health-monitoring-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800","imageFile":"img/landingfolio-d5fd4a2396.jpg","tags":[]},{"source":"landingfolio","sourceLabel":"Landingfolio · 落地页画廊","title":"Lindy","url":"https://landingfolio.com/","image":"https://landingfoliocom.imgix.net/inspiration/1792463023698-lindy-the-ai-teammate-that-lets-you-do-more-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800","imageFile":"img/landingfolio-cb3799c5af.jpg","tags":[]},{"source":"awwwards","sourceLabel":"Awwwards · SOTD","title":"The Sugar Coated Cult","url":"https://www.awwwards.com/sites/the-sugar-coated-cult","image":"https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae34a9606192696748647.jpg","imageFile":"img/awwwards-b5f68ddfd9.jpg","tags":[]},{"source":"awwwards","sourceLabel":"Awwwards · SOTD","title":"MG - MUSEUM OF CURIOSITIES","url":"https://www.awwwards.com/sites/mg-museum-of-curiosities","image":"https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae1f5d8983a9895047341.png","imageFile":"img/awwwards-123e2e0165.png","tags":[]},{"source":"awwwards","sourceLabel":"Awwwards · SOTD","title":"House of Giants","url":"https://www.awwwards.com/sites/house-of-giants","image":"https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae221938e032563497020.jpg","imageFile":"img/awwwards-0b8dc58d65.jpg","tags":[]},{"source":"awwwards","sourceLabel":"Awwwards · SOTD","title":"The Moral Catch","url":"https://www.awwwards.com/sites/the-moral-catch","image":"https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae3050b175db617266689.jpg","imageFile":"img/awwwards-3f3e78df95.jpg","tags":[]},{"source":"awwwards","sourceLabel":"Awwwards · SOTD","title":"Department of Emotions","url":"https://www.awwwards.com/sites/department-of-emotions","image":"https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae180e09e6db766991641.png","imageFile":"img/awwwards-70a55d3933.png","tags":["动效"]},{"source":"awwwards","sourceLabel":"Awwwards · SOTD","title":"The Contenders","url":"https://www.awwwards.com/sites/the-contenders","image":"https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae120d394b31246933924.png","imageFile":"img/awwwards-5dce610096.png","tags":[]},{"source":"awwwards","sourceLabel":"Awwwards · SOTD","title":"The Aviator","url":"https://www.awwwards.com/sites/the-aviator","image":"https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae08e7b7348e959671689.jpg","imageFile":"img/awwwards-0048a6210c.jpg","tags":[]},{"source":"awwwards","sourceLabel":"Awwwards · SOTD","title":"The Rechabite","url":"https://www.awwwards.com/sites/the-rechabite","image":"https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/11/6aec2d17c4339390270059.png","imageFile":"img/awwwards-7486d6bbd0.png","tags":[]},{"title":"A New Community For In-House UX People","url":"https://smashingmagazine.com/2026/11/ux-insiders-community-in-house-ux-people/","date":"2026-11-06T08:00:00.000Z","image":"https://files.smashing.media/articles/ux-insiders-community-in-house-ux-people/ux-insiders.jpg","summary":"We’ve been working on something new! We’ve teamed up for a **new small community** for people doing UX-inside organizations &mdash; with weekly calls and a shared library of the business cases, templa","source":"smashing","sourceLabel":"Smashing Magazine · 深度文章","imageFile":"img/smashing-4b0921f640.jpg","tags":[],"shotFile":"shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png"},{"title":"Modern CSS Might Make Your Front-End More Complex","url":"https://smashingmagazine.com/2026/11/modern-css-might-make-your-front-end-more-complex/","date":"2026-11-03T10:00:00.000Z","image":"https://files.smashing.media/articles/modern-css-might-make-your-front-end-more-complex/comment-paragraph-devtools.png","summary":"Replacing JavaScript with a modern CSS feature can simplify a piece of code while making the wider application harder to reason about. Gabriel Shoyombo explores what happens when logic is split betwee","source":"smashing","sourceLabel":"Smashing Magazine · 深度文章","imageFile":"img/smashing-5661b23a4f.png","tags":[],"shotFile":"shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png"},{"title":"A Spark Of Color In November’s Gray (2026 Wallpapers Edition)","url":"https://smashingmagazine.com/2026/10/desktop-wallpaper-calendars-november-2026/","date":"2026-10-31T08:00:00.000Z","image":"https://files.smashing.media/articles/desktop-wallpaper-calendars-november-2026/nov-26-from-spooky-to-scruffy-preview-opt.png","summary":"Let’s kick of November with a new collection of desktop wallpapers! Designed by creatives from across the globe, the wallpapers come in a variety of screen resolutions and can be downloaded for free. ","source":"smashing","sourceLabel":"Smashing Magazine · 深度文章","imageFile":"img/smashing-b18f10dfd6.png","tags":[],"shotFile":"shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png"},{"title":"Embracing Playful Imperfection With The CSS `random()` Function","url":"https://smashingmagazine.com/2026/10/embracing-playful-imperfection-css-random-function/","date":"2026-10-20T10:00:00.000Z","summary":"Design systems thrive on consistency, so where does randomness fit in? Through playful demos of organic typography, bouncing letters, and splayed cards, Brecht De Ruyte shows how the new CSS `random()","source":"smashing","sourceLabel":"Smashing Magazine · 深度文章","tags":["排版"],"shotFile":"shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png"},{"title":"Staggering Scroll-Driven Animations with animation-range-start","url":"https://css-tricks.com/staggering-scroll-driven-animations-with-animation-range-start/","date":"2026-11-16T16:47:05.000Z","summary":"Imagine a CSS karaoke machine that displays a ball bouncing on text that incrementally highlights, based on progress through via speech recognition and running that kind of animation as a single predi","source":"css-tricks","sourceLabel":"CSS-Tricks · 实现文章","tags":["动效"]},{"title":"CSS Optimization: Is Using Declarations Just Once (UDJO) Still Effective Today?","url":"https://css-tricks.com/css-using-declarations-just-once/","date":"2026-11-10T16:42:18.000Z","summary":"Is the technique inspired by the DRY principle by identifying and reducing (if not eliminating) CSS declaration repetition still a relevant optimization strategy? CSS Optimization: Is Using Declaratio","source":"css-tricks","sourceLabel":"CSS-Tricks · 实现文章","tags":[]},{"title":"CSS-Tricks, Version 20","url":"https://css-tricks.com/css-tricks-version-20/","date":"2026-11-09T15:49:48.000Z","summary":"Things look a little different around here? I hope so because we just pushed a site redesign! Here's everything new with the 20th(!!) version of CSS-Tricks. CSS-Tricks, Version 20 originally handwritt","source":"css-tricks","sourceLabel":"CSS-Tricks · 实现文章","tags":[]},{"title":"RSS Club: CSS-Tricks Redesign Preview","url":"https://css-tricks.com/css-tricks-redesign-preview/","date":"2026-11-06T18:52:59.000Z","summary":"Hey you wonderful RSS subscribers! We just soft-pushed a site redesign and wanted to give ya'll the first heads-up. A full write-up is coming but here are the high-level details. RSS Club: CSS-Tricks ","source":"css-tricks","sourceLabel":"CSS-Tricks · 实现文章","tags":[]},{"title":"Taming Typography: Building a Modern CSS Reset","url":"https://css-tricks.com/taming-typography-modern-css-reset/","date":"2026-11-05T14:55:31.000Z","summary":"Stu created tidy-typography.css: a style reset for taming typography with modern CSS features for everything from fluid typography and vertical rhythm, to hyphens and variable fonts. Taming Typography","source":"css-tricks","sourceLabel":"CSS-Tricks · 实现文章","tags":["排版"]},{"source":"dev-to","sourceLabel":"dev.to · 社区实现","title":"Are You a CSS Developer or a CSS Expert? 9 Tests I Failed Styling a 12,400-Line Photo Editor","url":"https://dev.to/akhourianmolkumar/are-you-a-css-developer-or-a-css-expert-9-tests-i-failed-styling-a-12400-line-photo-editor-161p","date":"2026-11-15T06:01:51Z","image":"https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fepphb5wx689lsjdwlkd6.png","summary":"Most developers can make a button blue, centre a div and copy a flexbox cheat sheet.  CSS experts...","imageFile":"img/dev-to-83e9585ac9.png","tags":[]},{"source":"dev-to","sourceLabel":"dev.to · 社区实现","title":"CSS-only Offcanvas with Native HTML","url":"https://dev.to/dday9/css-only-offcanvas-with-native-html-1jee","date":"2026-11-16T18:10:43Z","summary":"I previously wrote an article on my rewrite of PicoCSS. One of the components that I introduced in...","tags":[]},{"source":"dev-to","sourceLabel":"dev.to · 社区实现","title":"How Modern CSS Anchor Positioning Replaces Popper.js (Zero JavaScript)","url":"https://dev.to/cascadedev/how-modern-css-anchor-positioning-replaces-popperjs-zero-javascript-4671","date":"2026-11-16T15:28:26Z","image":"https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz1qq1x7kcxmk8jx682pb.png","summary":"For years, whenever you needed a tooltip or dropdown that dynamically stays attached to a button and...","imageFile":"img/dev-to-a984833ec4.png","tags":[]},{"source":"github","sourceLabel":"GitHub · 聚合仓库","title":"FNX-Labs-1971/lafabulosa-moratalaz · ★0","url":"https://github.com/FNX-Labs-1971/lafabulosa-moratalaz","date":"2026-11-16T23:49:04Z","image":"https://opengraph.githubassets.com/radar/FNX-Labs-1971/lafabulosa-moratalaz","summary":"Landing de La Fabulosa, cafetería ficticia en Moratalaz (proyecto de portfolio)","imageError":"HTTP 429","tags":["作品集"]},{"source":"github","sourceLabel":"GitHub · 聚合仓库","title":"jsanhuezamolina-ai/web_superc · ★0","url":"https://github.com/jsanhuezamolina-ai/web_superc","date":"2026-11-16T23:41:51Z","image":"https://opengraph.githubassets.com/radar/jsanhuezamolina-ai/web_superc","summary":"Landing 3D de producto (vitamina C) con despiece por scroll: modelo y animación en Blender, scrollytelling en canvas, visor 3D, WhatsApp y cookies conforme a la ley chilena.","imageFile":"img/github-316d30803e.jpg","tags":["3D"]},{"source":"github","sourceLabel":"GitHub · 聚合仓库","title":"MaxiPerlo15/design-honex · ★0","url":"https://github.com/MaxiPerlo15/design-honex","date":"2026-11-16T23:41:08Z","image":"https://opengraph.githubassets.com/radar/MaxiPerlo15/design-honex","summary":"Landing de Design Honex: branding, diseño gráfico y contenido para redes, portfolio y diagnóstico interactivo con contacto por WhatsApp.","imageFile":"img/github-8194427eff.jpg","tags":["作品集"]}];
+</script>
+</body></html>

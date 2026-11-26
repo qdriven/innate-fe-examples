@@ -1,0 +1,46 @@
+{
+  "requests": [
+    {
+      "prompt": "Editorial cut-paper collage still life. A calm woman with a short dark bob haircut standing straight on, full body, wearing loose blue-and-white vertical striped pyjamas and bright red slippers, holding a cream ceramic coffee mug in both hands at her waist. Flat even studio lighting, matte photographic cutout look, sharp clean edges, no cast shadow on the background, isolated on a pure flat white seamless background. Colourful, playful, slightly surreal poster art direction.",
+      "aspect_ratio": "2:3",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "person.png"
+    },
+    {
+      "prompt": "Editorial cut-paper collage still life. A lush green fern plant with many arching fronds growing out of a glossy bright pink rubber boot used as a planter, the boot standing upright on its sole. Flat even studio lighting, matte photographic cutout look, sharp clean edges, no cast shadow, isolated on a pure flat white seamless background. Colourful, playful, slightly surreal poster art direction.",
+      "aspect_ratio": "1:1",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "fern-boot.png"
+    },
+    {
+      "prompt": "Editorial cut-paper collage still life. A simple round three-legged light oak wooden stool, seen from a slight three-quarter angle. Flat even studio lighting, matte photographic cutout look, sharp clean edges, no cast shadow, isolated on a pure flat white seamless background. Colourful, playful, slightly surreal poster art direction.",
+      "aspect_ratio": "1:1",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "stool.png"
+    },
+    {
+      "prompt": "Editorial cut-paper collage still life. A tall bright tomato-red floor lamp with a wide round dome shade, a slim straight stem and a heavy round flat base. Flat even studio lighting, matte photographic cutout look, sharp clean edges, no cast shadow, isolated on a pure flat white seamless background. Colourful, playful, slightly surreal poster art direction.",
+      "aspect_ratio": "2:3",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "lamp.png"
+    },
+    {
+      "prompt": "Editorial cut-paper collage still life. A chunky cream ceramic coffee mug with a thick handle, a small embossed closed-eye emblem on its side, seen from a slight three-quarter angle. Flat even studio lighting, matte photographic cutout look, sharp clean edges, no cast shadow, isolated on a pure flat white seamless background. Colourful, playful, slightly surreal poster art direction.",
+      "aspect_ratio": "1:1",
+      "area": "1K",
+      "output_format": "png",
+      "output_file": "mug.png"
+    },
+    {
+      "prompt": "A soft focus instant-film photograph, deliberately almost out of focus: warm lamplight and a blurred seated figure at a table in a quiet kitchen. Muted warm faded colour, visible film grain, gentle light leak, nostalgic analog snapshot.",
+      "aspect_ratio": "1:1",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "polaroid.png"
+    }
+  ]
+}

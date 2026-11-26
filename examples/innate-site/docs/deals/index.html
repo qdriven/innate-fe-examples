@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>好价情报雷达 · 53 条</title>
+<style>
+  :root { --paper:#f7f5f0; --card:#fff; --line:#e9e3d6; --ink:#14171e; --soft:#7c7a72; --good:#2f6f5e; --warn:#a03123; --accent:#2f6f5e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--paper); color:var(--ink); font:15px/1.6 "PingFang SC","Hiragino Sans GB",system-ui,sans-serif; padding:32px 24px 64px; }
+  header { max-width:1080px; margin:0 auto 18px; }
+  h1 { font:400 clamp(24px,3vw,34px)/1.2 Georgia,"Songti SC",serif; }
+  .meta { color:var(--soft); font:12px/1.7 ui-monospace,Menlo,monospace; margin-top:6px; }
+  .meta b { color:var(--ink); }
+  .bar { max-width:1080px; margin:0 auto 20px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .chip { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px; font:12px ui-monospace,Menlo,monospace; cursor:pointer; }
+  .chip.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  input[type=search] { flex:1; min-width:220px; border:1px solid var(--line); border-radius:999px; padding:7px 16px; font:13px/1 sans-serif; background:var(--card); }
+  .list { max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+  .deal { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px 12px; }
+  .deal.hidden { display:none; }
+  .head { display:flex; align-items:baseline; gap:10px; font:11px ui-monospace,Menlo,monospace; color:var(--soft); }
+  .head .kw { color:var(--accent); letter-spacing:.08em; }
+  .verdict { padding:1px 9px; border-radius:999px; border:1px solid var(--line); }
+  .verdict.good { color:var(--good); border-color:var(--good); }
+  .verdict.bad { color:var(--warn); border-color:var(--warn); }
+  .verdict.new { color:#7c6cf0; border-color:#7c6cf0; }
+  .head time { margin-left:auto; }
+  .title { display:block; margin-top:8px; font-size:15.5px; font-weight:600; line-height:1.5; color:var(--ink); text-decoration:none; }
+  .title:hover { text-decoration:underline; text-underline-offset:3px; }
+  .thumb { margin-top:10px; max-width:100%; max-height:280px; border-radius:8px; border:1px solid var(--line); display:block; }
+  .sum { margin-top:6px; font-size:13px; color:var(--soft); line-height:1.6; }
+  .checks { margin-top:10px; list-style:none; display:grid; gap:4px; }
+  .checks li { font-size:12.5px; color:var(--soft); padding-left:18px; position:relative; }
+  .checks li::before { content:"✓"; position:absolute; left:2px; color:var(--good); }
+  .checks li.warn::before { content:"!"; color:var(--warn); font-weight:700; }
+  .checks li.warn { color:#7a4a12; }
+  .foot { margin-top:10px; padding-top:8px; border-top:1px solid var(--line); display:flex; justify-content:space-between; font:12px ui-monospace,Menlo,monospace; color:var(--soft); }
+  .foot a { color:var(--accent); text-decoration:none; }
+  footer { max-width:1080px; margin:26px auto 0; color:var(--soft); font-size:12.5px; line-height:1.7; }
+  code { font:11.5px ui-monospace,Menlo,monospace; background:#eee9dd; padding:2px 6px; border-radius:5px; }
+</style></head><body>
+<header>
+  <h1>好价情报雷达</h1>
+  <p class="meta"><b>53</b> 条 · 关键词 红酒 / 葡萄酒 / 得物 / 红布林 / 二手奢侈品 / 奢侈品 · 采集于 2026-11-17T00:54:24.247Z · 时效窗口 48h<br>
+  验证：价格解析 ✓ 时效 ✓ 平台档位 ✓ 基线对比（自动累积 price-history.json） ✓ 风险标记 ✓ · 商家主体核验：天眼查（方法见 docs/deals/README.md）</p>
+</header>
+<div class="bar">
+  <button class="chip kw-chip on" data-kw="all">全部</button>
+  <button class="chip kw-chip" data-kw="红酒">红酒 (19)</button><button class="chip kw-chip" data-kw="葡萄酒">葡萄酒 (19)</button><button class="chip kw-chip" data-kw="得物">得物 (18)</button><button class="chip kw-chip" data-kw="红布林">红布林 (16)</button><button class="chip kw-chip" data-kw="二手奢侈品">二手奢侈品 (8)</button><button class="chip kw-chip" data-kw="奢侈品">奢侈品 (19)</button>
+  <input type="search" placeholder="搜标题 / 平台…">
+</div>
+<div class="list" id="list"><article class="deal" data-kw="红酒" data-platform="京东" data-idx="0">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-17 00:37</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186196968/" target="_blank" rel="noreferrer">通化葡萄酒 通化红西柚气泡酒5%vol起泡酒 750ml单瓶葡萄酒 甜酒微醺果汁 保价 - 34元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afa245b05cfe7221.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价40元，参与满2件打8.5折优惠活动，下单2件，实付低至68元。京东会员首购金更低 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 34 元</li><li class="ok"><b>时效</b> 发布于 1 小时内（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186196968/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="京东" data-idx="1">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-17 00:35</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186269782/" target="_blank" rel="noreferrer">京东京造 寒地晚收 甜红山葡萄酒 12度 740mL/瓶 - 29.9元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/17/6afba0cf991c07700.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">先把&quot;换购品&quot;加入购物车，选中&quot;换购品&quot;右下角点&quot;去换购&quot;进入&quot;找到主商品&quot;售价29.9元 (如下&quot;优惠凭证&quot;截图所示) 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 29.9 元</li><li class="ok"><b>时效</b> 发布于 1 小时内（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186269782/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="天猫" data-idx="2">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-17 00:18</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186267998/" target="_blank" rel="noreferrer">贺兰山 特选赤霞珠干红葡萄酒750ml红酒贺兰山宁夏东麓官方旗舰店 - 504.9元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202201/28/61f37fa94e4482177.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">保乐力加集团是全球葡萄酒和烈酒行业的两大巨头。保乐力加（宁夏）葡萄酒酿造有限公司是由保乐力加集团在银川全额投资的外商独资企业。公司的葡萄园最早种植于1997年，是当地树龄最长的葡萄园之一。其高端产品“贺兰山霄峰”干红年产量仅有13000瓶，只在最好的年份才有。“霄峰”干白则全部在橡木桶中发酵，拥有饱满的酒体和复杂香气。值得一提的是，公司各种系列的产品都拥有相</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 504.9 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 1 小时内（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186267998/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="京东" data-idx="3">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-17 00:18</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186267880/" target="_blank" rel="noreferrer">张裕 第九代N268珍藏级解百纳蛇龙珠干红葡萄酒750ML*6礼盒保价热门 - 1020元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202507/19/687aedf5af1a84783.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东自营此款目前活动售价1070元，参与优惠活动，下单1件，实付低至1020元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 1020 元</li><li class="ok"><b>时效</b> 发布于 1 小时内（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186267880/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="天猫" data-idx="4">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-17 00:07</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186267001/" target="_blank" rel="noreferrer">慕拉 Moula/慕拉 双支冰酒女士甜酒雷司令冰白/冰红葡萄酒500ml*2 - 33元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/17/6afb9a392e90a7349.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫精选此款目前活动售价86.25元，下单领取满64减36元优惠券，参与立减17.25元优惠活动，下单1件，实付低至33元。 天猫精选</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 33 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 1 小时内（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186267001/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="京东" data-idx="5">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 23:51</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186266623/" target="_blank" rel="noreferrer">拉菲古堡 拉菲(Lafite)干红葡萄酒2020年750ml大 - 4548元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202511/12/6914aecb72d7c3843.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">波尔多五大一级名庄之一其酒液呈深紫色，香气令人惊叹，优雅而馥郁，从杯中散发紫丁香、红玫瑰、泥土、肉桂棒与莫雷洛樱桃的气息，以黑醋栗、新鲜黑李子、红醋栗果冻与橄榄以及铁矿石的香气为主。酒体适中，口感绝佳，紧致而富有层次，黑色、红色和蓝色水果的风味中夹杂着花朵、泥土和矿物质的风味，架构如岩石般坚固，单宁的精细程度令人难以想象。——罗伯特·帕克团队拉菲古堡（Cha</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 4548 元</li><li class="ok"><b>时效</b> 发布于 1 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186266623/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="京东" data-idx="6">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 19:35</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186261365/" target="_blank" rel="noreferrer">塞米图庄园 法国原瓶进口红酒13.5度歌海娜干红葡萄酒750ml*6整箱 - 199元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202601/09/69609918f6aff132.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东自营此款目前活动售价249元，参与每满249元减50元活动，下单1件，实付低至199元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 199 元</li><li class="ok"><b>时效</b> 发布于 5 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186261365/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="京东" data-idx="7">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 19:34</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186215377/" target="_blank" rel="noreferrer">格罗夫 匈牙利托卡伊萨摩罗德尼甜白葡萄酒晚安酒贵腐酒500ml - 39元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202406/03/665d8c281f2a29561.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东自营此款目前活动售价39元，下单1件，实付低至39元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 39 元</li><li class="ok"><b>时效</b> 发布于 5 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186215377/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="京东" data-idx="8">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 16:38</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186260159/" target="_blank" rel="noreferrer">奔富 RWT Bin798巴罗萨谷设拉子红葡萄酒750ml*6支 原瓶进口行货 - 5938元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202602/11/698be7c15ae59808.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东自营此款目前活动售价5988元，参与优惠活动，下单1件，实付低至5938元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 5938 元</li><li class="ok"><b>时效</b> 发布于 8 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186260159/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="天猫" data-idx="9">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 15:59</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186258163/" target="_blank" rel="noreferrer">长白山 葡萄酒甜红脱醇非无醇酒精低度甜型红酒女士整箱节日送礼 - 258.56元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202511/13/691521226d4649818.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">几乎没有度数，适合像我这种不太能喝酒又想尝尝的。天猫精选此款目前活动售价336元，下单领取88VIP消费券 凑单满480减60优惠券，参与立减41元优惠活动，淘金币1.68，下单1件，实付低至258.56元。 天猫精选</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 258.56 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 9 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186258163/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="京东" data-idx="10">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 15:12</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186256544/" target="_blank" rel="noreferrer">Rawson’s Retreat 澳洲奔富混酿设拉子/赤霞珠红葡萄酒 750ml*6瓶 海外原箱 礼品 - 189元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202511/06/690ca7ee0d1107591.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">这款酒有成熟的新鲜树莓、蓝莓和黑加仑，圆润柔和的单宁，新鲜的咖啡豆口味和来自橡木桶的混合香料。洛神山庄得名于奔富酒庄创始人一克里斯托弗·洛神·奔富医生的居家住所“葛兰许小屋”，是通往奔富葡萄酒系列的大门，也是澳洲酿酒艺术旅程精彩的篇章之一。在19世纪40年代抵达澳大利亚之后，洛神医生在位于阿德莱德市郊的玛格尔购买下葡萄酒园并开始了该酒庄葡萄树种植。1845年</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 189 元</li><li class="ok"><b>时效</b> 发布于 10 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186256544/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="京东" data-idx="11">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 14:35</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186239454/" target="_blank" rel="noreferrer">云雾之巅 智利进口 拉佩尔谷 长相思干白葡萄酒750ml - 59元（需买2件，需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202609/03/6a99546127cfa1146.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价118元，下单领取236-118优惠券，下单2件，实付低至118元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 59 元 · 条件：需买2件，需用券</li><li class="ok"><b>时效</b> 发布于 10 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186239454/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="天猫" data-idx="12">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">无价格</span>
+        <time>2026-11-16 14:00</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186253587/" target="_blank" rel="noreferrer">银麓谷酒庄 麦德龙红酒法国原装波尔多银麓谷干红葡萄酒6支整箱AOC金奖送礼 - 过期 | 213元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202511/10/691150cf5eb662011.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫国际此款目前活动售价459元，领取淘礼金42，元，下单领取88VIP消费券 满200减25元优惠券，参与立减179元优惠活动，下单1件，实付低至213元。每日淘礼金数量有限，领完即止。淘金币充足到手191.77 天猫国际</p>
+      <ul class="checks"><li class="warn"><b>价格解析</b> 标题里没有明确的到手价，需点原文确认</li><li class="ok"><b>时效</b> 发布于 11 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186253587/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="天猫" data-idx="13">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 13:59</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186253283/" target="_blank" rel="noreferrer">奔富 麦德龙奔富寇兰山赤霞珠设拉子干红葡萄酒750ml*6瓶 - 458元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afb0bf5795e47941.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫国际此款目前活动售价639元，下单领取88VIP消费券 满480减60元优惠券，参与立减121元优惠活动，下单1件，实付低至458元。淘金币充足到手426.18 天猫国际</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 458 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 11 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186253283/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="天猫" data-idx="14">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 13:47</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186252074/" target="_blank" rel="noreferrer">奔富 BIN2红酒礼盒装澳洲进口干红葡萄酒节日送礼 - 496元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202509/28/68d8a9d956c6f8569.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫超市此款目前活动售价636元，参与立减140元优惠活动，下单1件，实付低至496元。 天猫超市</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 496 元</li><li class="ok"><b>时效</b> 发布于 11 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186252074/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="天猫" data-idx="15">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 13:44</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186251969/" target="_blank" rel="noreferrer">88VIP：菲特瓦 法国进口小瓶红酒迷你半甜红葡萄酒微醺晚安酒礼盒送礼 187ml*6瓶 - 64.6元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afb08673e4bf7390.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫超市此款目前活动售价128元，参与88VIP 95折，立减60元优惠活动，下单1件，实付低至64.6元。 天猫超市</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 64.6 元</li><li class="ok"><b>时效</b> 发布于 11 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186251969/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="天猫" data-idx="16">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 13:36</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186225682/" target="_blank" rel="noreferrer">长城葡萄酒 中粮长城干红葡萄酒红酒窖酿解百纳整箱装国产正品Greatwall/长城 - 128元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202104/14/6076a0cfa0a631976.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">长城葡萄酒（GREATWALL）的这款窖酿解百纳干红葡萄酒，酒精度数为12.5度，产自河北张家口。选用解百纳葡萄，采用冷浸渍、法国酵母控温发酵等工艺酿制而成。酒液呈宝石红色，口感醇厚圆润，酒体丰满。瓶身线条流畅，搭配有呼吸孔的酒封，有利于葡萄酒呼吸和继续发酵。瓶底有凹槽设计，可以聚集葡萄酒沉淀物。此商品目前在（天猫）特价至（128）元， 天猫超市</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 128 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 11 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186225682/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="京东" data-idx="17">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 13:35</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186186053/" target="_blank" rel="noreferrer">京东京造 法国波尔多4810干红葡萄酒750ml - 27.8元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/15/6af9a6fa98c715749.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">本商品为换购产品，操作方法如下：1，点击凑单品，加入购物车；2，在购物车里，点击换购3，在换购产品中选择主商品加购；4，和凑单品一起下单。此款目前活动售价299元，凑单价27.8元，凑单品售价2.9元，实付低至30.7元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 27.8 元</li><li class="ok"><b>时效</b> 发布于 11 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186186053/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红酒" data-platform="天猫" data-idx="18">
+      <div class="head">
+        <span class="kw">红酒</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 13:35</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186251672/" target="_blank" rel="noreferrer">88VIP：菲特瓦 法国进口晚收甜白葡萄酒山竹荔枝冰白葡萄酒配香槟杯酒杯原酒进口 - 56.05元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afb064b6702c5797.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫超市此款目前活动售价108元，参与88VIP 95折，立减28元，立减21元优惠活动，下单1件，实付低至56.05元。 天猫超市</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 56.05 元</li><li class="ok"><b>时效</b> 发布于 11 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186251672/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="19">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-17 00:35</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186267733/" target="_blank" rel="noreferrer">得力 18cm直尺 高透耐磨 考研高考中考刻度清晰尺子 71952开学文具礼物 - 0.7元（需买2件，需用券）</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202403/02/65e2fc247e1167652.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前秒杀活动售价1.7元，下单领取3-2优惠券，下单2件，实付低至1.4元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 0.7 元 · 条件：需买2件，需用券</li><li class="ok"><b>时效</b> 发布于 1 小时内（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186267733/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="天猫" data-idx="20">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 14:57</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186256290/" target="_blank" rel="noreferrer">富士 instax mini13拍立得mini12升级相机相纸礼物 海外版 - 553.81元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afb1983b40b63893.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫国际官方直营此款目前活动售价788.85元，下单领取88VIP消费券 满480减60元优惠券，参与满1件打8.6折，88VIP 95折，立减8元，补贴4%起减23.08元优惠活动，下单1件，实付低至553.81元。 天猫国际官方直营</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 553.81 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 10 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186256290/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="21">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 14:37</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186254435/" target="_blank" rel="noreferrer">得力 60色 直液式丙烯马克笔软头可水洗高覆盖不透色学生荧光水彩笔层叠盒礼物手抄报涂鸦HM335/HM395 - 23.31元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202507/09/686df5e7992c1820.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价83.9元，“超级补贴”价格47.1元，下单领取99-50优惠券，凑单一件，下单1件，实付低至23.31元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 23.31 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 10 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186254435/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="天猫" data-idx="22">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 13:32</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186251576/" target="_blank" rel="noreferrer">汉印 Z6Pro拍立得 拍照打印一体照相机可触屏预览高清打印 家用便携手机相片照片打印机情侣闺蜜送礼生日礼物 - 839元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afb0597ab5629536.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫精选此款目前活动售价1499元，下单领取满1499减420元，88VIP消费券 满480减60元优惠券，参与立减180元优惠活动，下单1件，实付低至839元。 天猫精选</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 839 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 11 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186251576/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="23">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 11:43</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186241913/" target="_blank" rel="noreferrer">得力 79752 考试绘图尺子 20cm 透明色 - 0.47元（需买4件，需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202512/03/6930308d4db39365.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">波浪边直尺，可用于绘画。deli 得力 79752 透明直尺，本产品开发的20cm波浪边直尺，可用于平行线、几何形状绘制，牛皮纸系列中性风，适合大众，得力直尺是您生活、办公、学习的好帮手。京东此款目前秒杀活动售价0.97元，下单领取3-2优惠券，参与3件8折优惠活动，下单4件，实付低至1.88元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 0.47 元 · 条件：需买4件，需用券</li><li class="ok"><b>时效</b> 发布于 13 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186241913/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="24">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">无价格</span>
+        <time>2026-11-16 10:28</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186239302/" target="_blank" rel="noreferrer">露得清 温和绵密去油 深层净痘水杨酸洁面乳 150g - 过期 | 19.9元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202601/30/697c90f5b6a4a8866.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款换购价19.9元，近期好价。(将凑单品加入购物车，点击去换购，下拉或者搜索找到换购商品，加入购物车一起结算) 京东</p>
+      <ul class="checks"><li class="warn"><b>价格解析</b> 标题里没有明确的到手价，需点原文确认</li><li class="ok"><b>时效</b> 发布于 14 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186239302/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="25">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 09:40</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186223795/" target="_blank" rel="noreferrer">得力 72色 丹途重彩油画棒 RY100-72 - 38.71元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afaa543d1d638720.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价79元，参与满3件打5折优惠活动，下单1件，凑单2件凑单品，实付低至38.71元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 38.71 元</li><li class="ok"><b>时效</b> 发布于 15 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186223795/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="26">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 09:39</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186234910/" target="_blank" rel="noreferrer">潮宏基 伴身金系列黄金金条足金摆件如鱼得水收藏新年礼物 10克 - 10260元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afacefcc12942877.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东该商品正在促销，最终到手价10260元/件，喜欢可入。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 10260 元</li><li class="ok"><b>时效</b> 发布于 15 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186234910/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="27">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 09:07</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186139419/" target="_blank" rel="noreferrer">得力 LE517 带时间表情显示 白色 电子温湿度计 - 12.9元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/14/6af8095244f3c3464.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东该商品正在热销，领取满3.0元减2.0元优惠券，最终到手价12.9元/件，喜欢可入。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 12.9 元</li><li class="ok"><b>时效</b> 发布于 16 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186139419/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="28">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">无价格</span>
+        <time>2026-11-16 08:20</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/184100787/" target="_blank" rel="noreferrer">评论有奖｜双11购物车里那台家电，是给谁准备的？发布评论得现金好礼！ - 过期 | 每天更新，记得收藏本文</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202610/16/6ad1f63651e0d4499.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">🛒双11的购物车里，总有一台家电，是凑合了很久才决定换的。 给爸妈换一台不用弯腰的洗地机，给新房添一台能自己跑完全屋的扫地机器人，给有娃的家换一台洗完就能穿的洗烘一体机，给怕热的家人装一台夏天最热那间房用的空调……说到底，都是买给家里那个你最爱的人。 参数慢慢比，价格等等看，但买给谁、为什么买，只有你自己知道。 今年双11，你打算给家里添哪一台？带上话题#</p>
+      <ul class="checks"><li class="warn"><b>价格解析</b> 标题里没有明确的到手价，需点原文确认</li><li class="ok"><b>时效</b> 发布于 17 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/184100787/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="天猫" data-idx="29">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 08:08</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186227608/" target="_blank" rel="noreferrer">三得利 日本直邮三得利山崎1923无年份单一麦芽威士忌43度700ml无盒款 - 624元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202511/06/690ca8dacec1e922.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫国际官方直营此款目前活动售价930元，参与立减271元优惠活动，下单1件，实付低至624元。 天猫国际官方直营</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 624 元</li><li class="ok"><b>时效</b> 发布于 17 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/186227608/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="30">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 08:07</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186224945/" target="_blank" rel="noreferrer">得力 擦不留痕 橡皮擦 单块装 - 0.53元（需买3件，需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afaad7b49cc17978.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前会员价1.2元，下单领取3-2优惠券，参与满1元打9折优惠活动，下单3件，实付低至1.6元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 0.53 元 · 条件：需买3件，需用券</li><li class="ok"><b>时效</b> 发布于 17 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186224945/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="31">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 07:07</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186212513/" target="_blank" rel="noreferrer">得力 VP475 彩色半砂磨砂橡皮擦 5块装 - 3.4元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202610/15/6ad0345a6cf9b1786.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价10.8元，进入秒杀频道秒杀价5.4元，下单领取满3减2元优惠券，下单1件，实付低至3.4元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 3.4 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 18 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186212513/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="32">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 07:06</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186224132/" target="_blank" rel="noreferrer">得力 80色 双头方杆大容量速干水性马克笔 - 38.95元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202609/02/6a977c1e581999985.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">水性马克笔以水做溶剂，无刺鼻气味，更有利于孩子健康舒适握笔，适合入门级儿童。笔盒方便收纳，结实耐用，摆放整齐。高密度纤维材质笔头，均匀蓄墨出水流畅，日常使用不易起毛翻毛，让孩子随心画。京东此款目前活动售价77.9元，参与满3件打5折优惠活动，下单1件，凑单2件凑单品，实付低至38.95元。跳转到商品页面后可能会弹出限时折扣，到手价更低～ 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 38.95 元</li><li class="ok"><b>时效</b> 发布于 18 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186224132/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="33">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 06:50</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186222273/" target="_blank" rel="noreferrer">得力 72米原纸色修正带 隐形无痕涂改带 - 6.91元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202511/25/692503c903b6d864.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价8.91元，可领取满3减2元优惠券，下单1件，实付低至6.91元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 6.91 元 · 条件：需用券</li><li class="ok"><b>时效</b> 发布于 18 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186222273/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="34">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 06:42</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186223344/" target="_blank" rel="noreferrer">得力 64色 儿童学生易洗三角杆丙烯马克笔 - 32.95元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202608/24/6a8c54591df9e4780.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价65.9元，参与满3件打5折优惠活动，下单1件，凑单2件凑单品，实付低至32.95元。限时立减到手价更低～ 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 32.95 元</li><li class="ok"><b>时效</b> 发布于 18 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186223344/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="35">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 06:35</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186223608/" target="_blank" rel="noreferrer">得力 40张丹途160g 黑白灵感本 100*100 马克笔专用本 - 2.55元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202611/16/6afaa4409d3595690.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东该商品店铺会员价5.1元，参与满3件总价打5折活动，下单3件，单件到手价低至2.55元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 2.55 元</li><li class="ok"><b>时效</b> 发布于 18 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186223608/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="得物" data-platform="京东" data-idx="36">
+      <div class="head">
+        <span class="kw">得物</span>
+        <span class="verdict ">与上次持平</span>
+        <time>2026-11-16 06:24</time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/186223025/" target="_blank" rel="noreferrer">得力 LE124 电子闹钟 白色 - 18.9元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202607/27/6a67089777ba4362.png_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价18.9元，下单1件，实付低至18.9元。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 18.9 元</li><li class="ok"><b>时效</b> 发布于 19 小时前（窗口 48h）</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/186223025/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="天猫" data-idx="37">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict ">与上次持平</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/158402130/" target="_blank" rel="noreferrer">移动端、88VIP：新疆恐龙蛋李子新鲜水果红布林李子当季整箱新疆直达空运 - 44.56元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202509/23/68d29ca5984e43711.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫超市该商品正在促销，参加满1件打9.5折活动，最终到手价44.56元/件，喜欢可入。 天猫超市 扫码购</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 44.56 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/158402130/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="天猫" data-idx="38">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict ">与上次持平</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/158398130/" target="_blank" rel="noreferrer">88VIP：无品牌 中国大陆 恐龙蛋李子 50g-80g 2斤 - 46.55元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202509/23/68d29ca5984e43711.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">天猫超市此款目前活动售价69.9元，参与满1件打9.5折，立减20.9元优惠活动，下单1件，实付低至46.55元。 天猫超市</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 46.55 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>天猫</span><a href="https://www.smzdm.com/p/158398130/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="39">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict ">无价格</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/125249383/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 过期 | 11.13元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价15.9元，参与满1件打7折优惠活动，下单1件，实付低至11.13元，近期好价。叠加活动：满1件打7折 京东</p>
+      <ul class="checks"><li class="warn"><b>价格解析</b> 标题里没有明确的到手价，需点原文确认</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/125249383/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="40">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict good">较上次更低</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/124200498/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 11.42元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价12.9元，下单参与满1件打9折优惠活动，实付低至11.42元，近期好价。叠加活动：满1件打9折 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 11.42 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/124200498/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="41">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict bad">较上次更高</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/124137110/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 12.9元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价12.9元，近期好价。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 12.9 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/124137110/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="42">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict ">无价格</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/122775900/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 过期 | 11.61元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价12.9元，下单参与满1件打9折优惠活动，实付低至11.61元，近期好价。叠加活动：满1件打9折 京东</p>
+      <ul class="checks"><li class="warn"><b>价格解析</b> 标题里没有明确的到手价，需点原文确认</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/122775900/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="43">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict ">与上次持平</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/121883182/" target="_blank" rel="noreferrer">概率券：Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 9.13元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价12.9元，下单参与满2件打8折优惠活动，PLUS会员立减0.19元/件，领取商详弹窗2.1-2优惠券，下单2件，实付低至18.26元，近期好价。叠加活动：满2件打8折 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 9.13 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/121883182/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="44">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict bad">较上次更高</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/121623273/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 1kg装 单果约70g以上 生鲜水果 红布林 1kg 单果约70g - 16.9元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202408/04/66aebf9508b7b1751.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价16.9元，近期好价。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 16.9 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/121623273/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="45">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict good">较上次更低</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/121163738/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 1kg装 单果约70g以上 生鲜水果 红布林 1kg 单果约70g - 15.21元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202408/04/66aebf9508b7b1751.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价16.9元，下单参与满1件打9折优惠活动，实付低至15.21元，近期好价。叠加活动：满1件打9折 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 15.21 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/121163738/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="46">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict ">无价格</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/119482702/" target="_blank" rel="noreferrer">探味枝头 新疆恐龙蛋李子味帝3斤大果50-70g礼盒装红肉杏李红布林源头直发 - 售罄 | 88元（需用券）</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202407/17/669756dfaccf58763.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">此商品目前在京东商城特价，可参加满99元减10元活动，到手价88元，感兴趣的值友不容错过。叠加优惠券：满99元减10元 京东</p>
+      <ul class="checks"><li class="warn"><b>价格解析</b> 标题里没有明确的到手价，需点原文确认</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="warn"><b>风险标记</b> 到手价依赖券/活动条件，过期或拼单失败价会变</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/119482702/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="47">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict good">较上次更低</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/118514353/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 10.71元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价11.9元，下单参与满1件打9折优惠活动，实付低至10.71元，近期好价。叠加活动：满1件打9折 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 10.71 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/118514353/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="48">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict bad">较上次更高</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/118197106/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 19.9元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202407/04/668621dc1db375320.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价19.9元，近期好价。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 19.9 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/118197106/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="49">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict ">无价格</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/117870086/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 过期 | 10.71元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价11.9元，下单参与满1件打9折优惠活动，实付低至10.71元，近期好价。叠加活动：满1件打9折 京东</p>
+      <ul class="checks"><li class="warn"><b>价格解析</b> 标题里没有明确的到手价，需点原文确认</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/117870086/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="50">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict good">较上次更低</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/117219148/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 13.93元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价19.9元，下单参与满1件打7折优惠活动，实付低至13.93元，近期好价。叠加活动：满1件打7折 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 13.93 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/117219148/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="51">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict bad">较上次更高</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/116400343/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 19.9元</a>
+      <img class="thumb" loading="lazy" src="http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东此款目前活动售价19.9元，近期好价。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 19.9 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/116400343/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article>
+<article class="deal" data-kw="红布林" data-platform="京东" data-idx="52">
+      <div class="head">
+        <span class="kw">红布林</span>
+        <span class="verdict ">与上次持平</span>
+        <time></time>
+      </div>
+      <a class="title" href="https://www.smzdm.com/p/115137469/" target="_blank" rel="noreferrer">Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 19.9元</a>
+      <img class="thumb" loading="lazy" src="http://y.zdmimg.com/202406/06/6660d6464d2909543.jpg_d200.jpg" alt="" onerror="this.remove()">
+      <p class="sum">京东该商品正在热销，最终到手价19.9元/件，喜欢可入。 京东</p>
+      <ul class="checks"><li class="ok"><b>价格解析</b> 到手价 19.9 元</li><li class="warn"><b>时效</b> 无发布时间</li><li class="ok"><b>平台</b> 京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）</li><li class="ok"><b>风险标记</b> 未发现明显风险信号</li></ul>
+      <div class="foot"><span>京东</span><a href="https://www.smzdm.com/p/115137469/" target="_blank" rel="noreferrer">原文 ↗</a></div>
+    </article></div>
+<footer>
+  验证说明：SMZDM 好价经平台编辑审核（可信度中高），但「到手价」依赖券/活动条件，下单前点原文核对；
+  奢侈品一律建议第三方鉴定后再确认收货；红酒看防伪码与官方授权。<br>
+  源清单与验证方法：<code>docs/deals/README.md</code> · 价格基线：<code>docs/deals/price-history.json</code>（随每次运行累积，第二次起自动判断真实降价）
+</footer>
+<script>
+  let kw = "all", q = "";
+  const apply = () => document.querySelectorAll(".deal").forEach((c) => {
+    const item = window.__items[+c.dataset.idx];
+    const hay = (item.title + " " + (item.verify.platform ?? "")).toLowerCase();
+    c.classList.toggle("hidden", !(kw === "all" || c.dataset.kw === kw) || (q && !hay.includes(q)));
+  });
+  document.querySelectorAll(".kw-chip").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".kw-chip").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on"); kw = b.dataset.kw; apply();
+  }));
+  document.querySelector("input[type=search]").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); apply(); });
+  window.__items = [{"title":"通化葡萄酒 通化红西柚气泡酒5%vol起泡酒 750ml单瓶葡萄酒 甜酒微醺果汁 保价 - 34元","url":"https://www.smzdm.com/p/186196968/","date":"2026-11-17T00:37:00.000Z","summary":"京东此款目前活动售价40元，参与满2件打8.5折优惠活动，下单2件，实付低至68元。京东会员首购金更低 京东","image":"http://y.zdmimg.com/202611/16/6afa245b05cfe7221.jpg_d200.jpg","keyword":"红酒","verify":{"price":34,"conditions":[],"platform":"京东","ageHours":0.29006777777777776,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 34 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 1 小时内（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"34 元"}},{"title":"京东京造 寒地晚收 甜红山葡萄酒 12度 740mL/瓶 - 29.9元","url":"https://www.smzdm.com/p/186269782/","date":"2026-11-17T00:35:00.000Z","summary":"先把\"换购品\"加入购物车，选中\"换购品\"右下角点\"去换购\"进入\"找到主商品\"售价29.9元 (如下\"优惠凭证\"截图所示) 京东","image":"http://y.zdmimg.com/202611/17/6afba0cf991c07700.jpg_d200.jpg","keyword":"红酒","verify":{"price":29.9,"conditions":[],"platform":"京东","ageHours":0.32340138888888886,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 29.9 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 1 小时内（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"29.9 元"}},{"title":"贺兰山 特选赤霞珠干红葡萄酒750ml红酒贺兰山宁夏东麓官方旗舰店 - 504.9元（需用券）","url":"https://www.smzdm.com/p/186267998/","date":"2026-11-17T00:18:00.000Z","summary":"保乐力加集团是全球葡萄酒和烈酒行业的两大巨头。保乐力加（宁夏）葡萄酒酿造有限公司是由保乐力加集团在银川全额投资的外商独资企业。公司的葡萄园最早种植于1997年，是当地树龄最长的葡萄园之一。其高端产品“贺兰山霄峰”干红年产量仅有13000瓶，只在最好的年份才有。“霄峰”干白则全部在橡木桶中发酵，拥有饱满的酒体和复杂香气。值得一提的是，公司各种系列的产品都拥有相当合理的价格，从而具备了相当高的性价比。天猫精选此款目前活动售价744元，下单领取88VIP消费券 满480减60元优惠券，参与立减90元，补贴15%起减89.1元优惠活动，下单1件，实付低至504.9元。 天猫精选","image":"http://qny.smzdm.com/202201/28/61f37fa94e4482177.jpg_d200.jpg","keyword":"红酒","verify":{"price":504.9,"conditions":["需用券"],"platform":"天猫","ageHours":0.6067347222222222,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 504.9 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 1 小时内（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"504.9 元"}},{"title":"张裕 第九代N268珍藏级解百纳蛇龙珠干红葡萄酒750ML*6礼盒保价热门 - 1020元","url":"https://www.smzdm.com/p/186267880/","date":"2026-11-17T00:18:00.000Z","summary":"京东自营此款目前活动售价1070元，参与优惠活动，下单1件，实付低至1020元。 京东","image":"http://y.zdmimg.com/202507/19/687aedf5af1a84783.jpg_d200.jpg","keyword":"红酒","verify":{"price":1020,"conditions":[],"platform":"京东","ageHours":0.6067347222222222,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 1020 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 1 小时内（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"1020 元"}},{"title":"慕拉 Moula/慕拉 双支冰酒女士甜酒雷司令冰白/冰红葡萄酒500ml*2 - 33元（需用券）","url":"https://www.smzdm.com/p/186267001/","date":"2026-11-17T00:07:00.000Z","summary":"天猫精选此款目前活动售价86.25元，下单领取满64减36元优惠券，参与立减17.25元优惠活动，下单1件，实付低至33元。 天猫精选","image":"http://y.zdmimg.com/202611/17/6afb9a392e90a7349.jpg_d200.jpg","keyword":"红酒","verify":{"price":33,"conditions":["需用券"],"platform":"天猫","ageHours":0.7900680555555556,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 33 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 1 小时内（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"33 元"}},{"title":"拉菲古堡 拉菲(Lafite)干红葡萄酒2020年750ml大 - 4548元","url":"https://www.smzdm.com/p/186266623/","date":"2026-11-16T23:51:00.000Z","summary":"波尔多五大一级名庄之一其酒液呈深紫色，香气令人惊叹，优雅而馥郁，从杯中散发紫丁香、红玫瑰、泥土、肉桂棒与莫雷洛樱桃的气息，以黑醋栗、新鲜黑李子、红醋栗果冻与橄榄以及铁矿石的香气为主。酒体适中，口感绝佳，紧致而富有层次，黑色、红色和蓝色水果的风味中夹杂着花朵、泥土和矿物质的风味，架构如岩石般坚固，单宁的精细程度令人难以想象。——罗伯特·帕克团队拉菲古堡（Chateau Lafite Rothschild）位于法国波尔多上梅多克的波雅克村，是法国波尔多五大一级名庄之一，为知名的罗斯柴尔德（Rothschild）家族所有。在中国，“拉菲”的大名可谓是家喻户晓。相信一提起顶级葡萄酒，很多人第一时间想到的就是拉菲。京东自营此款目前活动售价4598元，可参与国补，下单1件，实付低至4548元。 京东","image":"http://y.zdmimg.com/202511/12/6914aecb72d7c3843.png_d200.jpg","keyword":"红酒","verify":{"price":4548,"conditions":[],"platform":"京东","ageHours":1.0567347222222223,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 4548 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 1 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"4548 元"}},{"title":"塞米图庄园 法国原瓶进口红酒13.5度歌海娜干红葡萄酒750ml*6整箱 - 199元","url":"https://www.smzdm.com/p/186261365/","date":"2026-11-16T19:35:00.000Z","summary":"京东自营此款目前活动售价249元，参与每满249元减50元活动，下单1件，实付低至199元。 京东","image":"http://y.zdmimg.com/202601/09/69609918f6aff132.png_d200.jpg","keyword":"红酒","verify":{"price":199,"conditions":[],"platform":"京东","ageHours":5.323401388888889,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 199 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 5 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"199 元"}},{"title":"格罗夫 匈牙利托卡伊萨摩罗德尼甜白葡萄酒晚安酒贵腐酒500ml - 39元","url":"https://www.smzdm.com/p/186215377/","date":"2026-11-16T19:34:00.000Z","summary":"京东自营此款目前活动售价39元，下单1件，实付低至39元。 京东","image":"http://qny.smzdm.com/202406/03/665d8c281f2a29561.jpg_d200.jpg","keyword":"红酒","verify":{"price":39,"conditions":[],"platform":"京东","ageHours":5.340068055555555,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 39 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 5 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"39 元"}},{"title":"奔富 RWT Bin798巴罗萨谷设拉子红葡萄酒750ml*6支 原瓶进口行货 - 5938元","url":"https://www.smzdm.com/p/186260159/","date":"2026-11-16T16:38:00.000Z","summary":"京东自营此款目前活动售价5988元，参与优惠活动，下单1件，实付低至5938元。 京东","image":"http://y.zdmimg.com/202602/11/698be7c15ae59808.png_d200.jpg","keyword":"红酒","verify":{"price":5938,"conditions":[],"platform":"京东","ageHours":8.273401388888889,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 5938 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 8 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"5938 元"}},{"title":"长白山 葡萄酒甜红脱醇非无醇酒精低度甜型红酒女士整箱节日送礼 - 258.56元（需用券）","url":"https://www.smzdm.com/p/186258163/","date":"2026-11-16T15:59:00.000Z","summary":"几乎没有度数，适合像我这种不太能喝酒又想尝尝的。天猫精选此款目前活动售价336元，下单领取88VIP消费券 凑单满480减60优惠券，参与立减41元优惠活动，淘金币1.68，下单1件，实付低至258.56元。 天猫精选","image":"http://y.zdmimg.com/202511/13/691521226d4649818.png_d200.jpg","keyword":"红酒","verify":{"price":258.56,"conditions":["需用券"],"platform":"天猫","ageHours":8.923401666666667,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 258.56 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 9 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"258.56 元"}},{"title":"Rawson’s Retreat 澳洲奔富混酿设拉子/赤霞珠红葡萄酒 750ml*6瓶 海外原箱 礼品 - 189元","url":"https://www.smzdm.com/p/186256544/","date":"2026-11-16T15:12:00.000Z","summary":"这款酒有成熟的新鲜树莓、蓝莓和黑加仑，圆润柔和的单宁，新鲜的咖啡豆口味和来自橡木桶的混合香料。洛神山庄得名于奔富酒庄创始人一克里斯托弗·洛神·奔富医生的居家住所“葛兰许小屋”，是通往奔富葡萄酒系列的大门，也是澳洲酿酒艺术旅程精彩的篇章之一。在19世纪40年代抵达澳大利亚之后，洛神医生在位于阿德莱德市郊的玛格尔购买下葡萄酒园并开始了该酒庄葡萄树种植。1845年，他按其妻先前位于英格兰的居所建造了该处住地，也被称为“洛神山庄”。京东此款目前活动售价198元，下单1件，实付低至198元。 京东","image":"http://y.zdmimg.com/202511/06/690ca7ee0d1107591.jpg_d200.jpg","keyword":"红酒","verify":{"price":189,"conditions":[],"platform":"京东","ageHours":9.706735,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 189 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 10 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"189 元"}},{"title":"云雾之巅 智利进口 拉佩尔谷 长相思干白葡萄酒750ml - 59元（需买2件，需用券）","url":"https://www.smzdm.com/p/186239454/","date":"2026-11-16T14:35:00.000Z","summary":"京东此款目前活动售价118元，下单领取236-118优惠券，下单2件，实付低至118元。 京东","image":"http://y.zdmimg.com/202609/03/6a99546127cfa1146.jpg_d200.jpg","keyword":"红酒","verify":{"price":59,"conditions":["需买2件，需用券"],"platform":"京东","ageHours":10.323401666666667,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 59 元 · 条件：需买2件，需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 10 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"59 元"}},{"title":"银麓谷酒庄 麦德龙红酒法国原装波尔多银麓谷干红葡萄酒6支整箱AOC金奖送礼 - 过期 | 213元（需用券）","url":"https://www.smzdm.com/p/186253587/","date":"2026-11-16T14:00:00.000Z","summary":"天猫国际此款目前活动售价459元，领取淘礼金42，元，下单领取88VIP消费券 满200减25元优惠券，参与立减179元优惠活动，下单1件，实付低至213元。每日淘礼金数量有限，领完即止。淘金币充足到手191.77 天猫国际","image":"http://y.zdmimg.com/202511/10/691150cf5eb662011.jpg_d200.jpg","keyword":"红酒","verify":{"conditions":["需用券"],"platform":"天猫","ageHours":10.906735,"checks":[{"id":"price","label":"价格解析","ok":false,"detail":"标题里没有明确的到手价，需点原文确认"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 11 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"无价格","detail":"没有可比价格"}},{"title":"奔富 麦德龙奔富寇兰山赤霞珠设拉子干红葡萄酒750ml*6瓶 - 458元（需用券）","url":"https://www.smzdm.com/p/186253283/","date":"2026-11-16T13:59:00.000Z","summary":"天猫国际此款目前活动售价639元，下单领取88VIP消费券 满480减60元优惠券，参与立减121元优惠活动，下单1件，实付低至458元。淘金币充足到手426.18 天猫国际","image":"http://y.zdmimg.com/202611/16/6afb0bf5795e47941.jpg_d200.jpg","keyword":"红酒","verify":{"price":458,"conditions":["需用券"],"platform":"天猫","ageHours":10.923401666666667,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 458 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 11 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"458 元"}},{"title":"奔富 BIN2红酒礼盒装澳洲进口干红葡萄酒节日送礼 - 496元","url":"https://www.smzdm.com/p/186252074/","date":"2026-11-16T13:47:00.000Z","summary":"天猫超市此款目前活动售价636元，参与立减140元优惠活动，下单1件，实付低至496元。 天猫超市","image":"http://y.zdmimg.com/202509/28/68d8a9d956c6f8569.jpg_d200.jpg","keyword":"红酒","verify":{"price":496,"conditions":[],"platform":"天猫","ageHours":11.123401666666666,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 496 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 11 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"496 元"}},{"title":"88VIP：菲特瓦 法国进口小瓶红酒迷你半甜红葡萄酒微醺晚安酒礼盒送礼 187ml*6瓶 - 64.6元","url":"https://www.smzdm.com/p/186251969/","date":"2026-11-16T13:44:00.000Z","summary":"天猫超市此款目前活动售价128元，参与88VIP 95折，立减60元优惠活动，下单1件，实付低至64.6元。 天猫超市","image":"http://y.zdmimg.com/202611/16/6afb08673e4bf7390.jpg_d200.jpg","keyword":"红酒","verify":{"price":64.6,"conditions":[],"platform":"天猫","ageHours":11.173401666666667,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 64.6 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 11 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"64.6 元"}},{"title":"长城葡萄酒 中粮长城干红葡萄酒红酒窖酿解百纳整箱装国产正品Greatwall/长城 - 128元（需用券）","url":"https://www.smzdm.com/p/186225682/","date":"2026-11-16T13:36:00.000Z","summary":"长城葡萄酒（GREATWALL）的这款窖酿解百纳干红葡萄酒，酒精度数为12.5度，产自河北张家口。选用解百纳葡萄，采用冷浸渍、法国酵母控温发酵等工艺酿制而成。酒液呈宝石红色，口感醇厚圆润，酒体丰满。瓶身线条流畅，搭配有呼吸孔的酒封，有利于葡萄酒呼吸和继续发酵。瓶底有凹槽设计，可以聚集葡萄酒沉淀物。此商品目前在（天猫）特价至（128）元， 天猫超市","image":"http://qny.smzdm.com/202104/14/6076a0cfa0a631976.png_d200.jpg","keyword":"红酒","verify":{"price":128,"conditions":["需用券"],"platform":"天猫","ageHours":11.306735,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 128 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 11 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"128 元"}},{"title":"京东京造 法国波尔多4810干红葡萄酒750ml - 27.8元","url":"https://www.smzdm.com/p/186186053/","date":"2026-11-16T13:35:00.000Z","summary":"本商品为换购产品，操作方法如下：1，点击凑单品，加入购物车；2，在购物车里，点击换购3，在换购产品中选择主商品加购；4，和凑单品一起下单。此款目前活动售价299元，凑单价27.8元，凑单品售价2.9元，实付低至30.7元。 京东","image":"http://y.zdmimg.com/202611/15/6af9a6fa98c715749.jpg_d200.jpg","keyword":"红酒","verify":{"price":27.8,"conditions":[],"platform":"京东","ageHours":11.323401666666667,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 27.8 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 11 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"27.8 元"}},{"title":"88VIP：菲特瓦 法国进口晚收甜白葡萄酒山竹荔枝冰白葡萄酒配香槟杯酒杯原酒进口 - 56.05元","url":"https://www.smzdm.com/p/186251672/","date":"2026-11-16T13:35:00.000Z","summary":"天猫超市此款目前活动售价108元，参与88VIP 95折，立减28元，立减21元优惠活动，下单1件，实付低至56.05元。 天猫超市","image":"http://y.zdmimg.com/202611/16/6afb064b6702c5797.jpg_d200.jpg","keyword":"红酒","verify":{"price":56.05,"conditions":[],"platform":"天猫","ageHours":11.323401666666667,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 56.05 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 11 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"56.05 元"}},{"title":"得力 18cm直尺 高透耐磨 考研高考中考刻度清晰尺子 71952开学文具礼物 - 0.7元（需买2件，需用券）","url":"https://www.smzdm.com/p/186267733/","date":"2026-11-17T00:35:00.000Z","summary":"京东此款目前秒杀活动售价1.7元，下单领取3-2优惠券，下单2件，实付低至1.4元。 京东","image":"http://qny.smzdm.com/202403/02/65e2fc247e1167652.jpg_d200.jpg","keyword":"得物","verify":{"price":0.7,"conditions":["需买2件，需用券"],"platform":"京东","ageHours":0.32340166666666664,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 0.7 元 · 条件：需买2件，需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 1 小时内（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"0.7 元"}},{"title":"富士 instax mini13拍立得mini12升级相机相纸礼物 海外版 - 553.81元（需用券）","url":"https://www.smzdm.com/p/186256290/","date":"2026-11-16T14:57:00.000Z","summary":"天猫国际官方直营此款目前活动售价788.85元，下单领取88VIP消费券 满480减60元优惠券，参与满1件打8.6折，88VIP 95折，立减8元，补贴4%起减23.08元优惠活动，下单1件，实付低至553.81元。 天猫国际官方直营","image":"http://y.zdmimg.com/202611/16/6afb1983b40b63893.jpg_d200.jpg","keyword":"得物","verify":{"price":553.81,"conditions":["需用券"],"platform":"天猫","ageHours":9.956735,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 553.81 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 10 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"553.81 元"}},{"title":"得力 60色 直液式丙烯马克笔软头可水洗高覆盖不透色学生荧光水彩笔层叠盒礼物手抄报涂鸦HM335/HM395 - 23.31元（需用券）","url":"https://www.smzdm.com/p/186254435/","date":"2026-11-16T14:37:00.000Z","summary":"京东此款目前活动售价83.9元，“超级补贴”价格47.1元，下单领取99-50优惠券，凑单一件，下单1件，实付低至23.31元。 京东","image":"http://y.zdmimg.com/202507/09/686df5e7992c1820.jpg_d200.jpg","keyword":"得物","verify":{"price":23.31,"conditions":["需用券"],"platform":"京东","ageHours":10.290068333333334,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 23.31 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 10 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"23.31 元"}},{"title":"汉印 Z6Pro拍立得 拍照打印一体照相机可触屏预览高清打印 家用便携手机相片照片打印机情侣闺蜜送礼生日礼物 - 839元（需用券）","url":"https://www.smzdm.com/p/186251576/","date":"2026-11-16T13:32:00.000Z","summary":"天猫精选此款目前活动售价1499元，下单领取满1499减420元，88VIP消费券 满480减60元优惠券，参与立减180元优惠活动，下单1件，实付低至839元。 天猫精选","image":"http://y.zdmimg.com/202611/16/6afb0597ab5629536.jpg_d200.jpg","keyword":"得物","verify":{"price":839,"conditions":["需用券"],"platform":"天猫","ageHours":11.373401666666666,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 839 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 11 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"839 元"}},{"title":"得力 79752 考试绘图尺子 20cm 透明色 - 0.47元（需买4件，需用券）","url":"https://www.smzdm.com/p/186241913/","date":"2026-11-16T11:43:00.000Z","summary":"波浪边直尺，可用于绘画。deli 得力 79752 透明直尺，本产品开发的20cm波浪边直尺，可用于平行线、几何形状绘制，牛皮纸系列中性风，适合大众，得力直尺是您生活、办公、学习的好帮手。京东此款目前秒杀活动售价0.97元，下单领取3-2优惠券，参与3件8折优惠活动，下单4件，实付低至1.88元。 京东","image":"http://y.zdmimg.com/202512/03/6930308d4db39365.png_d200.jpg","keyword":"得物","verify":{"price":0.47,"conditions":["需买4件，需用券"],"platform":"京东","ageHours":13.190068333333333,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 0.47 元 · 条件：需买4件，需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 13 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"0.47 元"}},{"title":"露得清 温和绵密去油 深层净痘水杨酸洁面乳 150g - 过期 | 19.9元","url":"https://www.smzdm.com/p/186239302/","date":"2026-11-16T10:28:00.000Z","summary":"京东此款换购价19.9元，近期好价。(将凑单品加入购物车，点击去换购，下拉或者搜索找到换购商品，加入购物车一起结算) 京东","image":"http://y.zdmimg.com/202601/30/697c90f5b6a4a8866.jpg_d200.jpg","keyword":"得物","verify":{"conditions":[],"platform":"京东","ageHours":14.440068333333333,"checks":[{"id":"price","label":"价格解析","ok":false,"detail":"标题里没有明确的到手价，需点原文确认"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 14 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"无价格","detail":"没有可比价格"}},{"title":"得力 72色 丹途重彩油画棒 RY100-72 - 38.71元","url":"https://www.smzdm.com/p/186223795/","date":"2026-11-16T09:40:00.000Z","summary":"京东此款目前活动售价79元，参与满3件打5折优惠活动，下单1件，凑单2件凑单品，实付低至38.71元。 京东","image":"http://y.zdmimg.com/202611/16/6afaa543d1d638720.jpg_d200.jpg","keyword":"得物","verify":{"price":38.71,"conditions":[],"platform":"京东","ageHours":15.240068333333333,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 38.71 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 15 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"38.71 元"}},{"title":"潮宏基 伴身金系列黄金金条足金摆件如鱼得水收藏新年礼物 10克 - 10260元","url":"https://www.smzdm.com/p/186234910/","date":"2026-11-16T09:39:00.000Z","summary":"京东该商品正在促销，最终到手价10260元/件，喜欢可入。 京东","image":"http://y.zdmimg.com/202611/16/6afacefcc12942877.jpg_d200.jpg","keyword":"得物","verify":{"price":10260,"conditions":[],"platform":"京东","ageHours":15.256735,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 10260 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 15 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"10260 元"}},{"title":"得力 LE517 带时间表情显示 白色 电子温湿度计 - 12.9元","url":"https://www.smzdm.com/p/186139419/","date":"2026-11-16T09:07:00.000Z","summary":"京东该商品正在热销，领取满3.0元减2.0元优惠券，最终到手价12.9元/件，喜欢可入。 京东","image":"http://y.zdmimg.com/202611/14/6af8095244f3c3464.jpg_d200.jpg","keyword":"得物","verify":{"price":12.9,"conditions":[],"platform":"京东","ageHours":15.790068333333334,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 12.9 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 16 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"12.9 元"}},{"title":"评论有奖｜双11购物车里那台家电，是给谁准备的？发布评论得现金好礼！ - 过期 | 每天更新，记得收藏本文","url":"https://www.smzdm.com/p/184100787/","date":"2026-11-16T08:20:00.000Z","summary":"🛒双11的购物车里，总有一台家电，是凑合了很久才决定换的。 给爸妈换一台不用弯腰的洗地机，给新房添一台能自己跑完全屋的扫地机器人，给有娃的家换一台洗完就能穿的洗烘一体机，给怕热的家人装一台夏天最热那间房用的空调……说到底，都是买给家里那个你最爱的人。 参数慢慢比，价格等等看，但买给谁、为什么买，只有你自己知道。 今年双11，你打算给家里添哪一台？带上话题#双11给家添一台#，来评论区聊聊你的选购心得吧！给谁买、最看重哪个功能、怎么比价凑单，都可以聊～👇‖ 参与方式 ‖ 10月19日至11月30日，带#双11给家添一台#话题，于本活动贴推荐的内容下发布与内容相关的评论。（字数≥20字，话题不算字数，单篇内容下首条有效评论得0.5元现金——每篇随机抽50名，多篇下不同有效评论奖励累加，快快发表评论参与活动吧！另外，也欢迎大家动动小手点赞收藏来一波呦～）推荐内容（推荐内容下评论参与活动）：家里抽纸怎么选更省心？清风这三款日常用纸按需选抽纸是家里每天拿起来次数最多的东西之一：饭后擦嘴、洗手后擦手、感冒时擤鼻涕、厨房台面有点油渍也要靠它。可就是这种日常消耗品，不少人都有过类似的糟心时刻——纸太薄一使劲就破、擦完脸粘一层白色纸屑、单张太小一次要抽两张、或者库存见底才发现全家纸用得快，补货又得重新挑。所以买纸除了看价格和包数，有三件事更值得拆开看：日常干擦的接触体验、需要湿擦手口时的搭配、以及后续的补货节奏。围绕这三个需求，清风有三款... 赞6 评论18 收藏3查看详情家里的纸该升级了！从厚韧卷纸到湿厕纸，日常清洁更方便买卷纸的时候，很多人习惯先数卷数、再算单价。真正用下来，决定体验的往往是另外几件事：每卷标了多少克、几层、上手柔软还是粗糙、用完之后怎么处理。家庭用纸想省事，与其一种纸包打天下，不如按位置分工：卫生间放厚韧卷纸，洗手池旁和各房间放抽纸，如厕后有湿擦需求，再在卷纸旁边搭配一包湿厕纸。清风的三款纸品——金装有芯卷纸、厚柔抽纸、wiggle御本草湿厕纸，正好对应这三个位置。先看懂四个指标，再谈升级每卷标... 赞0 评论0 收藏0查看详情家里的纸为什么总是不够用？从金榜爆款到40包量贩装，清风囤纸有讲究很多家庭的用纸消耗，其实不是\"用得多\"，而是\"用得集中\"：沙发边只有一包抽纸，擦手、擦嘴、擦桌全靠它，自然提前见底；卫生间卷纸用到了才想起补货。社区里\"一提纸没几天就用完\"\"补货太频繁\"也是高频吐槽。把家里用纸的场景捋清楚，按场景选对规格、一处解决一类需求，\"用得飞快\"和\"补货麻烦\"就能一起解决。清风的三款主力商品——金榜厚柔抽纸、金装卷纸和40包量贩装，正好可以按这个思路来看。先立标准：看厚度和... 赞0 评论0 收藏1查看详情同样是4层卷纸，200克和180克怎么选？清风金装囤货攻略买卷纸时，“一箱27卷”很容易成为比较价格的依据。但卷数相同，每卷标注的重量不同，整箱纸量也有差别。准备给家里补货，除了看多少卷，还值得把重量、层数、柔软度和韧性一起看。这次要比较的清风金装有芯卷纸，分别是200克×27卷和180克×27卷，两款都是4层设计。选择并不复杂：更看重单卷纸量，可以重点看看200克款；日常常备、按需补货，180克款也值得考虑。客厅、餐桌、卧室的高频擦拭，则可以搭配48包... 赞0 评论0 收藏0查看详情家里纸巾别只会放桌上！抽纸、挂抽、湿巾这样搭配更顺手擦手、擦嘴、处理桌上的一点水渍，家里随处都有用纸的需求。但纸买回来了，怎么放、什么时候用哪一种，也会影响日常体验：有的地方放包抽纸就很方便，有时需要湿润擦拭，还有些位置台面不宽裕，挂起来取纸反而更顺手。普通抽纸、纯水湿巾和悬挂式抽纸，可以根据这些需求搭配。先看看三款清风纸品各自的特点，再决定家里哪些位置适合用。清风抽纸金装3层120抽×24包，主打日常用纸的厚韧实用与质价比。... 赞0 评论0 收藏0查看详情卫生间用纸别只囤卷纸！干湿搭配，日常清洁更讲究给卫生间补货，很多人会先看卷纸还剩多少、这次买几卷。备货充足，确实能少些临时缺纸的麻烦，但每天使用时，纸张是否厚实、柔软，擦拭时是否有韧性，同样值得关注。除了选好日常干擦用的卷纸，有湿润擦拭需求时，也可以按需搭配湿厕纸。这一期就从两种卷纸规格和一款湿厕纸出发，看看家庭卫生间用纸怎么选、怎么备更合适。清风有芯卷纸金装4层200克×27卷，重点是高克重与厚韧使用体验。这款主打站内金榜TOP爆款，采用... 赞0 评论0 收藏0查看详情抽纸一定要买4层吗？3层、4层怎么选，清风这几款各有优势买抽纸卡层数的人不少：3层怕薄、怕一擦就散；4层又觉得贵，担心多花的钱不值；有人翻到包装上“300张”“1280张”这类数字，反而更迷糊。先把结论说清楚：层数只是参考信息之一。一张纸好不好用，要看分层工艺、干擦掉屑、湿水韧性、柔软度、单张尺寸和包装规格这几件事的组合——3层不等于将就，4层也不是必须。先讲指标：除了层数，这六件事更值得看看什么影响什么体验怎么理解分层工艺（压花、压边）拉扯时会不会纸... 赞0 评论0 收藏0查看详情纸巾一沾水就破、擦完还掉屑？家用纸品这几个细节值得关注洗手后想擦掉水分，纸却沾水就散；擦完嘴，还得清理留下的纸屑——如果遇到这些情况，换纸时就值得多看看使用特点。价格、包数和层数之外，干擦是否掉屑、湿水后是否有韧性、接触皮肤是否柔软，都会影响每天的取用感受。这几项需要分开看。干擦掉屑，关注的是擦拭后的纸屑残留；湿水易破，关注的是接触水分后的完整性；擦嘴、擦脸时的触感，则要结合柔软度、纸张工艺和单张尺寸判断。只记住一个“厚”字，未必能照顾到所有需求。对... 赞0 评论0 收藏0查看详情国内疯狂星期三：双11正日子 好价清单出炉 该换的趁今天～科沃斯 T90S PRO 扫地机器人3139元、极空间 私有云Z4Pro+ 8G内存四盘位AI 到手价2818.02元、芝华仕 劳伦斯 头层牛皮电动沙发 陨石黑 2.99m 三人位到手价4506.98元、MegaRed 脉拓辅酶Q10胶囊 200mg 90粒到手299元、益节 高钙氨糖软骨素钙片 240粒269元、得宝 抽纸无香4层80抽*20包真M码27.16元等双11正日子到了，购物车躺了半天没敢结算的，先别慌——这波疯三把该买的都盘齐了。家里照片视频越攒越多，一台能装能扩的私有云，把回忆和片库都收好；一台能双面能远程的墨仓机，标书合同一次走完；客厅想换个大件，高靠背电动沙发一躺，追剧打游戏脖子终于有地方靠；地面懒得天天扫，一台带自清洁基站的扫地机器人，出门一趟回来地板已经干干净净；到了这个年纪，辅酶Q10给心脏添把火，氨糖钙片把关节和骨头一起顾上。件件...编辑部小小值| 值164 评论15 收藏31去购买国内疯狂星期三、今日必买：科沃斯 T90S PRO 扫地机器人 上下水超薄零嵌款3139元（下单返3400积分≈340元、晒单返20元京豆）京东现“T90SPRO薄嵌款”目前活动售价4116.47元，下单可参加京东、政府双渠道以旧换新补贴，做到实付到手价3499元，晒单返20元京豆，综合入手低至元3479元。现还可参加站内值友专享活动，通过站内跳转完成下单后填表登记，可获赠实付金额每满100元返10元等值「值得买积分」，上不封顶。满500返50元、满600返60元、满700返70元……依此类推。如此一来“T90SPRO薄嵌款”...专业吃灰| 值6 评论12 收藏2去购买国内必看促销：美的实用小家电一次配齐，双11搭档国补入手最划算大促加国补凑一块的时候，添置小家电是最划算的，尤其是美的这种闭眼选不踩坑的国民品牌，日常用得勤、售后也稳，凑齐一套能用好几年。这次挑了五件厨房和居家必备的实用款，都是实打实的硬卖点，没有花架子功能，叠上现在的补贴优惠，比平时单买省不少。美的小圆宝MJ-FC33破壁机早上想喝口细腻豆浆，又怕机器吵得家家电内行er| 值13 评论13 收藏4去购买科沃斯T80S PLUS：同源技术下放，2K+价位享受越级旗舰清洁体验我家旧扫地机器人用了快5年时间，哪怕是一周打扫3次，吸完尘尘盒依然满满当当，全是棉絮、头发和碎屑。完成扫地任务后，换成拖布再拖一遍，可能是用太长时间了，地面拖完之后总是还会有残留水渍等等，而且清洁能力也大不如从前。再加上扫拖要手动换模块、避障也不算聪明，现在硬件损坏又没配件可买，所以才直接更换了新的扫地机器人——科沃斯T80SPLUS。科沃斯T...数码Geek| 赞404 评论51 收藏229查看详情体验同权，2K+档位扫地机器人标杆——科沃斯 T80S PLUS测评写在前面这几年扫地机器人更新速度真的挺快，从最早的扫地吸尘，到自动拖地、自动洗拖布、自动集尘，功能越做越全，但这些功能往往也是旗舰产品最先用上。尤其滚筒活水洗地这两年逐渐成为高端扫地机器人的重要升级方向，不过想要体验这类技术，预算往往也得跟着往上走。想要享受越级体验，一般就得等一家老字号做技术普惠了，这就不得不提今天的主角科沃斯。科沃斯算是扫地机器人领域的老玩家了，中国扫地机器人市场也已经连续11...附近的开始| 赞252 评论41 收藏215查看详情国内值优选Vol.153、今日必买：双11品质清单上线 升级生活格调 尽享舒心好时光石头 A30 Pro Steam 3.0洗地机到手价2497.95元双11的号角已经吹响，铺天盖地的优惠让人眼花缭乱，攻略看了不少，购物车却越加越迷茫。别慌，这份「宝藏好物清单」就是为你划好的重点——围绕家用电器与数码科技，从改善日常起居的大家电，到随身随行的智能设备，件件都经过实测验证、口碑沉淀，拒绝凑单陷阱，只留真正值得入手的好物。跟着清单走，省钱不省品质。石头编辑部小小值| 值485 评论71 收藏591去购买「好物榜单」双11格力取暖器5款清单：189元起，油汀、暖风机、踢脚线一次选对一场秋雨一场寒，这两天不少地方气温一路走低，暖气还没来，家里的早晚已经能明显感觉到凉意。刚好双11开启，取暖器成了这几天值友们加购较多的品类之一：价格不高，用得上，早买早安心。但取暖器的选择其实不少：油汀、暖风机、踢脚线，各有各的取暖方式，各适合不同的房间和使用习惯。选错了，不是升温慢，就是用起来太吵，或者干燥得难受。格力是国内家喻户晓的家电品牌，以空调起家，在温度控制、制热技术上有长期积累，这一...家电内行er| 赞4 评论9 收藏4查看详情【小编精选】双11电油汀怎么选？这款格力13片宽汀片+专利叶脉油路 让冬天取暖更舒服南方过冬，最难熬的往往不是室外，而是屋里。早上从被窝里出来，光脚踩在地板上的那一下最考验人；晚上坐在书桌前，脚底半天暖不过来；碰上连阴雨，毛巾和袜子晾在室内，两三天过去摸着还是潮的。空调暖得快，可热风一直吹，坐久了脸上发干，风感也躲不开。要是大部分时间都待在卧室、书房这样的房间里，电油汀这种不吹风、慢慢把屋子烘暖的方式，反而更对路。13片汀片配合叶脉型油路，热量传得更开买电油汀时不少人只盯着功率和...家电内行er| 赞3 评论7 收藏0查看详情「选购攻略」格力取暖器天猫双11到手价全解析：油汀、暖风机、踢脚线照着买不纠结各位值友好，双11开门红已经开跑，这两天气温一降，不少人翻出了去年的取暖器，也有人发现旧的不好用了，打算趁大促换一台新的。取暖器和大家电不太一样，单价不高，但种类多：油汀、暖风机、踢脚线，各有各的优势，买错了不是干燥，就是吵，或者放错了地方用不上。所以这篇我想把重点放在\"到手价\"上：同样是格力的取暖器，从279元到499元，价格差在哪里，多花的钱换来了什么，适合放在哪个房间，一次说清楚。我们聚焦天...家电内行er| 赞3 评论9 收藏0查看详情国内必看促销：双11爆发日｜格力取暖器 选购终极清单踢脚线/暖风机/油汀全场景放价，限时锁单！双11爆发日当天，取暖器这类应季品最忌讳“再等等看”。降温一到，好价先没、库存后没，尤其是能进浴室、能语音、能整屋循环的踢脚线，爆发日窗口一过，价格和券池都可能回弹。所以看见合适的价格一定不要错过，好价车走了就只能拍大腿。你家的真实需求对应型号一句话理由客厅/大空间整屋暖，要安静、能进浴室、最好动嘴不动手暖岁NJI-X7022BV-M踢脚线石墨烯速热+IPX4+AI离线语音，一台兜住客厅和浴室...家电内行er| 值3 评论10 收藏0去购买国内爆款清单：双11爆发期 · 格力 暖冬取暖器 必买清单一年里入手取暖器最划算的窗口，就是双11爆发期。国补叠加平台券，一台的差价够再买半台。这份清单把格力全系最能打的五款一次性摊开，从20㎡卧室的整屋恒温，到进浴室洗澡的即热暖风，按场景对号入座，不用再翻参数表。一、NDY23-X6022电热油汀——卧室长效恒温的稳妥之选清单里最\"不会出错\"的一款，也是这几款里销量和口碑最稳的基本盘，开机后屋里的暖意是一层层漫开的，不吹风、不扬尘，特别适合卧室、客厅...家电内行er| 值2 评论10 收藏1去购买国内必看促销：双11终极大促来袭！一文速看 科沃斯 五款主力怎么选！今年双11，科沃斯把几款扫地机和擦窗机集中放价，除了品牌直降，还能叠加京东、政府两边的以旧换新补贴，晒单再返京豆，并有全程价保。下面不按型号堆参数，直接按“谁该买”拆开讲。①厨房油污重、家里有娃：科沃斯X12SPRO扫地机器人核心参数：灵渍深洁2.0、滚筒活水3.0、53AW飓风拔尘、瞬时超充、小科家电内行er| 值170 评论8 收藏25去购买国内科沃斯 【重磅新品】首款全自动扫床机器人B10床上手提除螨仪吸尘器紫外杀菌吸猫狗毛发宠物清洁无线送礼1099元京东现售价1292.94元，支付另享政府补贴立减193.94元，实付到手价1099元，参与晒单赠香氛，另享11.11全程价保、购机返100元（扫地或擦窗机用户）、赢豪礼（购机评价）。家电内行er| 值3 评论14 收藏85去购买国内必看促销：买电饭煲别只看容量！双十一大促不可错过的东芝厨电0涂层、真空吸水、风冷0排气一次选对！双11爆发期入手厨房家电，国补+平台满减+店铺券三重叠加，是全年入手东芝IH饭煲的最佳窗口。作为日系厨电里把\"0涂层健康+IH均匀加热\"做透的品牌，东芝这五款机型覆盖了从单身公寓到三代同堂、从日常焖饭到高压炖肉的全场景需求，全部支持30天价保，现在下单完全不用担心买贵。①白珍珠青春版RC-15DOX家电内行er| 值8 评论13 收藏3去购买爆款清单：双11大促不容错过！美的过冬刚需小家电推荐双11爆发期正是入手小家电的最好时机，国补叠加平台满减再加店铺券，日常舍不得买的提升幸福感好物，现在基本都是全年最低价。这次我们精选了美的四款覆盖厨房烹饪和冬季取暖的爆款单品，从做饭炖汤的电压力锅、炒菜够劲的电磁炉、冬天吃饭不凉菜的暖菜板，到进屋就能暖乎乎的石墨烯暖风机，全都是日常高频使用的硬通货，家电内行er| 赞3 评论17 收藏4查看详情国内值友专享、今日必买：科沃斯 窗宝 W2S PLUS 擦窗机器人 单机款853.5元（晒单返20元京豆、下单返2000积分≈200元）京东现售价1292.94元，支付可参加政府、京东双渠道以旧换新补贴，做到实付1073.5元，晒单再返20元京豆，综合入手价格低至1053.5元。现在此基础上，还可参加站内“值友专享”优惠活动，通过站内跳转完成下单后填表登记（点击），可获赠实付金额每满100元返20元等值「值得买积分」，上不封顶。满5家电内行er| 值18 评论69 收藏73去购买国内今日必买：扫拖机器人 好价汇总填表享折上折/多款达到绝对值京东现“T90SPRO薄嵌款”目前活动售价5175.29元，下单可参加京东、政府双渠道以旧换新补贴，做到实付到手价4314元，晒单返20元京豆，综合入手低至元4294元。现还可参加站内值友专享活动，通过站内跳转完成下单后填表登记，可获赠实付金额每满100元返10元等值「值得买积分」，上不封顶。满50专业吃灰| 值14 评论17 收藏8去购买认准这些技术可避90%的坑！200平业主实测讲透科沃斯全系一、200平清洁，这些机器真的行！曾几何时，我以为住进200平大平层，是我幸福生活的开篇，万万没想到，迎接我的，是扫地、拖地、擦窗喋喋不休的噩梦。但同时，我庆幸自己是热爱尝试科技的人，为了找到200平搞清洁少吃苦或不吃苦的良药，这几年也没少尝试市面上的扫地擦窗机器，但说实在话，200平这个面积，是彻小丫小叮当| 赞356 评论36 收藏267查看详情一年前无意中买了一包抽纸后，我家纸品慢慢全换成了清风开头：从一包抽纸开始的“上头”之路说实话，以前我对纸这件事，是真没什么讲究。超市货架上谁打折我就拿谁，抽纸卷纸混着用，湿巾基本不买，厨房用纸从来想不起来囤。纸嘛，能擦干净不就得了。去年冬天，凑单凑到一箱清风金装厚柔。我记得特别清楚，当时是深夜下单，纯粹为了把满减凑够，连规格都没细看。到货那天我蹲在玄关拆快递，随手抽了一张出来，然后就不动了——这个厚度，这个手感，怎么说呢，厚，但厚得软乎乎的，不是那...M-慢性子| 赞132 评论62 收藏132查看详情双11别瞎囤纸：独居、养猫、有点洁癖的我，把5款清风一次说清楚写在前面：这是一篇双11纸品囤货清单。先交代下背景，你才好判断对不对你胃口，我，单身独居，家里就我跟一只小黑猫生活。工作党加上对生活品质有点讲究，还轻度洁癖：洗手台的纸不能潮、擦脸的纸不能掉屑、马桶边必须干干净净。去年贪便宜囤了箱便宜的抽纸，用了半箱就掉絮、破纸、擦鼻子擦出血，被我全扔了。天天用的东西，真不能只看单价。所以一到双11，我都认真蹲大品牌的好价。为什么在双11囤清风？前几年我是墙头草，...GT_7| 赞143 评论63 收藏141查看详情全家用纸吃到细糠：双11囤纸就选清风，全新大升级品质夯爆了！雪芊影| 赞261 评论44 收藏257查看详情国内双11蛋白粉怎么选？Myprotein这4款热门乳清，健身党按需囤！?双11临近，健身党的囤货清单是不是也该更新了？️毕竟，白天忙着上班，晚上还得抽空练练，想要增肌塑形，除了认真训练，蛋白质补充也不能落下。但每天靠鸡胸肉、鸡蛋、牛奶凑蛋白质，准备起来确实有点麻烦。一款营养扎实、冲泡方便的蛋白粉，就成了不少健身人的日常补给选择。不过，蛋白粉也不是随便挑一袋就行。有人更在小张超爱吃| 值90 评论17 收藏94去购买国内促销线报：丰富好物迷人眼 双11开门红 石头洗地机怎么选？眼见26年度“双十一”年终大促即将迎来开门红，截止至目前洗地机品类的价格战已经打得相当透明。石头A30系列今年铺得很开，从基础旗舰到蒸汽天花板，再到泡沫洗和五合一，五款机型覆盖了不同的清洁痛点，但也让选择变得更绕。结合最新的国补和平台券，几款主力机型都出现了年内少见的低位，尤其是A30Pro3.0跌破1500元、Steam3.0逼近2000元关口，让中高端洗地机的入手门槛比半年前低了一截...专业吃灰| 值266 评论81 收藏320去购买国内科沃斯 双11开门红 · 清洁家电全系列选购指南多重优惠叠加享折上折！今年双11开门红10月30日20点正式开启。科沃斯全系列爆款集中放价：品牌直降、大额满减、国家补贴、免息分期、晒单返京豆、11.11全程价保护航——全年力度最低的一档，错过再等半年。热门机型多，先给大家一张速查表，再逐款说差异：机型开门红价适合谁一句话理由X12SPRO4499元重油污厨房+有娃除菌家庭唯一\"先喷后拖\"的旗舰，吸力也是天花板T90SPRO3299元大户型、地毯硬地混...专业吃灰| 值311 评论19 收藏242去购买家电研究所：2026年双11扫地机怎么选？擦窗机值不值得买？扫床机器人能不能买？科沃斯六款爆品一次讲透双11大促季临近，清洁电器又到了一年中最值得下手的窗口，在这个时间节点，买扫地机只推荐滚筒，选滚筒，一定离不开滚筒活洗首创品牌、连续11年位居中国市场销量第一的科沃斯。科沃斯扫地机从2K到5K怎么挑？擦窗机到底是不是智商税？今年科沃斯清单里新出现的扫床机器人，又值不值得第一批尝鲜？别着急，吃灰君把科沃斯2026年双11的六款爆品都扒了一遍，看完就能帮你挑到最适合你的那款...专业吃灰| 赞285 评论18 收藏201查看详情国内必看促销：双11云鲸清洁全家桶怎么挑？5款口碑尖货深度解析，从AI智能扫地机到免维护洗地机全覆盖每逢双11大促，家庭清洁电器都是值友们重点蹲守的硬通货。尤其今年国家补贴范围持续扩大，平台大促机制层层叠加，不少长期保持高热度的旗舰清洁设备迎来了实打实的价格窗口期。作为近几年在用户口碑与技术体验上不断破圈的品牌，云鲸在软硬件工程上的迭代思路向来明确——从不盲目堆砌虚标参数，而是把研发重心放在如何逐层打消用户在打扫过程中的“动手成本”与“维护焦虑”。面对全屋清洁，不同家庭的户型结构、居住成员以及管...家电内行er| 值173 评论17 收藏135去购买一篇说清三款美的厨房小家电适合谁，看完再下单写在前面妞从怀孕那阵子开始，就很在意厨房里天天要用的东西。以前一个人住，烧个水、煮个饭，凑合凑合就过去了，完全没讲究什么内胆材质、会不会产生异味。但是，孕期和有了孩子以后，就完全不一样了，奶瓶要消毒、辅食要煮，公公婆婆来照顾，所以家里人一多起来，烧水、炖汤的频率直接翻倍，那些便宜货的短板就全暴露出来了。所以妞一边淘汰了那些便宜的东西、一边做了很多关于厨房小家电的功课，也跟着入了一堆美的的东西，之所...著名有钱妞| 赞76 评论106 收藏62查看详情国内喜临门套装组合双十一好价来了！换床别再床架床垫分开买了，只挑睡感就行～双十一超绝好价，一键直达！换床这件事，真正麻烦的从来不是挑款式，而是床架和床垫分开买：尺寸对不上、软硬不统一、送到家还得自己组装一遍，折腾一圈下来，床还没睡上人先累了。喜临门这套走的是组合思路——床架和床垫一起给到，1.8*2米主卧标准尺寸一次到位，睡感从软硬适中到护脊偏硬全部覆盖。你要做的只有一件事：想清楚自己睡哪种感觉。也就是说，差异全在床垫上。下面五套按睡感从「稳妥」到「专项」排列，对号入座即可：喜临门实木软包套装...家居Live| 值9 评论20 收藏9去购买国内必看促销：雷鸟电视双11来袭 影音游戏旗舰85折起近年来，雷鸟旗下爆款鹤6系列电视在画质的多个方面技术突飞猛进，以万象分区QD-MiniLED提升控光精度，用抗反防眩屏与蝶翼星曜屏改善明亮客厅和多人观看时的观感，并通过全通道高刷与多路HDMI2.1覆盖主机游戏需求。对消费者而言，这意味着不必在画质、抗光与游戏性能之间做取舍，按房间尺寸和使用习惯，就家电内行er| 值56 评论17 收藏36去购买国内云鲸 逍遥002 Max 扫地机器人 上下水版4299元（多重优惠）京东现售价4299元，近期优惠。下单+199元得云鲸除螨仪，站内晒单享930ml清洁剂*1，入会领85元配件券，站外晒单享履带拖布*1。专业吃灰| 值17 评论22 收藏11去购买国内雷士双11国补 15%+ 多重福利，晚8限时抢5折锁定晚8，可叠加多重福利，保价双11，享免费安装~雷士照明京东自营旗舰店双11大促福利拉满！锁定晚8开启重磅活动，限量抢实付5折限时优惠，可叠加京东PLUS超级补贴券+政府补贴15%+，1元即可锁定11大权益，吸顶灯、吊灯、浴霸、大路灯多款人气单品直降双11抄底价，多款单品包安装服务，享三年质保。进入直播间还能解锁更多专属折扣福利。——雷士双11爆款单品推荐——雷士未来光白雪5Max大客厅护眼主灯10609l...家居Live| 值3 评论16 收藏46去购买国内双 11 雷士怎么买｜5 款人气热卖款 装修党直接抄作业免单、实付 5 折限时抢，0.1元锁定10大权益雷士照明官方旗舰店双11福利拉满晚8点准时开抢，限量免单、实付5折限时抢，可叠加京东PLUS补贴券+政府15%补贴，0.1元锁定10大权益，吸顶灯、吊灯、浴霸、大路灯多款爆款直降抄底价，部分单品包安装，全程价保11.11，直播间还有专属额外折扣，有需要的朋友建议提前加购，享受更多双11福利~双11今年家居补贴力度是近几年最猛的一次，雷士恰好把超薄工艺、全光谱护...家居Live| 值6 评论16 收藏46去购买国内必看促销：维达双11限时超好价快上车 囤纸正当时爆款低至6折，一次囤够半年维达京东自营旗舰店双11大促进行中，爆款低至6折！限时优惠，错过再等一年！双11到了，又到了给家里纸品补货的时候。抽纸、卷纸、湿厕纸、洗脸巾，这些东西每天都要用好几次，单买不觉得，一年算下来也是笔不小的固定开销。与其用到只剩半包才慌忙下单，不如趁活动一次买齐，卫生间、洗手台、客厅、餐桌都能照顾到。维清洁事务研究所| 值126 评论16 收藏112去购买国内必看促销：电视大厂下场，把分区控光搬到了桌面上雷鸟这几年在电视圈打了很多年价格和配置硬仗，但显示器是另一个江湖，但他最近出的东西让不少人闭了嘴：MiniLED、千级分区、QD量子点这些电视圈压箱底的技术，全都下放到桌面屏上，价格还压得很凶，这让别人怎么玩？毫无疑问，雷鸟背后是TCL和华星光电。面板自家的、MiniLED背光自家的、整机产线自家的数码商品推荐| 值60 评论16 收藏40去购买让解放双手，再进一步：科沃斯双十一选购指南大家买清洁机器人，最初的想法应该都很简单。就是希望它们把家里打扫干净，自己少做些家务。但到了2026年，能扫能拖、能擦玻璃，已经只是基本要求。地面污渍还要不要补拖、缠绕毛发还要不要清理、机器被困还要不要搭把手……这些使用痛点，想必很多人都经历过。所以我觉得，「解放双手」这个说法也该升级了，用「解放身善生的善生| 赞351 评论58 收藏336查看详情2026年度科沃斯选购攻略：从扫地机到擦窗机，新品升级一次说清作为家电玩家，我很早就开始接触科沃斯的各种清洁家电，家里扫地机也是从圆盘拖布一路用到滚筒活水，边用边见证这几年的迭代。与此同时，也经常听到周围人吐槽科沃斯型号太多了，每年还都有换代更新，完全不知道怎么选。所以本篇2026年度的科沃斯选购攻略再次跟进，按\"选购要点→核心参数→预算推荐→误区避坑\"依次展iArter| 赞642 评论63 收藏413查看详情国内必看促销：洁柔双11 把家里要用的纸一次配齐进店领券，爆款低至5.6折双11的购物车里，纸巾永远是最该先囤的一类——每天用、放得住，唯一的问题只是什么时候买最合适。洁柔这次双11大促优惠不要错过：进店先领券，爆款低至5.6折。加入店铺会员可参与0元抽正装试用，再送200积分可用于兑换周边好礼。会员下单实付满48元即可参与抽奖，扫地机器人、赫莲娜黑绷带、不莱玫行李箱等你清洁事务研究所| 值9 评论16 收藏6去购买国内双11清风钜惠来袭，爆款低至6.6折！聚会来袭，品质好物别错过！深耕国内市场、陪伴万千家庭的国民纸品清风，秉持安心柔韧、亲肤舒适的品质，守护居家每一天。依托成熟工艺与高标准品控，将对家人健康的用心藏在每一张纸里。双11活动开启，清风京东自营旗舰店全系列爆款上线，爆款低至6.6折！爆款单品：...清洁事务研究所| 值6 评论21 收藏9去购买国内国家补贴、疯狂星期三：科沃斯 X12S PRO 扫地机器人 水箱版 钛灰银5499元（多重优惠）京东现售价6469.41元，支付另享政府补贴立减970.41元，实付到手价5499元，10月30号晚8点价更低，即日起-10月30日1分钱预定购机享300元配件，参与晒单赠清洁液，另享11.11全程价保。科沃斯最新推出的旗舰定位新品“X12SPRO”没有在单一参数上无效内卷，而是瞄准中式家庭普遍的厨专业吃灰| 值11 评论17 收藏7去购买国内疯狂星期三：双11冲刺周开抢 爆款好价清单来了～科沃斯 X12S PRO 扫地机器人 水箱版到手价5499元、洁柔 艺术油画Face抽纸 4层100抽*20包到手56.76元、海尔 云溪系列 风冷法式门冰箱4299元等双11冲刺周，购物车越凑越难凑？这周三小编把清单重排了一遍：油画抽纸摆上茶几，好看又能用；扫地机器人接下全屋清洁，活水洗地不脏拖；关节营养红瓶趁好价囤足半年量；红米K100ProMax游戏续航全都要；iPhone18Pro长焦视频依旧稳；OPPOFindX9sPro把哈苏双2亿塞进198g；85英寸编辑部小小值| 值182 评论19 收藏231去购买 ✅ 推荐内容不定时更新，记得收藏本文活动时间：10月19日14:00:00—11月30日23:59:59活动奖励：单篇内容下首条有效评论得0.5元现金，多篇下不同有效评论奖励累加，快快发表评论参与活动吧！注意：推荐内容下每篇随机抽取50个有效评论可获取活动奖励；每个用户每篇推荐内容下仅首条有效评论参与活动；评论需原创、真情实感、与内容相关的，ai、复制、抄袭、低质、戾气、高相似评论无法参与活动。 评论规范引导｜评论也有创作引导？是的你没看错，关于评论，小张有话要说～值得买的评论千千万，哪些评论最“好看”？本着让社区氛围越来越好的原则，小张带着「评论规范引导」来啦，希望能帮助值友们更愉快地交流～什么是有效评论？值得买鼓励真实、友善、原创、个人化的内容表达方式。低质灌水、广告引流、辱骂引战等破坏社区氛围的评论都不属于有效评论。有效评论特点：有观点：基于实际使用场景话痨小张| 赞31 评论269 收藏16查看详情活动说明：1. 2026年10月19日14:00:00—2026年11月30日23:59:59；2. 同一用户在单篇推荐内容下有且仅有1次获奖机会（同一ID、同一手机号、同一地址、同一设备、同一IP地址均属于同一用户）；3. 开奖时间及方式：中奖名单预计在活动结束后30个工作日内在本文公示，请收藏、关注本文更新；4. 奖励发放时间：预计在活动获奖名单公示结束后30个工作日内发放完毕；5. 若无符合条件的评论，相关奖励名额轮空；6. 什么值得买对本活动提供解释和咨询服务。 什么值得买","image":"http://y.zdmimg.com/202610/16/6ad1f63651e0d4499.jpg_d200.jpg","keyword":"得物","verify":{"conditions":[],"platform":"京东","ageHours":16.573401666666665,"checks":[{"id":"price","label":"价格解析","ok":false,"detail":"标题里没有明确的到手价，需点原文确认"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 17 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"无价格","detail":"没有可比价格"}},{"title":"三得利 日本直邮三得利山崎1923无年份单一麦芽威士忌43度700ml无盒款 - 624元","url":"https://www.smzdm.com/p/186227608/","date":"2026-11-16T08:08:00.000Z","summary":"天猫国际官方直营此款目前活动售价930元，参与立减271元优惠活动，下单1件，实付低至624元。 天猫国际官方直营","image":"http://y.zdmimg.com/202511/06/690ca8dacec1e922.jpg_d200.jpg","keyword":"得物","verify":{"price":624,"conditions":[],"platform":"天猫","ageHours":16.77340166666667,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 624 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 17 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"624 元"}},{"title":"得力 擦不留痕 橡皮擦 单块装 - 0.53元（需买3件，需用券）","url":"https://www.smzdm.com/p/186224945/","date":"2026-11-16T08:07:00.000Z","summary":"京东此款目前会员价1.2元，下单领取3-2优惠券，参与满1元打9折优惠活动，下单3件，实付低至1.6元。 京东","image":"http://y.zdmimg.com/202611/16/6afaad7b49cc17978.jpg_d200.jpg","keyword":"得物","verify":{"price":0.53,"conditions":["需买3件，需用券"],"platform":"京东","ageHours":16.790068333333334,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 0.53 元 · 条件：需买3件，需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 17 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"0.53 元"}},{"title":"得力 VP475 彩色半砂磨砂橡皮擦 5块装 - 3.4元（需用券）","url":"https://www.smzdm.com/p/186212513/","date":"2026-11-16T07:07:00.000Z","summary":"京东此款目前活动售价10.8元，进入秒杀频道秒杀价5.4元，下单领取满3减2元优惠券，下单1件，实付低至3.4元。 京东","image":"http://y.zdmimg.com/202610/15/6ad0345a6cf9b1786.png_d200.jpg","keyword":"得物","verify":{"price":3.4,"conditions":["需用券"],"platform":"京东","ageHours":17.790068333333334,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 3.4 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 18 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"3.4 元"}},{"title":"得力 80色 双头方杆大容量速干水性马克笔 - 38.95元","url":"https://www.smzdm.com/p/186224132/","date":"2026-11-16T07:06:00.000Z","summary":"水性马克笔以水做溶剂，无刺鼻气味，更有利于孩子健康舒适握笔，适合入门级儿童。笔盒方便收纳，结实耐用，摆放整齐。高密度纤维材质笔头，均匀蓄墨出水流畅，日常使用不易起毛翻毛，让孩子随心画。京东此款目前活动售价77.9元，参与满3件打5折优惠活动，下单1件，凑单2件凑单品，实付低至38.95元。跳转到商品页面后可能会弹出限时折扣，到手价更低～ 京东","image":"http://y.zdmimg.com/202609/02/6a977c1e581999985.png_d200.jpg","keyword":"得物","verify":{"price":38.95,"conditions":[],"platform":"京东","ageHours":17.806735,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 38.95 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 18 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"38.95 元"}},{"title":"得力 72米原纸色修正带 隐形无痕涂改带 - 6.91元（需用券）","url":"https://www.smzdm.com/p/186222273/","date":"2026-11-16T06:50:00.000Z","summary":"京东此款目前活动售价8.91元，可领取满3减2元优惠券，下单1件，实付低至6.91元。 京东","image":"http://y.zdmimg.com/202511/25/692503c903b6d864.png_d200.jpg","keyword":"得物","verify":{"price":6.91,"conditions":["需用券"],"platform":"京东","ageHours":18.073401666666665,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 6.91 元 · 条件：需用券"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 18 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"与上次持平","detail":"6.91 元"}},{"title":"得力 64色 儿童学生易洗三角杆丙烯马克笔 - 32.95元","url":"https://www.smzdm.com/p/186223344/","date":"2026-11-16T06:42:00.000Z","summary":"京东此款目前活动售价65.9元，参与满3件打5折优惠活动，下单1件，凑单2件凑单品，实付低至32.95元。限时立减到手价更低～ 京东","image":"http://y.zdmimg.com/202608/24/6a8c54591df9e4780.png_d200.jpg","keyword":"得物","verify":{"price":32.95,"conditions":[],"platform":"京东","ageHours":18.206735,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 32.95 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 18 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"32.95 元"}},{"title":"得力 40张丹途160g 黑白灵感本 100*100 马克笔专用本 - 2.55元","url":"https://www.smzdm.com/p/186223608/","date":"2026-11-16T06:35:00.000Z","summary":"京东该商品店铺会员价5.1元，参与满3件总价打5折活动，下单3件，单件到手价低至2.55元。 京东","image":"http://y.zdmimg.com/202611/16/6afaa4409d3595690.jpg_d200.jpg","keyword":"得物","verify":{"price":2.55,"conditions":[],"platform":"京东","ageHours":18.323401666666665,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 2.55 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 18 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"2.55 元"}},{"title":"得力 LE124 电子闹钟 白色 - 18.9元","url":"https://www.smzdm.com/p/186223025/","date":"2026-11-16T06:24:00.000Z","summary":"京东此款目前活动售价18.9元，下单1件，实付低至18.9元。 京东","image":"http://y.zdmimg.com/202607/27/6a67089777ba4362.png_d200.jpg","keyword":"得物","verify":{"price":18.9,"conditions":[],"platform":"京东","ageHours":18.506735,"checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 18.9 元"},{"id":"fresh","label":"时效","ok":true,"detail":"发布于 19 小时前（窗口 48h）"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"18.9 元"}},{"title":"移动端、88VIP：新疆恐龙蛋李子新鲜水果红布林李子当季整箱新疆直达空运 - 44.56元","url":"https://www.smzdm.com/p/158402130/","summary":"天猫超市该商品正在促销，参加满1件打9.5折活动，最终到手价44.56元/件，喜欢可入。 天猫超市 扫码购","image":"http://y.zdmimg.com/202509/23/68d29ca5984e43711.jpg_d200.jpg","keyword":"红布林","verify":{"price":44.56,"conditions":[],"platform":"天猫","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 44.56 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"44.56 元"}},{"title":"88VIP：无品牌 中国大陆 恐龙蛋李子 50g-80g 2斤 - 46.55元","url":"https://www.smzdm.com/p/158398130/","summary":"天猫超市此款目前活动售价69.9元，参与满1件打9.5折，立减20.9元优惠活动，下单1件，实付低至46.55元。 天猫超市","image":"http://y.zdmimg.com/202509/23/68d29ca5984e43711.jpg_d200.jpg","keyword":"红布林","verify":{"price":46.55,"conditions":[],"platform":"天猫","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 46.55 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"天猫（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"46.55 元"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 过期 | 11.13元","url":"https://www.smzdm.com/p/125249383/","summary":"京东此款目前活动售价15.9元，参与满1件打7折优惠活动，下单1件，实付低至11.13元，近期好价。叠加活动：满1件打7折 京东","image":"http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg","keyword":"红布林","verify":{"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":false,"detail":"标题里没有明确的到手价，需点原文确认"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"无价格","detail":"没有可比价格"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 11.42元","url":"https://www.smzdm.com/p/124200498/","summary":"京东此款目前活动售价12.9元，下单参与满1件打9折优惠活动，实付低至11.42元，近期好价。叠加活动：满1件打9折 京东","image":"http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg","keyword":"红布林","verify":{"price":11.42,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 11.42 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"较上次更低","detail":"19.9 → 11.42 元（-42.6%），连续走低可入"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 12.9元","url":"https://www.smzdm.com/p/124137110/","summary":"京东此款目前活动售价12.9元，近期好价。 京东","image":"http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg","keyword":"红布林","verify":{"price":12.9,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 12.9 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"较上次更高","detail":"11.42 → 12.9 元（+13%），等回落"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 过期 | 11.61元","url":"https://www.smzdm.com/p/122775900/","summary":"京东此款目前活动售价12.9元，下单参与满1件打9折优惠活动，实付低至11.61元，近期好价。叠加活动：满1件打9折 京东","image":"http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg","keyword":"红布林","verify":{"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":false,"detail":"标题里没有明确的到手价，需点原文确认"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"无价格","detail":"没有可比价格"}},{"title":"概率券：Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 9.13元","url":"https://www.smzdm.com/p/121883182/","summary":"京东此款目前活动售价12.9元，下单参与满2件打8折优惠活动，PLUS会员立减0.19元/件，领取商详弹窗2.1-2优惠券，下单2件，实付低至18.26元，近期好价。叠加活动：满2件打8折 京东","image":"http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg","keyword":"红布林","verify":{"price":9.13,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 9.13 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"9.13 元"}},{"title":"Mr.Seafood 京鲜生 红布林李子 1kg装 单果约70g以上 生鲜水果 红布林 1kg 单果约70g - 16.9元","url":"https://www.smzdm.com/p/121623273/","summary":"京东此款目前活动售价16.9元，近期好价。 京东","image":"http://y.zdmimg.com/202408/04/66aebf9508b7b1751.jpg_d200.jpg","keyword":"红布林","verify":{"price":16.9,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 16.9 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"较上次更高","detail":"15.21 → 16.9 元（+11.1%），等回落"}},{"title":"Mr.Seafood 京鲜生 红布林李子 1kg装 单果约70g以上 生鲜水果 红布林 1kg 单果约70g - 15.21元","url":"https://www.smzdm.com/p/121163738/","summary":"京东此款目前活动售价16.9元，下单参与满1件打9折优惠活动，实付低至15.21元，近期好价。叠加活动：满1件打9折 京东","image":"http://y.zdmimg.com/202408/04/66aebf9508b7b1751.jpg_d200.jpg","keyword":"红布林","verify":{"price":15.21,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 15.21 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"较上次更低","detail":"16.9 → 15.21 元（-10%），连续走低可入"}},{"title":"探味枝头 新疆恐龙蛋李子味帝3斤大果50-70g礼盒装红肉杏李红布林源头直发 - 售罄 | 88元（需用券）","url":"https://www.smzdm.com/p/119482702/","summary":"此商品目前在京东商城特价，可参加满99元减10元活动，到手价88元，感兴趣的值友不容错过。叠加优惠券：满99元减10元 京东","image":"http://y.zdmimg.com/202407/17/669756dfaccf58763.jpg_d200.jpg","keyword":"红布林","verify":{"conditions":["需用券"],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":false,"detail":"标题里没有明确的到手价，需点原文确认"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":false,"detail":"到手价依赖券/活动条件，过期或拼单失败价会变"}],"risks":["到手价依赖券/活动条件，过期或拼单失败价会变"]},"baseline":{"verdict":"无价格","detail":"没有可比价格"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 10.71元","url":"https://www.smzdm.com/p/118514353/","summary":"京东此款目前活动售价11.9元，下单参与满1件打9折优惠活动，实付低至10.71元，近期好价。叠加活动：满1件打9折 京东","image":"http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg","keyword":"红布林","verify":{"price":10.71,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 10.71 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"较上次更低","detail":"12.9 → 10.71 元（-17%），连续走低可入"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 19.9元","url":"https://www.smzdm.com/p/118197106/","summary":"京东此款目前活动售价19.9元，近期好价。 京东","image":"http://qny.smzdm.com/202407/04/668621dc1db375320.jpg_d200.jpg","keyword":"红布林","verify":{"price":19.9,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 19.9 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"较上次更高","detail":"10.71 → 19.9 元（+85.8%），等回落"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 过期 | 10.71元","url":"https://www.smzdm.com/p/117870086/","summary":"京东此款目前活动售价11.9元，下单参与满1件打9折优惠活动，实付低至10.71元，近期好价。叠加活动：满1件打9折 京东","image":"http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg","keyword":"红布林","verify":{"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":false,"detail":"标题里没有明确的到手价，需点原文确认"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"无价格","detail":"没有可比价格"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 13.93元","url":"https://www.smzdm.com/p/117219148/","summary":"京东此款目前活动售价19.9元，下单参与满1件打7折优惠活动，实付低至13.93元，近期好价。叠加活动：满1件打7折 京东","image":"http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg","keyword":"红布林","verify":{"price":13.93,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 13.93 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"较上次更低","detail":"19.9 → 13.93 元（-30%），连续走低可入"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 19.9元","url":"https://www.smzdm.com/p/116400343/","summary":"京东此款目前活动售价19.9元，近期好价。 京东","image":"http://qny.smzdm.com/202208/11/62f4c529820e12677.jpg_d200.jpg","keyword":"红布林","verify":{"price":19.9,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 19.9 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"较上次更高","detail":"13.93 → 19.9 元（+42.9%），等回落"}},{"title":"Mr.Seafood 京鲜生 红布林李子 单果70g 500g - 19.9元","url":"https://www.smzdm.com/p/115137469/","summary":"京东该商品正在热销，最终到手价19.9元/件，喜欢可入。 京东","image":"http://y.zdmimg.com/202406/06/6660d6464d2909543.jpg_d200.jpg","keyword":"红布林","verify":{"price":19.9,"conditions":[],"platform":"京东","checks":[{"id":"price","label":"价格解析","ok":true,"detail":"到手价 19.9 元"},{"id":"fresh","label":"时效","ok":false,"detail":"无发布时间"},{"id":"platform","label":"平台","ok":true,"detail":"京东（SMZDM 爆料/好价经平台编辑审核，来源可信度中高）"},{"id":"risk","label":"风险标记","ok":true,"detail":"未发现明显风险信号"}],"risks":[]},"baseline":{"verdict":"与上次持平","detail":"19.9 元"}}];
+</script>
+</body></html>

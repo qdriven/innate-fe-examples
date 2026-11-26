@@ -1,0 +1,7 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+minimumReleaseAgeExclude:
+  - lucide-react@1.77.0
+  - '@shadcn/registry@0.2.2'
+  - shadcn@4.23.1

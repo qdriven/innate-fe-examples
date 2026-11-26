@@ -1,0 +1,11 @@
+$ spark version
+spark v0.4.0
+  commit:     ca284b4
+  build date: 2026-11-15T10:38:42Z
+
+$ spark git url
+ssh://git@ssh.github.com:443/qdriven/innate-vytdl.git
+
+$ gh repo list qdriven --limit 2
+qdriven/innate-vytdl	vYtDL CLI — Go/TUI wrapper around yt-dlp with embed and auto-download	public	2026-11-16T15:43:05Z
+qdriven/agent-way		private	2026-11-16T15:40:07Z
