@@ -12,6 +12,20 @@ pnpm install
 pnpm dev          # = bun run cli dev --profile examples-all
 ```
 
+### 环境问题先问 doctor（别自己猜）
+
+```bash
+innate-fe-cli doctor      # 工具链 / 私有源 / 工作区 / pnpm store 四层体检，只读
+innate-fe-cli setup       # 一键装环境：node→pnpm→bun→全局 CLI→私有源→依赖→收尾体检
+```
+
+新机器 / 新项目从零起步，用框架仓的 `innate-fe-cli init <dir>` 直接生成骨架
+（装完依赖就能 build，也能直接被壳挂上）；一键式发布用 `innate-fe-cli release`。
+用法见框架仓 `docs/use-cases/11-one-command-setup.md`。
+
+> `cli dev` 是 **fail-fast** 的：它起的子进程（壳 / live iframe）里死一个，
+> 整组都会跟着停。排查端口占用时别随手 kill 它起的进程。
+
 - **默认 profile 就是 `examples-all`**（`plugins.registry.yaml` 的 `defaultProfile`），`pnpm dev` 不带参数即全量。
 - 显式等价：`pnpm dev examples-all` / `bun run cli dev --profile examples-all`。
 - **不要**用 `empty` / 单 domain / 单 iframe profile 做常规任务验收，除非任务明确只要空壳。
@@ -21,7 +35,7 @@ pnpm dev          # = bun run cli dev --profile examples-all
 | 类型 | id | 说明 |
 |------|-----|------|
 | domain（壳内） | admin-tanstack, order-admin, making, awesome, sqlite-admin, edu-notes, project-management | 编译进壳接缝 |
-| 静态 iframe | web-showcase, wandesk-ui, kids-playground-ui | 缺产物时自动 `prepare`/build |
+| 静态 iframe | web-showcase, wandesk-ui, kids-playground-ui, innate-site | 缺产物时自动 `prepare`/build |
 | live iframe | admin-nextjs **:4012**, skel-lean-ui **:4011** | dev plan 按 plugin.json 自动拉起 |
 | 宿主壳 | webshell **:4020** | `shell:` 指向框架仓壳 |
 
