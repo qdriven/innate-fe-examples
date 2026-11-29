@@ -94,6 +94,18 @@ describe("OrdersTable", () => {
     expect(screen.getByText("还没有订单")).toBeTruthy()
   })
 
+  it("每一行都渲染客户头像（客户名缩写）", () => {
+    const { container } = render(
+      <OrdersTable orders={ORDERS} onCancel={vi.fn()} />
+    )
+    const avatars = container.querySelectorAll('[data-slot="avatar"]')
+    expect(avatars.length).toBe(ORDERS.length)
+    // 头像内容 = 客户名前两字；客户名本体仍在同一格里
+    expect(avatars[0]?.textContent).toBe("华东")
+    expect(avatars[1]?.textContent).toBe("临港")
+    expect(screen.getByText("华东智造有限公司")).toBeTruthy()
+  })
+
   it("状态筛选框显示中文标签而不是原始值", () => {
     render(<OrdersTable orders={ORDERS} onCancel={vi.fn()} />)
     // Base UI 的 SelectValue 不给 items 映射时会直接渲染原始 value（"all"）

@@ -62,6 +62,7 @@ import {
   type OrderCategory,
   type OrderStatus,
 } from "../../lib/orders/types"
+import { CustomerAvatar } from "./customer-avatar"
 import { OrderStatusBadge } from "./order-status-badge"
 
 /**
@@ -260,6 +261,12 @@ export function OrdersTable({
       {
         accessorKey: "customer",
         header: ({ column }) => <SortableHeader column={column} title="客户" />,
+        cell: ({ row }) => (
+          <div className="flex items-center gap-2">
+            <CustomerAvatar name={row.original.customer} />
+            <span className="truncate">{row.original.customer}</span>
+          </div>
+        ),
       },
       {
         accessorKey: "status",
