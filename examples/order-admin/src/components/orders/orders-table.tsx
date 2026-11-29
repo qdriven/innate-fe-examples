@@ -191,6 +191,15 @@ export function OrdersTable({
       ),
     [orders, selectedIds]
   )
+  /**
+   * 选中态的单一来源：已勾选 ∩ 仍可取消。
+   * 行高亮、勾选框、已选计数都读它——状态流转后（如批量取消后重新加载）
+   * 立刻失效，不会留下「勾着却不可批量操作」的行。
+   */
+  const selectedOrderIds = useMemo(
+    () => new Set(selectedOrders.map((order) => order.id)),
+    [selectedOrders]
+  )
 
   const columns = useMemo<ColumnDef<Order>[]>(
     () => [
@@ -203,8 +212,10 @@ export function OrdersTable({
             .map((row) => row.original.id)
           const allSelected =
             selectableIds.length > 0 &&
-            selectableIds.every((id) => selectedIds.has(id))
-          const someSelected = selectableIds.some((id) => selectedIds.has(id))
+            selectableIds.every((id) => selectedOrderIds.has(id))
+          const someSelected = selectableIds.some((id) =>
+            selectedOrderIds.has(id)
+          )
           return (
             <div className="flex items-center justify-center">
               <Checkbox
@@ -225,7 +236,7 @@ export function OrdersTable({
           return (
             <div className="flex items-center justify-center">
               <Checkbox
-                checked={selectedIds.has(order.id)}
+                checked={selectedOrderIds.has(order.id)}
                 disabled={!cancellable}
                 onCheckedChange={(checked) =>
                   toggleOne(order.id, Boolean(checked))
@@ -334,7 +345,7 @@ export function OrdersTable({
         },
       },
     ],
-    [onCancel, onPeek, router, selectedIds, toggleMany, toggleOne]
+    [onCancel, onPeek, router, selectedOrderIds, toggleMany, toggleOne]
   )
 
   // TanStack Table 返回可变闭包，跳过 React Compiler 记忆化（同 admin-composites DataTable）
@@ -475,7 +486,16 @@ export function OrdersTable({
               </TableRow>
             ) : (
               rows.map((row) => (
-                <TableRow key={row.id}>
+                <TableRow
+                  key={row.id}
+                  // 选中的行给视觉确认：@innate/ui 的 TableRow 用
+                  // data-[state=selected] 上底色（同 admin-composites DataTable）
+                  data-state={
+                    selectedOrderIds.has(row.original.id)
+                      ? "selected"
+                      : undefined
+                  }
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
                       {flexRender(

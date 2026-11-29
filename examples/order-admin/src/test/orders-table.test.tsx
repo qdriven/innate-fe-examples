@@ -293,4 +293,75 @@ describe("OrdersTable 批量选择", () => {
       ])
     })
   })
+
+  it("勾选后该行进入选中态（视觉确认），取消勾选后退出", async () => {
+    render(
+      <OrdersTable
+        orders={ORDERS}
+        onCancel={vi.fn()}
+        onBulkCancel={vi.fn()}
+      />
+    )
+    const rowState = (orderId: string) =>
+      screen.getByText(orderId).closest("tr")?.getAttribute("data-state")
+
+    expect(rowState("ORD-2026-0002")).toBeNull()
+
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "选择订单 ORD-2026-0002" })
+    )
+    await waitFor(() => {
+      expect(rowState("ORD-2026-0002")).toBe("selected")
+    })
+    // 未选中的行不进入选中态
+    expect(rowState("ORD-2026-0001")).toBeNull()
+
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "选择订单 ORD-2026-0002" })
+    )
+    await waitFor(() => {
+      expect(rowState("ORD-2026-0002")).toBeNull()
+    })
+  })
+
+  it("订单变为不可取消后自动退出选中态（不留勾着却不可批量操作的行）", async () => {
+    const { rerender } = render(
+      <OrdersTable
+        orders={ORDERS}
+        onCancel={vi.fn()}
+        onBulkCancel={vi.fn()}
+      />
+    )
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "选择订单 ORD-2026-0002" })
+    )
+    await waitFor(() => {
+      expect(
+        screen.getByText("ORD-2026-0002").closest("tr")?.getAttribute("data-state")
+      ).toBe("selected")
+    })
+
+    // 订单被取消（终态）后重新渲染：行与勾选框都不再显示为选中
+    rerender(
+      <OrdersTable
+        orders={ORDERS.map((order) =>
+          order.id === "ORD-2026-0002"
+            ? { ...order, status: "cancelled" as const }
+            : order
+        )}
+        onCancel={vi.fn()}
+        onBulkCancel={vi.fn()}
+      />
+    )
+    await waitFor(() => {
+      expect(
+        screen.getByText("ORD-2026-0002").closest("tr")?.getAttribute("data-state")
+      ).toBeNull()
+    })
+    expect(
+      screen
+        .getByRole("checkbox", { name: "选择订单 ORD-2026-0002（不可取消）" })
+        .getAttribute("aria-checked")
+    ).not.toBe("true")
+  })
 })
