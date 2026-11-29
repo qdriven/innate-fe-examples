@@ -37,6 +37,8 @@ profiles:
         from: examples/admin-tanstack
       - id: order-admin
         from: examples/order-admin
+      - id: order-system
+        from: examples/order-system
       - id: making
         from: examples/making
       - id: awesome
