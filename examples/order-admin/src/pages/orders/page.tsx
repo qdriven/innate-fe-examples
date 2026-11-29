@@ -87,7 +87,7 @@ export function OrdersPage() {
 
   return (
     <PageContainer
-      pageTitle="订单管理"
+      pageTitle="订单管理 · A2 探针"
       pageDescription="黄金样例：列表、筛选、状态流转。"
     >
       {loading ? (
