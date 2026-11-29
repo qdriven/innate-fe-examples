@@ -23,11 +23,24 @@ import {
  * 切真实后端时把实现换成 fetch，页面零改动。
  */
 
-const LATENCY_MS = 80
+const DEFAULT_LATENCY_MS = 80
+
+/**
+ * mock 延迟：默认 80ms。
+ * URL 带 `?latency=<ms>` 时按该值模拟慢网 / 超时（验收加载态用：
+ * 骨架屏 → 加载较慢 → 超时重试），例如 `/order-admin/orders?latency=3000`。
+ */
+function resolveLatencyMs(): number {
+  if (typeof window === "undefined") return DEFAULT_LATENCY_MS
+  const raw = new URLSearchParams(window.location.search).get("latency")
+  if (raw === null) return DEFAULT_LATENCY_MS
+  const parsed = Number(raw)
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : DEFAULT_LATENCY_MS
+}
 
 function delay(): Promise<void> {
   return new Promise((resolve) => {
-    setTimeout(resolve, LATENCY_MS)
+    setTimeout(resolve, resolveLatencyMs())
   })
 }
 

@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -6,9 +7,13 @@ import {
   within,
 } from "@testing-library/react"
 import type { ReactNode } from "react"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { resetOrders } from "../lib/orders/mock-data"
-import { OrdersPage } from "../pages/orders/page"
+import {
+  ORDERS_LOAD_SLOW_MS,
+  ORDERS_LOAD_TIMEOUT_MS,
+  OrdersPage,
+} from "../pages/orders/page"
 
 vi.mock("../lib/routing", () => ({
   AppLink: ({ href, children }: { href: string; children?: ReactNode }) => (
@@ -114,5 +119,57 @@ describe("OrdersPage 抽屉查看", () => {
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull()
     })
+  })
+})
+
+describe("OrdersPage 加载态", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    window.history.replaceState({}, "", "/")
+  })
+
+  it("加载偏慢时保留骨架屏，并提示「加载较慢」", async () => {
+    // ?latency= 模拟慢网（见 lib/orders/service.ts）
+    window.history.replaceState({}, "", "/orders?latency=3000")
+    vi.useFakeTimers()
+    render(<OrdersPage />)
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(ORDERS_LOAD_SLOW_MS)
+    })
+
+    expect(screen.getByText(/加载较慢/)).toBeTruthy()
+    // 骨架屏不撤：结构继续占位，内容到位时不跳动
+    expect(
+      document.querySelectorAll('[data-slot="skeleton"]').length
+    ).toBeGreaterThan(0)
+  })
+
+  it("加载超时转错误态，并给出重试入口", async () => {
+    window.history.replaceState({}, "", "/orders?latency=60000")
+    vi.useFakeTimers()
+    render(<OrdersPage />)
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(ORDERS_LOAD_TIMEOUT_MS)
+    })
+
+    expect(screen.getByText("订单加载超时")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "重试" })).toBeTruthy()
+  })
+
+  it("加载正常时不显示「加载较慢」", async () => {
+    window.history.replaceState({}, "", "/orders?latency=100")
+    vi.useFakeTimers()
+    render(<OrdersPage />)
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(200)
+    })
+
+    expect(screen.queryByText(/加载较慢/)).toBeNull()
+    expect(
+      screen.getAllByRole("checkbox", { name: /选择订单/ }).length
+    ).toBeGreaterThan(0)
   })
 })

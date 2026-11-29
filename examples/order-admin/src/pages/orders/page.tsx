@@ -8,6 +8,7 @@ import {
   AlertTitle,
   Button,
   Skeleton,
+  Spinner,
 } from "@innate/ui"
 import { CancelOrderDialog } from "../../components/orders/cancel-order-dialog"
 import { BulkCancelOrdersDialog } from "../../components/orders/bulk-cancel-orders-dialog"
@@ -19,7 +20,12 @@ import {
   transitionOrderStatus,
 } from "../../lib/orders/service"
 import type { Order } from "../../lib/orders/types"
-import { useAsync } from "../../lib/use-async"
+import { AsyncTimeoutError, useAsync } from "../../lib/use-async"
+
+/** 加载超过该时长仍未返回 → 骨架屏保留，并追加「加载较慢」提示。 */
+export const ORDERS_LOAD_SLOW_MS = 1000
+/** 加载超过该时长仍未返回 → 判定超时，转错误态（给重试入口）。 */
+export const ORDERS_LOAD_TIMEOUT_MS = 10000
 
 function OrdersTableSkeleton() {
   return (
@@ -31,8 +37,30 @@ function OrdersTableSkeleton() {
   )
 }
 
+/**
+ * 加载偏慢时的提示：骨架屏继续占位（结构不跳动），另给一句「仍在加载」。
+ * 只放文案不放计时器——动画的 Spinner 已经承担了「没卡死」的信号。
+ */
+function SlowLoadingNotice() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2 text-sm"
+    >
+      <Spinner aria-hidden="true" />
+      <span>
+        加载较慢（已超过 {ORDERS_LOAD_SLOW_MS / 1000} 秒），仍在继续加载，请稍候。
+      </span>
+    </div>
+  )
+}
+
 export function OrdersPage() {
-  const { data, loading, error, reload } = useAsync(() => listOrders(), [])
+  const { data, loading, error, slow, reload } = useAsync(() => listOrders(), [], {
+    slowAfterMs: ORDERS_LOAD_SLOW_MS,
+    timeoutMs: ORDERS_LOAD_TIMEOUT_MS,
+  })
   const [cancelling, setCancelling] = useState<Order | null>(null)
   const [bulkTargets, setBulkTargets] = useState<readonly Order[] | null>(null)
   // 抽屉查看：持有目标订单与 Sheet 开关（同 CancelOrderDialog 的持有模式）
@@ -91,11 +119,20 @@ export function OrdersPage() {
       pageDescription="黄金样例：列表、筛选、状态流转。"
     >
       {loading ? (
-        <OrdersTableSkeleton />
+        <div className="space-y-3">
+          {slow ? <SlowLoadingNotice /> : null}
+          <OrdersTableSkeleton />
+        </div>
       ) : error ? (
         <Alert variant="destructive">
-          <AlertTitle>订单加载失败</AlertTitle>
-          <AlertDescription>{error.message}</AlertDescription>
+          <AlertTitle>
+            {error instanceof AsyncTimeoutError ? "订单加载超时" : "订单加载失败"}
+          </AlertTitle>
+          <AlertDescription>
+            {error instanceof AsyncTimeoutError
+              ? `等待超过 ${ORDERS_LOAD_TIMEOUT_MS / 1000} 秒仍未返回，请重试。`
+              : error.message}
+          </AlertDescription>
           <div className="mt-3">
             <Button variant="outline" size="sm" onClick={reload}>
               <RefreshCwIcon data-icon />
