@@ -173,6 +173,47 @@ async function main() {
   const rowsDraft = await page.locator("tbody tr").count().catch(() => -1)
   check(`状态过滤：草稿 ${rowsDraft} 行（种子 3 条）`, rowsDraft === 3)
 
+  // 3d. 批量取消（workspace-list 场景的批量动作三段式）：
+  //     行选 → 批量操作入口 → 二次确认 → 订单流转为已取消。
+  //     复位状态筛选到「全部状态」才能看到并勾选 ORD-2026-0003（已发货，非终态）。
+  await page.getByRole("combobox").nth(0).click()
+  await page.getByRole("option", { name: "全部状态" }).click()
+  await page.waitForTimeout(300)
+  await page.getByRole("checkbox", { name: "选择订单 ORD-2026-0003" }).click()
+  check(
+    "勾选后出现批量操作入口",
+    await page
+      .getByRole("button", { name: "批量操作" })
+      .isVisible()
+      .catch(() => false)
+  )
+  await page.getByRole("button", { name: "批量操作" }).click()
+  await page.getByRole("menuitem", { name: "批量取消" }).click()
+  const bulkDialog = page.getByRole("alertdialog").filter({ hasText: /批量取消/ })
+  check(
+    "批量取消二次确认弹窗（列出待取消订单）",
+    await bulkDialog.isVisible({ timeout: 10000 }).catch(() => false)
+  )
+  check(
+    "二次确认弹窗含待取消订单号 ORD-2026-0003",
+    (await bulkDialog.textContent().catch(() => ""))?.includes("ORD-2026-0003")
+  )
+  await page.getByRole("button", { name: "确认批量取消" }).click()
+  await page.waitForTimeout(1200)
+  check(
+    "确认后提示已取消笔数",
+    await page
+      .getByText("已取消 1 笔订单")
+      .isVisible({ timeout: 5000 })
+      .catch(() => false)
+  )
+  const bulkAfter = await page
+    .getByRole("checkbox", { name: "选择订单 ORD-2026-0003（不可取消）" })
+    .getAttribute("aria-disabled")
+    .catch(() => null)
+  check("确认后 ORD-2026-0003 已转终态（不可再勾选）", bulkAfter === "true")
+  await shot("03d-bulk-cancel")
+
   // 4. 行操作 → 抽屉查看订单详情
   const rowMenu = page.getByRole("button", { name: "订单操作" }).first()
   if (await rowMenu.isVisible().catch(() => false)) {

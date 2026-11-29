@@ -7,6 +7,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
+  Spinner,
 } from "@innate/ui"
 import type { Order } from "../../lib/orders/types"
 
@@ -14,6 +15,9 @@ const PREVIEW_LIMIT = 5
 
 /**
  * 批量取消二次确认：列出将被取消的订单（超过 5 笔只预览前 5 笔）。
+ *
+ * busy（批量处理中）给出明确进度与撤销边界——workspace-list 场景规范
+ * 「审计与状态」要求异步批量任务运行中有进度提示，且确认后不可撤销。
  */
 export function BulkCancelOrdersDialog({
   orders,
@@ -48,10 +52,19 @@ export function BulkCancelOrdersDialog({
             ) : null}
           </AlertDialogDescription>
         </AlertDialogHeader>
+        {busy ? (
+          <p
+            role="status"
+            className="flex items-center gap-2 text-sm text-muted-foreground"
+          >
+            <Spinner className="size-4" aria-hidden />
+            正在取消 {count} 笔订单，已提交不可撤销…
+          </p>
+        ) : null}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={busy}>再想想</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm} disabled={busy}>
-            确认批量取消
+            {busy ? "取消中…" : "确认批量取消"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

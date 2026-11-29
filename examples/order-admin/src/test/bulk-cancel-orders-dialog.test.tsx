@@ -49,4 +49,20 @@ describe("BulkCancelOrdersDialog", () => {
     )
     expect(screen.queryByText("确认批量取消")).toBeNull()
   })
+
+  it("批量处理中给出进度提示，并锁住确认与再想想", () => {
+    render(
+      <BulkCancelOrdersDialog
+        orders={ORDERS}
+        busy
+        onClose={vi.fn()}
+        onConfirm={vi.fn()}
+      />
+    )
+    expect(screen.getByText(/正在取消 2 笔订单/)).toBeTruthy()
+    const action = screen.getByText("取消中…") as HTMLButtonElement
+    expect(action.disabled).toBe(true)
+    const cancel = screen.getByText("再想想") as HTMLButtonElement
+    expect(cancel.disabled || cancel.getAttribute("aria-disabled")).toBeTruthy()
+  })
 })
