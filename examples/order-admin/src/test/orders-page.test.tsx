@@ -6,7 +6,7 @@ import {
   within,
 } from "@testing-library/react"
 import type { ReactNode } from "react"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import { resetOrders } from "../lib/orders/mock-data"
 import { OrdersPage } from "../pages/orders/page"
 
@@ -37,6 +37,26 @@ beforeEach(() => {
   toastSuccess.mockClear()
   toastWarning.mockClear()
   toastError.mockClear()
+})
+
+// jsdom 没有实现 Blob URL 下载，这里补上最小替身并屏蔽 anchor 导航
+const createObjectURL = vi.fn(() => "blob:mock")
+const revokeObjectURL = vi.fn()
+const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, "click")
+
+beforeAll(() => {
+  Object.defineProperty(URL, "createObjectURL", {
+    value: createObjectURL,
+    configurable: true,
+  })
+  Object.defineProperty(URL, "revokeObjectURL", {
+    value: revokeObjectURL,
+    configurable: true,
+  })
+})
+
+afterAll(() => {
+  anchorClick.mockRestore()
 })
 
 describe("OrdersPage 批量取消", () => {
@@ -114,5 +134,59 @@ describe("OrdersPage 抽屉查看", () => {
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull()
     })
+  })
+})
+
+describe("OrdersPage 导出订单", () => {
+  it("点「导出订单」打开弹窗，确认后导出当前筛选结果并提示笔数", async () => {
+    render(<OrdersPage />)
+
+    // 列表异步加载
+    fireEvent.click(await screen.findByText("导出订单"))
+
+    const dialog = await screen.findByRole("dialog")
+    expect(within(dialog).getByText("导出订单")).toBeTruthy()
+    expect(within(dialog).getByText("当前筛选结果")).toBeTruthy()
+
+    fireEvent.click(within(dialog).getByText("导出 CSV"))
+
+    await waitFor(() => {
+      expect(toastSuccess).toHaveBeenCalledWith("已导出 9 笔订单（CSV）")
+    })
+    expect(createObjectURL).toHaveBeenCalledTimes(1)
+    expect(anchorClick).toHaveBeenCalledTimes(1)
+  })
+
+  it("勾选订单后默认导出勾选项", async () => {
+    render(<OrdersPage />)
+
+    const checkbox = await screen.findByRole("checkbox", {
+      name: "选择订单 ORD-2026-0002",
+    })
+    fireEvent.click(checkbox)
+    fireEvent.click(await screen.findByText("导出订单"))
+
+    const dialog = await screen.findByRole("dialog")
+    // 默认选中「已选订单」口径
+    const selectedRadio = within(dialog).getByRole("radio", {
+      name: /已选订单/,
+    })
+    expect(selectedRadio.getAttribute("aria-checked")).toBe("true")
+
+    fireEvent.click(within(dialog).getByText("导出 CSV"))
+    await waitFor(() => {
+      expect(toastSuccess).toHaveBeenCalledWith("已导出 1 笔订单（CSV）")
+    })
+  })
+
+  it("未勾选订单时「已选订单」口径不可选", async () => {
+    render(<OrdersPage />)
+
+    fireEvent.click(await screen.findByText("导出订单"))
+    const dialog = await screen.findByRole("dialog")
+    const selectedRadio = within(dialog).getByRole("radio", {
+      name: /已选订单/,
+    })
+    expect(selectedRadio.getAttribute("aria-disabled")).toBe("true")
   })
 })

@@ -294,3 +294,74 @@ describe("OrdersTable 批量选择", () => {
     })
   })
 })
+
+describe("OrdersTable 导出订单", () => {
+  it("未传 onExport 时不出现「导出订单」入口", () => {
+    render(<OrdersTable orders={ORDERS} onCancel={vi.fn()} />)
+    expect(screen.queryByText("导出订单")).toBeNull()
+  })
+
+  it("点「导出订单」把当前筛选结果交给页面", async () => {
+    const onExport = vi.fn()
+    render(<OrdersTable orders={ORDERS} onCancel={vi.fn()} onExport={onExport} />)
+
+    fireEvent.click(screen.getByText("导出订单"))
+    await waitFor(() => {
+      expect(onExport).toHaveBeenCalledTimes(1)
+    })
+    const candidates = onExport.mock.calls[0]![0]
+    // 没勾选时 selected 为空，filtered 是全部命中订单
+    expect(candidates.selected).toHaveLength(0)
+    expect(candidates.filtered.map((order: Order) => order.id)).toEqual([
+      "ORD-2026-0001",
+      "ORD-2026-0002",
+    ])
+  })
+
+  it("筛选后导出的候选只含命中的订单", async () => {
+    const onExport = vi.fn()
+    render(<OrdersTable orders={ORDERS} onCancel={vi.fn()} onExport={onExport} />)
+
+    fireEvent.change(screen.getByPlaceholderText("搜索订单号或客户"), {
+      target: { value: "临港" },
+    })
+    await waitFor(() => {
+      expect(screen.queryByText("ORD-2026-0001")).not.toBeTruthy()
+    })
+
+    fireEvent.click(screen.getByText("导出订单"))
+    await waitFor(() => {
+      expect(onExport).toHaveBeenCalledTimes(1)
+    })
+    const candidates = onExport.mock.calls[0]![0]
+    expect(candidates.filtered.map((order: Order) => order.id)).toEqual([
+      "ORD-2026-0002",
+    ])
+  })
+
+  it("勾选后导出的候选带上勾选的订单", async () => {
+    const onExport = vi.fn()
+    render(<OrdersTable orders={ORDERS} onCancel={vi.fn()} onExport={onExport} />)
+
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "选择订单 ORD-2026-0002" })
+    )
+    fireEvent.click(screen.getByText("导出订单"))
+    await waitFor(() => {
+      expect(onExport).toHaveBeenCalledTimes(1)
+    })
+    const candidates = onExport.mock.calls[0]![0]
+    expect(candidates.selected.map((order: Order) => order.id)).toEqual([
+      "ORD-2026-0002",
+    ])
+    expect(candidates.filtered).toHaveLength(2)
+  })
+
+  it("没有可导出的订单时「导出订单」按钮禁用", () => {
+    render(<OrdersTable orders={[]} onCancel={vi.fn()} onExport={vi.fn()} />)
+    const button = screen.getByRole("button", {
+      name: "导出订单",
+    }) as HTMLButtonElement
+    expect(button.disabled).toBe(true)
+  })
+})

@@ -18,6 +18,7 @@ import {
   ArrowUpIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  DownloadIcon,
   EllipsisVerticalIcon,
   EyeIcon,
   PanelRightIcon,
@@ -62,6 +63,7 @@ import {
   type OrderCategory,
   type OrderStatus,
 } from "../../lib/orders/types"
+import type { ExportCandidates } from "./export-orders-dialog"
 import { OrderStatusBadge } from "./order-status-badge"
 
 /**
@@ -132,12 +134,15 @@ export function OrdersTable({
   onCancel,
   onBulkCancel,
   onPeek,
+  onExport,
 }: {
   orders: readonly Order[]
   onCancel: (order: Order) => void
   onBulkCancel?: (orders: readonly Order[]) => void
   /** 行菜单「抽屉查看」：由页面持有 OrderPeekSheet 开关状态。 */
   onPeek?: (order: Order) => void
+  /** 导出订单：把两种导出范围的候选集交给页面（页面持有导出弹窗）。 */
+  onExport?: (candidates: ExportCandidates) => void
 }) {
   // TanStack Table 返回可变闭包，跳过 React Compiler 记忆化（同 admin-composites DataTable）
   "use no memo"
@@ -355,6 +360,8 @@ export function OrdersTable({
 
   const rows = table.getRowModel().rows
   const filteredCount = table.getFilteredRowModel().rows.length
+  // 导出口径「当前筛选结果」：筛选命中的全部行（跨分页、按当前排序）
+  const filteredOrders = table.getSortedRowModel().rows.map((row) => row.original)
   const { pageIndex } = table.getState().pagination
   const pageCount = table.getPageCount()
 
@@ -407,7 +414,22 @@ export function OrdersTable({
             ))}
           </SelectContent>
         </Select>
-        <div className="flex flex-1 justify-end">
+        <div className="flex flex-1 justify-end gap-2">
+          {onExport ? (
+            <Button
+              variant="outline"
+              disabled={filteredOrders.length === 0 && selectedOrders.length === 0}
+              onClick={() =>
+                onExport({
+                  selected: selectedOrders,
+                  filtered: filteredOrders,
+                })
+              }
+            >
+              <DownloadIcon data-icon />
+              导出订单
+            </Button>
+          ) : null}
           <Button onClick={() => router.push("/orders/new")}>
             <PlusIcon data-icon />
             新建订单

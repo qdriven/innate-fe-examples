@@ -11,8 +11,13 @@ import {
 } from "@innate/ui"
 import { CancelOrderDialog } from "../../components/orders/cancel-order-dialog"
 import { BulkCancelOrdersDialog } from "../../components/orders/bulk-cancel-orders-dialog"
+import {
+  ExportOrdersDialog,
+  type ExportCandidates,
+} from "../../components/orders/export-orders-dialog"
 import { OrderPeekSheet } from "../../components/orders/order-peek-sheet"
 import { OrdersTable } from "../../components/orders/orders-table"
+import { downloadOrdersCsv } from "../../lib/orders/export"
 import {
   bulkCancelOrders,
   listOrders,
@@ -38,6 +43,10 @@ export function OrdersPage() {
   // 抽屉查看：持有目标订单与 Sheet 开关（同 CancelOrderDialog 的持有模式）
   const [peeking, setPeeking] = useState<Order | null>(null)
   const [peekOpen, setPeekOpen] = useState(false)
+  // 导出：列表把两种口径的候选集交给这里，弹窗状态与下载动作都在页面
+  const [exportCandidates, setExportCandidates] = useState<ExportCandidates | null>(
+    null
+  )
   const [busy, setBusy] = useState(false)
 
   const handlePeek = (order: Order) => {
@@ -85,6 +94,17 @@ export function OrdersPage() {
     }
   }
 
+  const handleExport = (orders: readonly Order[]) => {
+    try {
+      const count = downloadOrdersCsv(orders)
+      toast.success(`已导出 ${count} 笔订单（CSV）`)
+    } catch (cause) {
+      toast.error(cause instanceof Error ? cause.message : "导出失败")
+    } finally {
+      setExportCandidates(null)
+    }
+  }
+
   return (
     <PageContainer
       pageTitle="订单管理"
@@ -109,6 +129,7 @@ export function OrdersPage() {
           onCancel={setCancelling}
           onBulkCancel={setBulkTargets}
           onPeek={handlePeek}
+          onExport={setExportCandidates}
         />
       )}
       <OrderPeekSheet
@@ -131,6 +152,11 @@ export function OrdersPage() {
         busy={busy}
         onClose={() => setBulkTargets(null)}
         onConfirm={() => void handleBulkCancel()}
+      />
+      <ExportOrdersDialog
+        candidates={exportCandidates}
+        onClose={() => setExportCandidates(null)}
+        onConfirm={handleExport}
       />
     </PageContainer>
   )
