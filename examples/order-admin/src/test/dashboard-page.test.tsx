@@ -82,12 +82,13 @@ describe("DashboardPage", () => {
     expect(screen.queryByText("订单总数")).toBeNull()
 
     const totalLabel = await screen.findByText("订单总数")
-    expect(within(totalLabel.parentElement!).getByText("9")).not.toBeNull()
+    expect(within(totalLabel.parentElement!).getByText("10")).not.toBeNull()
     const pendingLabel = await screen.findByText("待审核")
     expect(within(pendingLabel.parentElement!).getByText("3")).not.toBeNull()
-    // 成交额 = 0001(9360) + 0003(32240) + 0004(9800) + 0007(6080)
+    // 成交额 = 0001(9360) + 0003(32240) + 0004(9800) + 0007(6080)（退款单不计入）
     expect(screen.getByText("¥57,480")).not.toBeNull()
-    expect(screen.getByText("11.1%")).not.toBeNull()
+    // 取消率 = 1 笔取消 / 10 笔订单
+    expect(screen.getByText("10.0%")).not.toBeNull()
     expect(screen.getByText("履约状态分布")).not.toBeNull()
   })
 

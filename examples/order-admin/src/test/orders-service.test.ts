@@ -11,11 +11,16 @@ import {
   listOrders,
   listReviewQueue,
   OrderNotFoundError,
+  refundOrder,
   submitForReview,
   transitionOrderStatus,
   updateOrder,
 } from "../lib/orders/service"
-import { orderTotal, type OrderInput } from "../lib/orders/types"
+import {
+  ORDER_STATUSES,
+  orderTotal,
+  type OrderInput,
+} from "../lib/orders/types"
 
 const INPUT: OrderInput = {
   customer: "测试客户",
@@ -198,6 +203,65 @@ describe("transitionOrderStatus（状态机）", () => {
   })
 })
 
+describe("退款（refunded 状态）", () => {
+  it("paid → refunded 合法，且 refunded 为终态（不可再流转 / 不可取消）", async () => {
+    const created = await createOrder(INPUT)
+    await transitionOrderStatus(created.id, "confirmed")
+    await transitionOrderStatus(created.id, "paid")
+    const refunded = await transitionOrderStatus(created.id, "refunded")
+    expect(refunded.status).toBe("refunded")
+
+    await expect(
+      transitionOrderStatus(created.id, "completed")
+    ).rejects.toBeInstanceOf(InvalidStatusTransitionError)
+    await expect(
+      transitionOrderStatus(created.id, "cancelled")
+    ).rejects.toBeInstanceOf(InvalidStatusTransitionError)
+  })
+
+  it("shipped → refunded 合法（已发货未完结可退）", async () => {
+    const created = await createOrder(INPUT)
+    await transitionOrderStatus(created.id, "confirmed")
+    await transitionOrderStatus(created.id, "paid")
+    await transitionOrderStatus(created.id, "shipped")
+    const refunded = await transitionOrderStatus(created.id, "refunded")
+    expect(refunded.status).toBe("refunded")
+  })
+
+  it("refundOrder 落库并刷新 updatedAt", async () => {
+    const created = await createOrder(INPUT)
+    await transitionOrderStatus(created.id, "confirmed")
+    await transitionOrderStatus(created.id, "paid")
+    const refunded = await refundOrder(created.id)
+    expect(refunded.status).toBe("refunded")
+    expect(refunded.updatedAt).not.toBe(created.updatedAt)
+
+    const stored = await getOrder(created.id)
+    expect(stored.status).toBe("refunded")
+  })
+
+  it("未收款 / 已完结的订单不可退款，抛 InvalidStatusTransitionError", async () => {
+    const created = await createOrder(INPUT)
+    // 草稿：未收款
+    await expect(refundOrder(created.id)).rejects.toBeInstanceOf(
+      InvalidStatusTransitionError
+    )
+    // 0004 是 completed：已完结，不可再退款
+    await expect(refundOrder("ORD-2026-0004")).rejects.toBeInstanceOf(
+      InvalidStatusTransitionError
+    )
+    // 状态未被改动
+    expect((await getOrder(created.id)).status).toBe("draft")
+    expect((await getOrder("ORD-2026-0004")).status).toBe("completed")
+  })
+
+  it("refundOrder 对不存在的订单抛 OrderNotFoundError", async () => {
+    await expect(refundOrder("ORD-9999")).rejects.toBeInstanceOf(
+      OrderNotFoundError
+    )
+  })
+})
+
 describe("bulkCancelOrders（批量取消）", () => {
   it("把选中的非终态订单全部流转为 cancelled", async () => {
     const result = await bulkCancelOrders([
@@ -365,10 +429,29 @@ describe("getOrderStats（dashboard 聚合）", () => {
     const cancelled = all.filter((order) => order.status === "cancelled").length
     expect(stats.cancelRate).toBeCloseTo(cancelled / all.length)
 
-    expect(stats.byStatus).toHaveLength(6)
+    expect(stats.byStatus).toHaveLength(ORDER_STATUSES.length)
     expect(stats.byStatus.reduce((sum, item) => sum + item.count, 0)).toBe(
       stats.total
     )
+  })
+
+  it("退款订单不计入成交额，但计入状态分布与总数", async () => {
+    const stats = await getOrderStats()
+    const refunded = await listOrders({ status: "refunded" })
+    expect(refunded.length).toBeGreaterThan(0)
+
+    // 状态分布里 refunded 单列一项
+    const refundedCount = stats.byStatus.find(
+      (item) => item.status === "refunded"
+    )?.count
+    expect(refundedCount).toBe(refunded.length)
+
+    // 成交额只算 paid / shipped / completed——退款单不计入
+    const revenueStatuses = ["paid", "shipped", "completed"]
+    const revenue = (await listOrders())
+      .filter((order) => revenueStatuses.includes(order.status))
+      .reduce((sum, order) => sum + orderTotal(order), 0)
+    expect(stats.revenue).toBe(revenue)
   })
 
   it("按周金额趋势：周一升序、空周补 0、金额非负", async () => {

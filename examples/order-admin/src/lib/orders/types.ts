@@ -7,6 +7,7 @@ export const ORDER_STATUSES = [
   "shipped",
   "completed",
   "cancelled",
+  "refunded",
 ] as const
 
 export type OrderStatus = (typeof ORDER_STATUSES)[number]
@@ -81,16 +82,20 @@ export type OrderCategoryMeta = OrderCategoryMetaMap[OrderCategory]
  */
 export type ReviewState = "pending" | "approved" | "rejected"
 
-/** 合法状态流转：非终态可取消；completed / cancelled 为终态。 */
+/**
+ * 合法状态流转：非终态可取消；completed / cancelled / refunded 为终态。
+ * 退款边：已收款但未完结的订单（paid / shipped）可流转到 refunded。
+ */
 export const ORDER_TRANSITIONS: Readonly<
   Record<OrderStatus, readonly OrderStatus[]>
 > = {
   draft: ["confirmed", "cancelled"],
   confirmed: ["paid", "cancelled"],
-  paid: ["shipped", "cancelled"],
-  shipped: ["completed", "cancelled"],
+  paid: ["shipped", "cancelled", "refunded"],
+  shipped: ["completed", "cancelled", "refunded"],
   completed: [],
   cancelled: [],
+  refunded: [],
 }
 
 export const ORDER_STATUS_LABELS: Readonly<Record<OrderStatus, string>> = {
@@ -100,6 +105,7 @@ export const ORDER_STATUS_LABELS: Readonly<Record<OrderStatus, string>> = {
   shipped: "已发货",
   completed: "已完成",
   cancelled: "已取消",
+  refunded: "已退款",
 }
 
 /** 详情页 / 表格操作按钮上的流转文案。 */
@@ -110,6 +116,7 @@ export const ORDER_ACTION_LABELS: Readonly<Record<OrderStatus, string>> = {
   shipped: "标记发货",
   completed: "完成订单",
   cancelled: "取消订单",
+  refunded: "退款",
 }
 
 export function isTerminalStatus(status: OrderStatus): boolean {
@@ -118,10 +125,18 @@ export function isTerminalStatus(status: OrderStatus): boolean {
 
 /**
  * 是否可取消：状态机允许流转到 cancelled（draft / confirmed / paid / shipped）。
- * 终态（completed / cancelled）不可取消，行选择与批量操作都以此为准。
+ * 终态（completed / cancelled / refunded）不可取消，行选择与批量操作都以此为准。
  */
 export function isCancellableStatus(status: OrderStatus): boolean {
   return ORDER_TRANSITIONS[status].includes("cancelled")
+}
+
+/**
+ * 是否可退款：状态机允许流转到 refunded（paid / shipped：已收款但未完结）。
+ * 与 isCancellableStatus 同源——判定只看 ORDER_TRANSITIONS，service 与 UI 共用。
+ */
+export function isRefundableStatus(status: OrderStatus): boolean {
+  return ORDER_TRANSITIONS[status].includes("refunded")
 }
 
 export interface OrderLine {

@@ -25,6 +25,10 @@ const SEED_LINES = [
   [{ sku: "SKU-7001", name: "输送带 BD-5M", quantity: 8, unitPrice: 760 }],
   [{ sku: "SKU-8001", name: "耗材滤芯套组", quantity: 40, unitPrice: 68 }],
   [{ sku: "SKU-9001", name: "配电柜 PC-40", quantity: 3, unitPrice: 15600 }],
+  [
+    { sku: "SKU-10001", name: "贴标机 LB-30", quantity: 2, unitPrice: 4300 },
+    { sku: "SKU-10002", name: "扫码模块 SC-6", quantity: 6, unitPrice: 260 },
+  ],
 ] as const
 
 interface SeedSpec {
@@ -205,6 +209,24 @@ const SEED: readonly SeedSpec[] = [
     createdAt: "2026-10-27T14:00:00.000Z",
     updatedAt: "2026-10-27T14:00:00.000Z",
     lines: SEED_LINES[8],
+  },
+  {
+    id: "ORD-2026-0010",
+    customer: "华北精密制造",
+    status: "refunded",
+    category: "subscription",
+    categoryMeta: {
+      kind: "subscription",
+      cycleDays: 60,
+      nextRestockAt: "2026-12-20",
+      restockCount: 2,
+    },
+    reviewState: "approved",
+    reviewDecidedAt: "2026-11-05T06:00:00.000Z",
+    note: "客户取消续订，已退款",
+    createdAt: "2026-09-28T09:00:00.000Z",
+    updatedAt: "2026-11-06T02:30:00.000Z",
+    lines: SEED_LINES[9],
   },
 ]
 

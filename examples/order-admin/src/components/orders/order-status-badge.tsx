@@ -10,6 +10,7 @@ const STATUS_VARIANTS: Readonly<
   shipped: "outline",
   completed: "outline",
   cancelled: "destructive",
+  refunded: "secondary",
 }
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {

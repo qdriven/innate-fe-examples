@@ -127,7 +127,7 @@ async function main() {
   )
   await shot("02-dashboard")
 
-  // 3. 订单列表（CRUD 入口，9 条种子）
+  // 3. 订单列表（CRUD 入口，10 条种子）
   await page.goto(`${BASE}/order-admin/orders`, { waitUntil: "networkidle" })
   check(
     "订单管理标题",

@@ -8,6 +8,7 @@ import {
 } from "./review"
 import {
   isCancellableStatus,
+  isRefundableStatus,
   ORDER_STATUSES,
   ORDER_STATUS_LABELS,
   ORDER_TRANSITIONS,
@@ -102,6 +103,17 @@ export async function updateOrder(
   return next
 }
 
+/** 写入新状态并落库：所有状态变更共用这一条写入路径。 */
+function applyStatus(order: Order, next: OrderStatus): Order {
+  const updated: Order = {
+    ...order,
+    status: next,
+    updatedAt: new Date().toISOString(),
+  }
+  replaceOrder(order.id, updated)
+  return updated
+}
+
 export async function transitionOrderStatus(
   id: string,
   next: OrderStatus
@@ -124,13 +136,21 @@ export async function transitionOrderStatus(
   if (!ORDER_TRANSITIONS[order.status].includes(next)) {
     throw new InvalidStatusTransitionError(id, order.status, next)
   }
-  const updated: Order = {
-    ...order,
-    status: next,
-    updatedAt: new Date().toISOString(),
+  return applyStatus(order, next)
+}
+
+/**
+ * 退款：仅已收款未完结的订单（paid / shipped）可流转到 refunded。
+ * 判定复用 types.ts 的 isRefundableStatus——与流转表同源，service 与 UI 共用一份。
+ */
+export async function refundOrder(id: string): Promise<Order> {
+  await delay()
+  const order = findById(id)
+  if (!order) throw new OrderNotFoundError(id)
+  if (!isRefundableStatus(order.status)) {
+    throw new InvalidStatusTransitionError(id, order.status, "refunded")
   }
-  replaceOrder(id, updated)
-  return updated
+  return applyStatus(order, "refunded")
 }
 
 /** 批量取消时被跳过的订单及原因（供界面给出可感知反馈）。 */
@@ -168,12 +188,7 @@ export async function bulkCancelOrders(
       })
       continue
     }
-    const updated: Order = {
-      ...order,
-      status: "cancelled",
-      updatedAt: new Date().toISOString(),
-    }
-    replaceOrder(id, updated)
+    const updated = applyStatus(order, "cancelled")
     cancelled.push(updated)
   }
   return { cancelled, skipped }
@@ -261,7 +276,7 @@ export interface OrderWeeklyAmountPoint {
 export interface OrderStats {
   readonly total: number
   readonly pendingReview: number
-  /** 成交额：paid / shipped / completed 订单的金额合计（不含取消）。 */
+  /** 成交额：paid / shipped / completed 订单的金额合计（不含取消与退款）。 */
   readonly revenue: number
   /** 取消率：cancelled / total（0~1，总数为 0 时为 0）。 */
   readonly cancelRate: number
@@ -270,6 +285,7 @@ export interface OrderStats {
   readonly weeklyAmount: readonly OrderWeeklyAmountPoint[]
 }
 
+/** 计入成交额的状态：已收款且未退款的订单（refunded 不计）。 */
 const REVENUE_STATUSES: readonly OrderStatus[] = [
   "paid",
   "shipped",
