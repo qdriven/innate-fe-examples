@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { RefreshCwIcon } from "lucide-react"
+import { PlusIcon, RefreshCwIcon } from "lucide-react"
 import { toast } from "sonner"
 import PageContainer from "@innate/admin-composites/page-container"
 import {
@@ -19,6 +19,7 @@ import {
   transitionOrderStatus,
 } from "../../lib/orders/service"
 import type { Order } from "../../lib/orders/types"
+import { useRouter } from "../../lib/routing"
 import { useAsync } from "../../lib/use-async"
 
 function OrdersTableSkeleton() {
@@ -33,6 +34,7 @@ function OrdersTableSkeleton() {
 
 export function OrdersPage() {
   const { data, loading, error, reload } = useAsync(() => listOrders(), [])
+  const router = useRouter()
   const [cancelling, setCancelling] = useState<Order | null>(null)
   const [bulkTargets, setBulkTargets] = useState<readonly Order[] | null>(null)
   // 抽屉查看：持有目标订单与 Sheet 开关（同 CancelOrderDialog 的持有模式）
@@ -89,6 +91,12 @@ export function OrdersPage() {
     <PageContainer
       pageTitle="订单管理"
       pageDescription="黄金样例：列表、筛选、状态流转。"
+      pageHeaderAction={
+        <Button onClick={() => router.push("/orders/new")}>
+          <PlusIcon data-icon />
+          新建订单
+        </Button>
+      }
     >
       {loading ? (
         <OrdersTableSkeleton />

@@ -22,7 +22,6 @@ import {
   EyeIcon,
   PanelRightIcon,
   PencilIcon,
-  PlusIcon,
   SearchIcon,
   XCircleIcon,
 } from "lucide-react"
@@ -30,6 +29,7 @@ import {
   Badge,
   Button,
   Checkbox,
+  cn,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -103,16 +103,19 @@ const searchFilter: FilterFn<Order> = (row, _columnId, filterValue) => {
 function SortableHeader({
   column,
   title,
+  className,
 }: {
   column: Column<Order, unknown>
   title: string
+  /** 对齐用（如金额列右对齐时覆盖 -ml-2.5 的左补偿）。 */
+  className?: string
 }) {
   const sorted = column.getIsSorted()
   return (
     <Button
       variant="ghost"
       size="sm"
-      className="-ml-2.5 h-8 gap-1"
+      className={cn("-ml-2.5 h-8 gap-1", className)}
       onClick={column.getToggleSortingHandler()}
     >
       {title}
@@ -278,15 +281,27 @@ export function OrdersTable({
       {
         id: "total",
         accessorFn: (row) => orderTotal(row),
-        header: ({ column }) => <SortableHeader column={column} title="金额" />,
-        cell: ({ getValue }) => `¥${Number(getValue()).toFixed(2)}`,
+        header: ({ column }) => (
+          <div className="flex justify-end">
+            <SortableHeader column={column} title="金额" className="ml-0" />
+          </div>
+        ),
+        cell: ({ getValue }) => (
+          <span className="tabular-nums block text-right">
+            ¥{Number(getValue()).toFixed(2)}
+          </span>
+        ),
       },
       {
         accessorKey: "updatedAt",
         header: ({ column }) => (
           <SortableHeader column={column} title="更新时间" />
         ),
-        cell: ({ getValue }) => String(getValue()).slice(0, 10),
+        cell: ({ getValue }) => (
+          <span className="text-muted-foreground">
+            {String(getValue()).slice(0, 10)}
+          </span>
+        ),
       },
       {
         id: "actions",
@@ -359,7 +374,7 @@ export function OrdersTable({
   const pageCount = table.getPageCount()
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
         <div className="relative w-full lg:max-w-72">
           <SearchIcon
@@ -407,12 +422,6 @@ export function OrdersTable({
             ))}
           </SelectContent>
         </Select>
-        <div className="flex flex-1 justify-end">
-          <Button onClick={() => router.push("/orders/new")}>
-            <PlusIcon data-icon />
-            新建订单
-          </Button>
-        </div>
       </div>
 
       {onBulkCancel && selectedOrders.length > 0 ? (
@@ -439,13 +448,16 @@ export function OrdersTable({
         </div>
       ) : null}
 
-      <div className="rounded-xl border">
+      <div className="overflow-hidden rounded-xl border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead
+                    key={header.id}
+                    className="px-4 py-1.5 text-muted-foreground"
+                  >
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -477,7 +489,7 @@ export function OrdersTable({
               rows.map((row) => (
                 <TableRow key={row.id}>
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="px-4 py-3">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
@@ -492,7 +504,9 @@ export function OrdersTable({
       </div>
 
       <div className="text-muted-foreground flex items-center justify-between text-sm">
-        <span>共 {filteredCount} 条</span>
+        <span>
+          共 <span className="tabular-nums">{filteredCount}</span> 条
+        </span>
         <div className="flex items-center gap-2">
           <span>
             第 {pageIndex + 1} / {Math.max(pageCount, 1)} 页
