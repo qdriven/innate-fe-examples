@@ -1,19 +1,26 @@
 import { beforeEach, describe, expect, it } from "vitest"
 import { resetOrders } from "../lib/orders/mock-data"
+import { resetRefunds } from "../lib/orders/refunds"
 import {
   bulkCancelOrders,
+  bulkRefundOrders,
   createOrder,
   decideReview,
   getOrder,
   getOrderStats,
+  getRefundForOrder,
   InvalidReviewDecisionError,
   InvalidStatusTransitionError,
   listOrders,
+  listRefunds,
   listReviewQueue,
   OrderNotFoundError,
+  RefundError,
+  requestRefundForOrder,
   submitForReview,
   transitionOrderStatus,
   updateOrder,
+  urgeRefunds,
 } from "../lib/orders/service"
 import { orderTotal, type OrderInput } from "../lib/orders/types"
 
@@ -26,6 +33,7 @@ const INPUT: OrderInput = {
 
 beforeEach(() => {
   resetOrders()
+  resetRefunds()
 })
 
 describe("listOrders", () => {
@@ -242,6 +250,188 @@ describe("bulkCancelOrders（批量取消）", () => {
   it("重复 id 只处理一次", async () => {
     const result = await bulkCancelOrders(["ORD-2026-0001", "ORD-2026-0001"])
     expect(result.cancelled).toHaveLength(1)
+    expect(result.skipped).toHaveLength(0)
+  })
+})
+
+describe("bulkRefundOrders（批量退款）", () => {
+  it("为可退订单生成待处理的退款单，订单状态不变", async () => {
+    const result = await bulkRefundOrders([
+      "ORD-2026-0001", // paid
+      "ORD-2026-0002", // draft
+    ])
+    expect(result.skipped).toHaveLength(0)
+    expect(result.refunded).toHaveLength(2)
+    expect(result.refunded.map((refund) => refund.orderId)).toEqual([
+      "ORD-2026-0001",
+      "ORD-2026-0002",
+    ])
+    const first = result.refunded[0]!
+    expect(first.id).toMatch(/^RF-2026-\d{4}$/)
+    expect(first.status).toBe("pending")
+    expect(first.customer).toBe("华东智造有限公司")
+    // 退款金额 = 订单金额
+    expect(first.amount).toBe(orderTotal(await getOrder("ORD-2026-0001")))
+    // 退款不改动订单状态
+    expect((await getOrder("ORD-2026-0001")).status).toBe("paid")
+  })
+
+  it("跳过终态订单并回报原因（不可退款）", async () => {
+    const result = await bulkRefundOrders([
+      "ORD-2026-0004", // completed
+      "ORD-2026-0005", // cancelled
+    ])
+    expect(result.refunded).toHaveLength(0)
+    expect(result.skipped.map((skip) => skip.id)).toEqual([
+      "ORD-2026-0004",
+      "ORD-2026-0005",
+    ])
+    expect(result.skipped[0]?.reason).toContain("不可退款")
+  })
+
+  it("跳过不存在的订单并回报原因", async () => {
+    const result = await bulkRefundOrders(["ORD-9999"])
+    expect(result.refunded).toHaveLength(0)
+    expect(result.skipped[0]).toEqual({ id: "ORD-9999", reason: "订单不存在" })
+  })
+
+  it("同一订单已有退款单时跳过并回报原因", async () => {
+    const first = await bulkRefundOrders(["ORD-2026-0001"])
+    expect(first.refunded).toHaveLength(1)
+
+    const second = await bulkRefundOrders(["ORD-2026-0001"])
+    expect(second.refunded).toHaveLength(0)
+    expect(second.skipped[0]).toEqual({
+      id: "ORD-2026-0001",
+      reason: "该订单已有退款单",
+    })
+  })
+
+  it("重复 id 只处理一次", async () => {
+    const result = await bulkRefundOrders([
+      "ORD-2026-0001",
+      "ORD-2026-0001",
+    ])
+    expect(result.refunded).toHaveLength(1)
+    expect(result.skipped).toHaveLength(0)
+  })
+})
+
+describe("退款单列表与单笔退款（详情页入口）", () => {
+  it("listRefunds 返回种子退款单，按创建时间倒序", async () => {
+    const refunds = await listRefunds()
+    expect(refunds.map((refund) => refund.id)).toEqual([
+      "RF-2026-0002", // 2026-10-23
+      "RF-2026-0001", // 2026-10-21
+      "RF-2026-0003", // 2026-10-12
+    ])
+    expect(refunds.every((refund) => refund.orderId.startsWith("ORD-"))).toBe(
+      true
+    )
+  })
+
+  it("listRefunds 按状态与搜索筛选（AND）", async () => {
+    const pending = await listRefunds({ status: "pending" })
+    expect(pending.map((refund) => refund.id)).toEqual([
+      "RF-2026-0002",
+      "RF-2026-0001",
+    ])
+
+    const byId = await listRefunds({ search: "RF-2026-0003" })
+    expect(byId.map((refund) => refund.id)).toEqual(["RF-2026-0003"])
+
+    // 搜索命中订单号
+    const byOrder = await listRefunds({ search: "ORD-2026-0006" })
+    expect(byOrder.map((refund) => refund.id)).toEqual(["RF-2026-0002"])
+
+    // 状态 + 搜索无交集
+    const none = await listRefunds({
+      status: "succeeded",
+      search: "ORD-2026-0006",
+    })
+    expect(none).toHaveLength(0)
+  })
+
+  it("requestRefundForOrder 生成待处理退款单，订单状态不变", async () => {
+    const refund = await requestRefundForOrder("ORD-2026-0001", "  客户要求退款  ")
+    expect(refund.id).toMatch(/^RF-2026-\d{4}$/)
+    expect(refund.orderId).toBe("ORD-2026-0001")
+    expect(refund.status).toBe("pending")
+    expect(refund.reason).toBe("客户要求退款")
+    expect(refund.urgeCount).toBe(0)
+    expect(refund.amount).toBe(orderTotal(await getOrder("ORD-2026-0001")))
+    // 退款不改订单状态
+    expect((await getOrder("ORD-2026-0001")).status).toBe("paid")
+    // 详情页可查到这张退款单
+    expect((await getRefundForOrder("ORD-2026-0001"))?.id).toBe(refund.id)
+  })
+
+  it("requestRefundForOrder 对终态订单抛 RefundError（不可退款）", async () => {
+    await expect(
+      requestRefundForOrder("ORD-2026-0004", "客户要求退款")
+    ).rejects.toBeInstanceOf(RefundError)
+    await expect(
+      requestRefundForOrder("ORD-2026-0004", "客户要求退款")
+    ).rejects.toThrow(/不可退款/)
+  })
+
+  it("requestRefundForOrder 对已有退款单的订单抛 RefundError", async () => {
+    // 种子 RF-2026-0001 挂在 ORD-2026-0003 上
+    await expect(
+      requestRefundForOrder("ORD-2026-0003", "重复申请")
+    ).rejects.toThrow(/该订单已有退款单/)
+  })
+
+  it("requestRefundForOrder 对不存在的订单抛 OrderNotFoundError", async () => {
+    await expect(
+      requestRefundForOrder("ORD-9999", "客户要求退款")
+    ).rejects.toBeInstanceOf(OrderNotFoundError)
+  })
+})
+
+describe("urgeRefunds（批量催办）", () => {
+  it("给待处理退款单记一次催办，不改退款单状态", async () => {
+    const result = await urgeRefunds(["RF-2026-0001"])
+    expect(result.skipped).toHaveLength(0)
+    expect(result.urged).toHaveLength(1)
+    const urged = result.urged[0]!
+    expect(urged.id).toBe("RF-2026-0001")
+    expect(urged.status).toBe("pending")
+    expect(urged.urgeCount).toBe(1)
+    expect(urged.urgedAt).toBeTruthy()
+
+    const stored = (await listRefunds()).find(
+      (refund) => refund.id === "RF-2026-0001"
+    )!
+    expect(stored.urgeCount).toBe(1)
+    expect(stored.urgedAt).toBeTruthy()
+  })
+
+  it("催办次数累加", async () => {
+    await urgeRefunds(["RF-2026-0001"])
+    const second = await urgeRefunds(["RF-2026-0001"])
+    expect(second.urged[0]?.urgeCount).toBe(2)
+  })
+
+  it("跳过非待处理退款单并回报原因", async () => {
+    const result = await urgeRefunds(["RF-2026-0003"])
+    expect(result.urged).toHaveLength(0)
+    expect(result.skipped[0]).toEqual({
+      id: "RF-2026-0003",
+      reason: "当前状态「已退款」不可催办",
+    })
+  })
+
+  it("跳过不存在的退款单并回报原因", async () => {
+    const result = await urgeRefunds(["RF-9999"])
+    expect(result.urged).toHaveLength(0)
+    expect(result.skipped[0]).toEqual({ id: "RF-9999", reason: "退款单不存在" })
+  })
+
+  it("重复 id 只催办一次", async () => {
+    const result = await urgeRefunds(["RF-2026-0001", "RF-2026-0001"])
+    expect(result.urged).toHaveLength(1)
+    expect(result.urged[0]?.urgeCount).toBe(1)
     expect(result.skipped).toHaveLength(0)
   })
 })

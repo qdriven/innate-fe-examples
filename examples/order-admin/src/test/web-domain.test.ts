@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { createRootRoute } from "@tanstack/react-router"
 import type { AnyRoute } from "@tanstack/react-router"
-import { createStandaloneWebDomainRouter } from "@innate/web-domain"
+import { collectNavItems, createStandaloneWebDomainRouter } from "@innate/web-domain"
 import { BASE_PATH } from "../lib/base-path"
 import { webDomain } from "../web-domain"
 
@@ -21,7 +21,7 @@ describe("order-admin webDomain", () => {
     })
   })
 
-  it("declares page paths for orders, dashboard and review", () => {
+  it("declares page paths for orders, dashboard, review and refunds", () => {
     // routes 只记录 outlet 挂载点，页面路径在工厂产出的布局子树里
     const layout = webDomain.routes[0]!.factory(
       createRootRoute() as unknown as AnyRoute
@@ -38,8 +38,35 @@ describe("order-admin webDomain", () => {
         `${BASE_PATH}/orders/$orderId/edit`,
         `${BASE_PATH}/dashboard`,
         `${BASE_PATH}/review`,
+        `${BASE_PATH}/refunds`,
       ])
     )
+  })
+
+  it("navItems 登记壳侧可见的两个入口（订单管理 + 退款单）", () => {
+    expect(webDomain.capabilities.navItems).toEqual([
+      expect.objectContaining({
+        label: "订单管理",
+        path: `${BASE_PATH}/orders`,
+      }),
+      expect.objectContaining({
+        label: "退款单",
+        path: `${BASE_PATH}/refunds`,
+      }),
+    ])
+  })
+
+  it("壳侧 collectNavItems 能收出两条入口（navItems 优先于单条 nav）", () => {
+    // 壳的 registry 直接用 collectNavItems 的结果渲染侧栏
+    const items = collectNavItems([webDomain])
+    expect(items.map((item) => item.path)).toEqual([
+      `${BASE_PATH}/orders`,
+      `${BASE_PATH}/refunds`,
+    ])
+    expect(items.map((item) => item.domainId)).toEqual([
+      "order-admin",
+      "order-admin",
+    ])
   })
 
   it("standalone router matches the orders list", async () => {
@@ -51,8 +78,12 @@ describe("order-admin webDomain", () => {
     expect(router.state.matches.map((match) => match.routeId)).not.toEqual([])
   })
 
-  it("standalone router matches dashboard and review", async () => {
-    for (const path of [`${BASE_PATH}/dashboard`, `${BASE_PATH}/review`]) {
+  it("standalone router matches dashboard, review and refunds", async () => {
+    for (const path of [
+      `${BASE_PATH}/dashboard`,
+      `${BASE_PATH}/review`,
+      `${BASE_PATH}/refunds`,
+    ]) {
       const router = createStandaloneWebDomainRouter(webDomain, {
         initialEntries: [path],
       })

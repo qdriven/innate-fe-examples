@@ -18,12 +18,14 @@ import {
   ArrowUpIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  DownloadIcon,
   EllipsisVerticalIcon,
   EyeIcon,
   PanelRightIcon,
   PencilIcon,
   PlusIcon,
   SearchIcon,
+  Undo2Icon,
   XCircleIcon,
 } from "lucide-react"
 import {
@@ -53,6 +55,7 @@ import {
 import { AppLink, useRouter } from "../../lib/routing"
 import {
   isCancellableStatus,
+  isRefundableStatus,
   ORDER_CATEGORIES,
   ORDER_CATEGORY_LABELS,
   ORDER_STATUSES,
@@ -60,6 +63,7 @@ import {
   orderTotal,
   type Order,
   type OrderCategory,
+  type OrderExportTargets,
   type OrderStatus,
 } from "../../lib/orders/types"
 import { OrderStatusBadge } from "./order-status-badge"
@@ -131,11 +135,23 @@ export function OrdersTable({
   orders,
   onCancel,
   onBulkCancel,
+  onBulkExport,
+  onBulkRefund,
   onPeek,
 }: {
   orders: readonly Order[]
   onCancel: (order: Order) => void
   onBulkCancel?: (orders: readonly Order[]) => void
+  /**
+   * 批量导出入口：表格把两个口径的订单集合回传（勾选项 / 当前筛选结果），
+   * 对话框与导出动作由页面持有。
+   */
+  onBulkExport?: (targets: OrderExportTargets) => void
+  /**
+   * 批量退款入口：表格回传可退的勾选订单（不可退的行勾选框 disabled，
+   * 不进批量集合），对话框与退款动作由页面持有。
+   */
+  onBulkRefund?: (orders: readonly Order[]) => void
   /** 行菜单「抽屉查看」：由页面持有 OrderPeekSheet 开关状态。 */
   onPeek?: (order: Order) => void
 }) {
@@ -182,14 +198,21 @@ export function OrdersTable({
     [orders, status, category]
   )
 
-  // 已不可取消的订单不计入批量选择（选择后状态变化也会自动掉出）
+  // 批量集合：不可退的订单不计入（勾选框 disabled，选择后状态变化也会自动掉出）。
+  // 判定与 service 共用 lib/orders/types.ts 的 isRefundableStatus。
   const selectedOrders = useMemo(
     () =>
       orders.filter(
         (order) =>
-          selectedIds.has(order.id) && isCancellableStatus(order.status)
+          selectedIds.has(order.id) && isRefundableStatus(order.status)
       ),
     [orders, selectedIds]
+  )
+
+  // 批量取消按自己的谓词二次过滤：可退与可取消当前同集合，口径收窄后取消流程不受影响
+  const cancellableSelectedOrders = useMemo(
+    () => selectedOrders.filter((order) => isCancellableStatus(order.status)),
+    [selectedOrders]
   )
 
   const columns = useMemo<ColumnDef<Order>[]>(
@@ -199,7 +222,7 @@ export function OrdersTable({
         header: ({ table }) => {
           const selectableIds = table
             .getFilteredRowModel()
-            .rows.filter((row) => isCancellableStatus(row.original.status))
+            .rows.filter((row) => isRefundableStatus(row.original.status))
             .map((row) => row.original.id)
           const allSelected =
             selectableIds.length > 0 &&
@@ -214,28 +237,35 @@ export function OrdersTable({
                 onCheckedChange={(checked) =>
                   toggleMany(selectableIds, Boolean(checked))
                 }
-                aria-label="全选可取消订单"
+                aria-label="全选可批量操作订单"
               />
             </div>
           )
         },
         cell: ({ row }) => {
           const order = row.original
+          const refundable = isRefundableStatus(order.status)
           const cancellable = isCancellableStatus(order.status)
+          // 勾选框禁用时说明原因（终态订单既不可取消也不可退款）
+          const reason = !refundable && !cancellable
+            ? "不可取消、不可退款"
+            : !refundable
+              ? "不可退款"
+              : !cancellable
+                ? "不可取消"
+                : ""
           return (
             <div className="flex items-center justify-center">
               <Checkbox
                 checked={selectedIds.has(order.id)}
-                disabled={!cancellable}
+                disabled={!refundable}
                 onCheckedChange={(checked) =>
                   toggleOne(order.id, Boolean(checked))
                 }
                 aria-label={
-                  cancellable
-                    ? `选择订单 ${order.id}`
-                    : `选择订单 ${order.id}（不可取消）`
+                  reason ? `选择订单 ${order.id}（${reason}）` : `选择订单 ${order.id}`
                 }
-                title={cancellable ? undefined : "该订单已不可取消"}
+                title={reason ? `该订单${reason}` : undefined}
               />
             </div>
           )
@@ -354,9 +384,13 @@ export function OrdersTable({
   })
 
   const rows = table.getRowModel().rows
-  const filteredCount = table.getFilteredRowModel().rows.length
+  const filteredRows = table.getFilteredRowModel().rows
+  const filteredCount = filteredRows.length
+  // 当前筛选结果的全部订单（含分页，不只当前页）——批量导出的另一个口径
+  const filteredOrders = filteredRows.map((row) => row.original)
   const { pageIndex } = table.getState().pagination
   const pageCount = table.getPageCount()
+  const hasBulkAction = Boolean(onBulkCancel || onBulkExport || onBulkRefund)
 
   return (
     <div className="flex flex-col gap-3">
@@ -415,7 +449,7 @@ export function OrdersTable({
         </div>
       </div>
 
-      {onBulkCancel && selectedOrders.length > 0 ? (
+      {hasBulkAction && selectedOrders.length > 0 ? (
         <div className="flex items-center justify-between gap-3 rounded-lg border bg-muted/40 px-3 py-2">
           <p className="text-sm">
             已选 <span className="font-medium">{selectedOrders.length}</span> 项
@@ -427,13 +461,36 @@ export function OrdersTable({
               批量操作
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                variant="destructive"
-                onClick={() => onBulkCancel(selectedOrders)}
-              >
-                <XCircleIcon data-icon />
-                批量取消
-              </DropdownMenuItem>
+              {onBulkExport ? (
+                <DropdownMenuItem
+                  onClick={() =>
+                    onBulkExport({
+                      selected: selectedOrders,
+                      filtered: filteredOrders,
+                    })
+                  }
+                >
+                  <DownloadIcon data-icon />
+                  批量导出
+                </DropdownMenuItem>
+              ) : null}
+              {onBulkRefund ? (
+                <DropdownMenuItem
+                  onClick={() => onBulkRefund(selectedOrders)}
+                >
+                  <Undo2Icon data-icon />
+                  批量退款
+                </DropdownMenuItem>
+              ) : null}
+              {onBulkCancel ? (
+                <DropdownMenuItem
+                  variant="destructive"
+                  onClick={() => onBulkCancel(cancellableSelectedOrders)}
+                >
+                  <XCircleIcon data-icon />
+                  批量取消
+                </DropdownMenuItem>
+              ) : null}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

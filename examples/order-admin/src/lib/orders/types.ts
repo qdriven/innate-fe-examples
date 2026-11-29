@@ -124,6 +124,30 @@ export function isCancellableStatus(status: OrderStatus): boolean {
   return ORDER_TRANSITIONS[status].includes("cancelled")
 }
 
+/**
+ * 可退状态：订单未终结（draft / confirmed / paid / shipped）。
+ *
+ * 与 `isCancellableStatus` 同构（同一形态的单一谓词），当前口径是**同一集合**：
+ * 终态（completed / cancelled）走售后流程，既不可取消也不可退款，
+ * 所以行勾选框的 disabled 口径 = 不可退 = 不可取消，批量取消与批量退款共用一个批量集合。
+ *
+ * 口径待确认（计划「待确认 / 假设」）：是否已收款才可退 / 是否支持部分退款 /
+ * 可退金额上限 / 是否需要审批——确认后只改这里，UI 与 service 共用同一出口。
+ */
+export const REFUNDABLE_STATUSES: readonly OrderStatus[] = [
+  "draft",
+  "confirmed",
+  "paid",
+  "shipped",
+]
+
+/**
+ * 是否可退款：行勾选框的 disabled、批量退款集合与 service 的退款校验共用此谓词。
+ */
+export function isRefundableStatus(status: OrderStatus): boolean {
+  return REFUNDABLE_STATUSES.includes(status)
+}
+
 export interface OrderLine {
   readonly id: string
   readonly sku: string
@@ -154,6 +178,26 @@ export function orderTotal(order: Order): number {
     (sum, line) => sum + line.quantity * line.unitPrice,
     0
   )
+}
+
+/** 批量操作中被跳过的记录及原因（取消 / 导出共用同一形状）。 */
+export interface OrderSkip {
+  readonly id: string
+  readonly reason: string
+}
+
+/** 批量导出的两个范围口径：勾选项 / 当前筛选结果。 */
+export type OrderExportScope = "selected" | "filtered"
+
+/**
+ * 批量导出的两个口径对应的订单集合。
+ * 筛选态在表格组件内部，由表格回传（页面不持有筛选态）。
+ */
+export interface OrderExportTargets {
+  /** 勾选中的订单（批量入口条「已选 N 项」的那一批）。 */
+  readonly selected: readonly Order[]
+  /** 当前筛选结果的全部订单（含分页，不只当前页）。 */
+  readonly filtered: readonly Order[]
 }
 
 /** 创建 / 编辑表单的输入；id、状态与时间戳由 service 生成。 */

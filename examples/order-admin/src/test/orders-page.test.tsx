@@ -6,8 +6,9 @@ import {
   within,
 } from "@testing-library/react"
 import type { ReactNode } from "react"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { resetOrders } from "../lib/orders/mock-data"
+import { resetRefunds } from "../lib/orders/refunds"
 import { OrdersPage } from "../pages/orders/page"
 
 vi.mock("../lib/routing", () => ({
@@ -34,6 +35,7 @@ vi.mock("sonner", () => ({
 
 beforeEach(() => {
   resetOrders()
+  resetRefunds()
   toastSuccess.mockClear()
   toastWarning.mockClear()
   toastError.mockClear()
@@ -63,7 +65,7 @@ describe("OrdersPage 批量取消", () => {
       expect(
         screen
           .getByRole("checkbox", {
-            name: "选择订单 ORD-2026-0002（不可取消）",
+            name: "选择订单 ORD-2026-0002（不可取消、不可退款）",
           })
           .getAttribute("aria-disabled")
       ).toBe("true")
@@ -74,9 +76,151 @@ describe("OrdersPage 批量取消", () => {
     render(<OrdersPage />)
 
     const terminalBox = await screen.findByRole("checkbox", {
-      name: "选择订单 ORD-2026-0004（不可取消）",
+      name: "选择订单 ORD-2026-0004（不可取消、不可退款）",
     })
     expect(terminalBox.getAttribute("aria-disabled")).toBe("true")
+  })
+})
+
+describe("OrdersPage 批量退款", () => {
+  it("勾选订单后二次确认，确认后生成退款单并提示", async () => {
+    render(<OrdersPage />)
+
+    const checkbox = await screen.findByRole("checkbox", {
+      name: "选择订单 ORD-2026-0002",
+    })
+    fireEvent.click(checkbox)
+
+    fireEvent.click(await screen.findByText("批量操作"))
+    fireEvent.click(await screen.findByText("批量退款"))
+
+    // 二次确认：列出条目 + 笔数
+    expect(await screen.findByText("批量退款 1 笔订单？")).toBeTruthy()
+    const dialog = await screen.findByRole("alertdialog")
+    expect(within(dialog).getByText(/ORD-2026-0002/)).toBeTruthy()
+    fireEvent.click(screen.getByText("确认批量退款"))
+
+    await waitFor(() => {
+      expect(toastSuccess).toHaveBeenCalledWith("已生成 1 笔退款单")
+    })
+  })
+
+  it("重复退款同一订单被跳过，用 warning 列出被跳过的 id 与原因", async () => {
+    render(<OrdersPage />)
+
+    const checkbox = await screen.findByRole("checkbox", {
+      name: "选择订单 ORD-2026-0002",
+    })
+    fireEvent.click(checkbox)
+
+    fireEvent.click(await screen.findByText("批量操作"))
+    fireEvent.click(await screen.findByText("批量退款"))
+    fireEvent.click(await screen.findByText("确认批量退款"))
+    await waitFor(() => {
+      expect(toastSuccess).toHaveBeenCalledWith("已生成 1 笔退款单")
+    })
+
+    // 同一订单再退一次（订单状态不变，勾选仍在）：已有退款单 → 跳过并回报原因
+    fireEvent.click(await screen.findByText("批量操作"))
+    fireEvent.click(await screen.findByText("批量退款"))
+    fireEvent.click(await screen.findByText("确认批量退款"))
+
+    await waitFor(() => {
+      expect(toastWarning).toHaveBeenCalledWith(
+        expect.stringContaining("ORD-2026-0002（该订单已有退款单）")
+      )
+    })
+  })
+})
+
+describe("OrdersPage 批量导出", () => {
+  /** 捕获前端 Blob 下载：文件名 + Blob 内容。 */
+  let downloaded: { filename: string; blob: Blob } | null = null
+
+  /** jsdom 的 Blob 没有 text()，用 FileReader 读文本。 */
+  function readBlobText(blob: Blob): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(String(reader.result))
+      reader.onerror = () => reject(reader.error)
+      reader.readAsText(blob)
+    })
+  }
+
+  beforeEach(() => {
+    downloaded = null
+    // jsdom 没有实现 URL.createObjectURL
+    Object.defineProperty(URL, "createObjectURL", {
+      value: vi.fn((blob: Blob) => {
+        downloaded = { filename: "", blob }
+        return "blob:mock"
+      }),
+      configurable: true,
+      writable: true,
+    })
+    Object.defineProperty(URL, "revokeObjectURL", {
+      value: vi.fn(),
+      configurable: true,
+      writable: true,
+    })
+    // 拦下 anchor.click()（jsdom 不实现下载）
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(
+      function (this: HTMLAnchorElement) {
+        if (downloaded) downloaded.filename = this.download
+      }
+    )
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it("勾选订单后确认导出，生成 CSV 并触发前端 Blob 下载", async () => {
+    render(<OrdersPage />)
+
+    const checkbox = await screen.findByRole("checkbox", {
+      name: "选择订单 ORD-2026-0002",
+    })
+    fireEvent.click(checkbox)
+
+    fireEvent.click(await screen.findByText("批量操作"))
+    fireEvent.click(await screen.findByText("批量导出"))
+
+    // 二次确认：默认口径 = 已选中
+    expect(await screen.findByText("导出 1 笔订单？")).toBeTruthy()
+    fireEvent.click(screen.getByText("确认导出"))
+
+    await waitFor(() => {
+      expect(toastSuccess).toHaveBeenCalledWith("已导出 1 笔订单")
+    })
+    expect(downloaded?.filename).toMatch(/^orders-\d{8}-\d{4}\.csv$/)
+    const content = await readBlobText(downloaded!.blob)
+    expect(content).toContain(
+      "ORD-2026-0002,临港装备集团,草稿,标准单,4600.00,2026-10-18"
+    )
+  })
+
+  it("切到「当前筛选结果」口径时导出全部结果", async () => {
+    render(<OrdersPage />)
+
+    const checkbox = await screen.findByRole("checkbox", {
+      name: "选择订单 ORD-2026-0002",
+    })
+    fireEvent.click(checkbox)
+
+    fireEvent.click(await screen.findByText("批量操作"))
+    fireEvent.click(await screen.findByText("批量导出"))
+
+    await screen.findByText("导出 1 笔订单？")
+    fireEvent.click(screen.getByText("当前筛选结果的 9 笔订单"))
+    await waitFor(() => {
+      expect(screen.getByText("导出 9 笔订单？")).toBeTruthy()
+    })
+    fireEvent.click(screen.getByText("确认导出"))
+
+    await waitFor(() => {
+      expect(toastSuccess).toHaveBeenCalledWith("已导出 9 笔订单")
+    })
   })
 })
 

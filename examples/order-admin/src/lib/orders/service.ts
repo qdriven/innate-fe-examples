@@ -1,4 +1,16 @@
 import { findAll, findById, insertOrder, replaceOrder } from "./mock-data"
+import { ordersExportFilename, ordersToCsv } from "./export"
+import {
+  findAllRefunds,
+  findRefundById,
+  findRefundByOrderId,
+  insertRefund,
+  isPendingRefund,
+  markRefundUrged,
+  REFUND_STATUS_LABELS,
+  type RefundFilter,
+  type RefundOrder,
+} from "./refunds"
 import {
   assertReviewTransition,
   InvalidReviewDecisionError,
@@ -8,6 +20,7 @@ import {
 } from "./review"
 import {
   isCancellableStatus,
+  isRefundableStatus,
   ORDER_STATUSES,
   ORDER_STATUS_LABELS,
   ORDER_TRANSITIONS,
@@ -15,6 +28,7 @@ import {
   type Order,
   type OrderFilter,
   type OrderInput,
+  type OrderSkip,
   type OrderStatus,
 } from "./types"
 
@@ -134,10 +148,7 @@ export async function transitionOrderStatus(
 }
 
 /** 批量取消时被跳过的订单及原因（供界面给出可感知反馈）。 */
-export interface BulkCancelSkip {
-  readonly id: string
-  readonly reason: string
-}
+export type BulkCancelSkip = OrderSkip
 
 /** 批量取消结果：成功流转的订单 + 被跳过的订单。 */
 export interface BulkCancelResult {
@@ -177,6 +188,207 @@ export async function bulkCancelOrders(
     cancelled.push(updated)
   }
   return { cancelled, skipped }
+}
+
+// ---------------------------------------------------------------------------
+// 批量导出（前端 CSV，不打后端）
+// ---------------------------------------------------------------------------
+
+/** 批量导出结果：CSV 文本 + 文件名 + 实际导出的订单 + 被跳过的 id。 */
+export interface OrderCsvExport {
+  readonly filename: string
+  readonly csv: string
+  readonly exported: readonly Order[]
+  readonly skipped: readonly OrderSkip[]
+}
+
+/**
+ * 批量导出：按 ids 取订单生成 CSV（列口径见 ./export.ts）。
+ *
+ * 只在内存里拼文本，文件落盘由前端 Blob 完成（不打后端）；
+ * 已不存在的 id 跳过并回报原因，不做整批回滚。
+ */
+export async function exportOrdersCsv(
+  ids: readonly string[]
+): Promise<OrderCsvExport> {
+  await delay()
+  const exported: Order[] = []
+  const skipped: OrderSkip[] = []
+  for (const id of new Set(ids)) {
+    const order = findById(id)
+    if (!order) {
+      skipped.push({ id, reason: "订单不存在" })
+      continue
+    }
+    exported.push(order)
+  }
+  return {
+    filename: ordersExportFilename(),
+    csv: ordersToCsv(exported),
+    exported,
+    skipped,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 批量退款（生成退款单；订单状态不变）
+// ---------------------------------------------------------------------------
+
+/** 批量退款结果：生成的退款单 + 被跳过的订单。 */
+export interface BulkRefundResult {
+  readonly refunded: readonly RefundOrder[]
+  readonly skipped: readonly OrderSkip[]
+}
+
+/** 退款相关业务拒绝：不可退款 / 已有退款单。 */
+export class RefundError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = "RefundError"
+  }
+}
+
+/**
+ * 可退校验的单一出口：返回跳过原因（null = 可退）。
+ *
+ * 与 UI 的行勾选框、详情页入口共用 `isRefundableStatus`
+ * （lib/orders/types.ts），批量退款与单笔退款共用本函数，
+ * 避免同一判定写多处。
+ */
+function refundSkipReason(order: Order): string | null {
+  if (!isRefundableStatus(order.status)) {
+    return `当前状态「${ORDER_STATUS_LABELS[order.status]}」不可退款`
+  }
+  if (findRefundByOrderId(order.id)) return "该订单已有退款单"
+  return null
+}
+
+/**
+ * 批量退款：按 ids 为可退订单生成退款单（待处理）。
+ *
+ * 可退判定复用 `isRefundableStatus`（与 UI 的行勾选框同一谓词）；
+ * 已终结的订单、已有退款单的订单、已不存在的订单跳过并回报原因，不做整批回滚。
+ */
+export async function bulkRefundOrders(
+  ids: readonly string[]
+): Promise<BulkRefundResult> {
+  await delay()
+  const refunded: RefundOrder[] = []
+  const skipped: OrderSkip[] = []
+  const now = new Date().toISOString()
+  for (const id of new Set(ids)) {
+    const order = findById(id)
+    if (!order) {
+      skipped.push({ id, reason: "订单不存在" })
+      continue
+    }
+    const reason = refundSkipReason(order)
+    if (reason) {
+      skipped.push({ id, reason })
+      continue
+    }
+    refunded.push(insertRefund(order, "批量退款", now))
+  }
+  return { refunded, skipped }
+}
+
+// ---------------------------------------------------------------------------
+// 退款单（独立实体；退款不改订单 status）
+// ---------------------------------------------------------------------------
+
+/**
+ * 单笔退款：详情页「申请退款」入口走这里。
+ *
+ * 订单不存在抛 OrderNotFoundError；不可退 / 已有退款单抛 RefundError
+ * （口径与批量退款同一出口 refundSkipReason）。
+ */
+export async function requestRefundForOrder(
+  orderId: string,
+  reason: string
+): Promise<RefundOrder> {
+  await delay()
+  const order = findById(orderId)
+  if (!order) throw new OrderNotFoundError(orderId)
+  const skip = refundSkipReason(order)
+  if (skip) throw new RefundError(skip)
+  const trimmed = reason.trim()
+  return insertRefund(
+    order,
+    trimmed || "订单退款",
+    new Date().toISOString()
+  )
+}
+
+/** 查订单已有的退款单（详情页入口用；无退款单返回 undefined）。 */
+export async function getRefundForOrder(
+  orderId: string
+): Promise<RefundOrder | undefined> {
+  await delay()
+  return findRefundByOrderId(orderId)
+}
+
+/**
+ * 退款单列表：status + search（AND 组合），按创建时间倒序（新建在前）。
+ *
+ * 筛选口径与订单列表一致（service 支持筛选，页面表格再做客户端筛选）。
+ */
+export async function listRefunds(
+  filter: RefundFilter = {}
+): Promise<RefundOrder[]> {
+  await delay()
+  const search = filter.search?.trim().toLowerCase()
+  return findAllRefunds()
+    .filter((refund) => {
+      if (filter.status && refund.status !== filter.status) return false
+      if (
+        search &&
+        !refund.id.toLowerCase().includes(search) &&
+        !refund.orderId.toLowerCase().includes(search) &&
+        !refund.customer.toLowerCase().includes(search)
+      ) {
+        return false
+      }
+      return true
+    })
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
+/** 批量催办结果：已催办的退款单 + 被跳过的退款单。 */
+export interface UrgeRefundsResult {
+  readonly urged: readonly RefundOrder[]
+  readonly skipped: readonly OrderSkip[]
+}
+
+/**
+ * 批量催办：给待处理退款单记一次催办（催办次数 +1、刷新催办时间；
+ * 退款单状态不变，仍由退款单自己的状态机推进）。
+ *
+ * 非待处理（已退款 / 退款失败）与不存在的退款单跳过并回报原因，不做整批回滚。
+ */
+export async function urgeRefunds(
+  ids: readonly string[]
+): Promise<UrgeRefundsResult> {
+  await delay()
+  const urged: RefundOrder[] = []
+  const skipped: OrderSkip[] = []
+  const now = new Date().toISOString()
+  for (const id of new Set(ids)) {
+    const refund = findRefundById(id)
+    if (!refund) {
+      skipped.push({ id, reason: "退款单不存在" })
+      continue
+    }
+    if (!isPendingRefund(refund.status)) {
+      skipped.push({
+        id,
+        reason: `当前状态「${REFUND_STATUS_LABELS[refund.status]}」不可催办`,
+      })
+      continue
+    }
+    const next = markRefundUrged(id, now)
+    if (next) urged.push(next)
+  }
+  return { urged, skipped }
 }
 
 // ---------------------------------------------------------------------------

@@ -236,7 +236,7 @@ describe("OrdersTable 批量选择", () => {
       />
     )
     const terminalBox = screen.getByRole("checkbox", {
-      name: "选择订单 ORD-2026-0003（不可取消）",
+      name: "选择订单 ORD-2026-0003（不可取消、不可退款）",
     })
     expect(terminalBox.getAttribute("aria-disabled")).toBe("true")
 
@@ -283,11 +283,126 @@ describe("OrdersTable 批量选择", () => {
         onBulkCancel={onBulkCancel}
       />
     )
-    fireEvent.click(screen.getByRole("checkbox", { name: "全选可取消订单" }))
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "全选可批量操作订单" })
+    )
     fireEvent.click(await screen.findByText("批量操作"))
     fireEvent.click(await screen.findByText("批量取消"))
     await waitFor(() => {
       expect(onBulkCancel).toHaveBeenCalledWith([
+        expect.objectContaining({ id: "ORD-2026-0001" }),
+        expect.objectContaining({ id: "ORD-2026-0002" }),
+      ])
+    })
+  })
+
+  it("批量导出入口回传已选与当前筛选结果两个口径", async () => {
+    const onBulkExport = vi.fn()
+    render(
+      <OrdersTable
+        orders={ORDERS}
+        onCancel={vi.fn()}
+        onBulkExport={onBulkExport}
+      />
+    )
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "选择订单 ORD-2026-0002" })
+    )
+    fireEvent.click(await screen.findByText("批量操作"))
+    fireEvent.click(await screen.findByText("批量导出"))
+    await waitFor(() => {
+      expect(onBulkExport).toHaveBeenCalledWith({
+        selected: [expect.objectContaining({ id: "ORD-2026-0002" })],
+        filtered: [
+          expect.objectContaining({ id: "ORD-2026-0001" }),
+          expect.objectContaining({ id: "ORD-2026-0002" }),
+        ],
+      })
+    })
+  })
+
+  it("筛选后的批量导出只回传筛选结果口径", async () => {
+    const onBulkExport = vi.fn()
+    render(
+      <OrdersTable
+        orders={ORDERS}
+        onCancel={vi.fn()}
+        onBulkExport={onBulkExport}
+      />
+    )
+    fireEvent.change(screen.getByPlaceholderText("搜索订单号或客户"), {
+      target: { value: "临港" },
+    })
+    await waitFor(() => {
+      expect(screen.queryByText("ORD-2026-0001")).not.toBeTruthy()
+    })
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "选择订单 ORD-2026-0002" })
+    )
+    fireEvent.click(await screen.findByText("批量操作"))
+    fireEvent.click(await screen.findByText("批量导出"))
+    await waitFor(() => {
+      expect(onBulkExport).toHaveBeenCalledWith({
+        selected: [expect.objectContaining({ id: "ORD-2026-0002" })],
+        filtered: [expect.objectContaining({ id: "ORD-2026-0002" })],
+      })
+    })
+  })
+})
+
+describe("OrdersTable 批量退款", () => {
+  it("不可退行的勾选框禁用，aria-label 说明原因", () => {
+    render(
+      <OrdersTable
+        orders={[...ORDERS, TERMINAL_ORDER]}
+        onCancel={vi.fn()}
+        onBulkRefund={vi.fn()}
+      />
+    )
+    // 终态订单既不可取消也不可退款：勾选框禁用 + aria-label 说明原因
+    const terminalBox = screen.getByRole("checkbox", {
+      name: "选择订单 ORD-2026-0003（不可取消、不可退款）",
+    })
+    expect(terminalBox.getAttribute("aria-disabled")).toBe("true")
+  })
+
+  it("批量退款入口回传勾选的订单", async () => {
+    const onBulkRefund = vi.fn()
+    render(
+      <OrdersTable
+        orders={ORDERS}
+        onCancel={vi.fn()}
+        onBulkRefund={onBulkRefund}
+      />
+    )
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "选择订单 ORD-2026-0002" })
+    )
+    fireEvent.click(await screen.findByText("批量操作"))
+    fireEvent.click(await screen.findByText("批量退款"))
+    await waitFor(() => {
+      expect(onBulkRefund).toHaveBeenCalledWith([
+        expect.objectContaining({ id: "ORD-2026-0002" }),
+      ])
+    })
+  })
+
+  it("全选只选中可退订单，不可退订单不进批量退款集合", async () => {
+    const onBulkRefund = vi.fn()
+    render(
+      <OrdersTable
+        orders={[...ORDERS, TERMINAL_ORDER]}
+        onCancel={vi.fn()}
+        onBulkRefund={onBulkRefund}
+      />
+    )
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "全选可批量操作订单" })
+    )
+    fireEvent.click(await screen.findByText("批量操作"))
+    fireEvent.click(await screen.findByText("批量退款"))
+    await waitFor(() => {
+      expect(onBulkRefund).toHaveBeenCalledWith([
         expect.objectContaining({ id: "ORD-2026-0001" }),
         expect.objectContaining({ id: "ORD-2026-0002" }),
       ])

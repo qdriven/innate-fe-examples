@@ -60,6 +60,7 @@ function renderLayout(initialPath = "/order-admin/orders") {
   const routes: any[] = [
     "/order-admin/dashboard",
     "/order-admin/orders",
+    "/order-admin/refunds",
     "/order-admin/review",
   ].map((path) =>
     createRoute({
@@ -80,20 +81,23 @@ function renderLayout(initialPath = "/order-admin/orders") {
 }
 
 describe("DomainLayout 顶栏", () => {
-  it("三条域内导航链接指向带 BASE_PATH 的路径，当前页项高亮", async () => {
+  it("域内导航链接指向带 BASE_PATH 的路径，当前页项高亮", async () => {
     renderLayout()
 
     const dashboard = await screen.findByRole("link", { name: "总览" })
     const orders = await screen.findByRole("link", { name: "订单管理" })
+    const refunds = await screen.findByRole("link", { name: "退款单" })
     const review = await screen.findByRole("link", { name: "审核中心" })
 
     expect(dashboard.getAttribute("href")).toBe("/order-admin/dashboard")
     expect(orders.getAttribute("href")).toBe("/order-admin/orders")
+    expect(refunds.getAttribute("href")).toBe("/order-admin/refunds")
     expect(review.getAttribute("href")).toBe("/order-admin/review")
 
     // 初始落在订单管理：该项 aria-current=page，其余不带
     expect(orders.getAttribute("aria-current")).toBe("page")
     expect(dashboard.getAttribute("aria-current")).toBeNull()
+    expect(refunds.getAttribute("aria-current")).toBeNull()
     expect(review.getAttribute("aria-current")).toBeNull()
   })
 

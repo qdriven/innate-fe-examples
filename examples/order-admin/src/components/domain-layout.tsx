@@ -7,6 +7,7 @@ import { withBasePath } from "../lib/base-path"
 const NAV_ITEMS = [
   { href: "/dashboard", label: "总览" },
   { href: "/orders", label: "订单管理" },
+  { href: "/refunds", label: "退款单" },
   { href: "/review", label: "审核中心" },
 ] as const
 
