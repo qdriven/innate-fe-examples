@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>OG preview — Innate</title>
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("./geist-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f5f4ef;
+        color: #171b21;
+        font-family: "Geist", "PingFang SC", "Hiragino Sans GB", system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            to right,
+            rgba(23, 27, 33, 0.055) 1px,
+            transparent 1px
+          ),
+          linear-gradient(to bottom, rgba(23, 27, 33, 0.055) 1px, transparent 1px);
+        background-size: 60px 60px;
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          black 0%,
+          black 45%,
+          transparent 95%
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          black 0%,
+          black 45%,
+          transparent 95%
+        );
+      }
+      .wrap {
+        position: relative;
+        height: 100%;
+        padding: 60px 66px;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(23, 27, 33, 0.18);
+      }
+      .id {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+      .mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: #171b21;
+        color: #f5f4ef;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+      }
+      .meta {
+        font-size: 15px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: rgba(23, 27, 33, 0.5);
+      }
+      .body {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+      }
+      h1 {
+        font-size: 78px;
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+        max-width: 13ch;
+      }
+      .sub {
+        margin-top: 26px;
+        font-size: 21px;
+        line-height: 1.55;
+        letter-spacing: -0.015em;
+        color: rgba(23, 27, 33, 0.62);
+        max-width: 26ch;
+      }
+      .art {
+        margin-left: auto;
+        flex: 0 0 auto;
+      }
+      .bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(23, 27, 33, 0.18);
+        font-size: 17px;
+        color: rgba(23, 27, 33, 0.55);
+        letter-spacing: 0.01em;
+      }
+      .chips {
+        display: flex;
+        gap: 9px;
+      }
+      .chip {
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .c1 {
+        background: oklch(0.56 0.13 268 / 0.12);
+        color: oklch(0.56 0.13 268);
+      }
+      .c2 {
+        background: oklch(0.56 0.13 158 / 0.12);
+        color: oklch(0.5 0.12 158);
+      }
+      .c3 {
+        background: oklch(0.56 0.13 70 / 0.12);
+        color: oklch(0.52 0.12 70);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="wrap">
+      <div class="top">
+        <div class="id">
+          <span class="mark">IN</span>
+          <span>Innate</span>
+          <span style="opacity: 0.28">|</span>
+          <span style="opacity: 0.6; font-weight: 400">AI Agent 工具与技能开发者</span>
+        </div>
+        <div class="meta">github.com/qdriven</div>
+      </div>
+
+      <div class="body">
+        <div>
+          <h1>把 AI 装进<br />真能用的工具里。</h1>
+          <p class="sub">
+            技能包、命令行、写作站、教程工作台 —— 让模型能力落到每天都能打开的东西上。
+          </p>
+        </div>
+
+        <svg
+          class="art"
+          width="330"
+          height="330"
+          viewBox="0 0 400 400"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="bg" cx="70%" cy="25%">
+              <stop offset="0%" stop-color="#d9e0ff" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#eef0e6" stop-opacity="0.2" />
+            </radialGradient>
+            <clipPath id="panel">
+              <rect width="400" height="400" rx="26" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#panel)">
+            <rect width="400" height="400" fill="url(#bg)" />
+            <g stroke="rgba(23,27,33,0.13)" stroke-width="1">
+              <line x1="60" y1="0" x2="60" y2="400" />
+              <line x1="140" y1="0" x2="140" y2="400" />
+              <line x1="220" y1="0" x2="220" y2="400" />
+              <line x1="300" y1="0" x2="300" y2="400" />
+              <line x1="0" y1="60" x2="400" y2="60" />
+              <line x1="0" y1="140" x2="400" y2="140" />
+              <line x1="0" y1="220" x2="400" y2="220" />
+              <line x1="0" y1="300" x2="400" y2="300" />
+            </g>
+          </g>
+          <circle
+            cx="200"
+            cy="200"
+            r="112"
+            fill="none"
+            stroke="rgba(23,27,33,0.18)"
+            stroke-width="16"
+          />
+          <circle
+            cx="200"
+            cy="200"
+            r="112"
+            fill="none"
+            stroke="#4f7ae8"
+            stroke-width="16"
+            stroke-linecap="round"
+            stroke-dasharray="330 380"
+            transform="rotate(-40 200 200)"
+          />
+          <g fill="#f5f4ef" stroke="rgba(23,27,33,0.3)" stroke-width="1.6">
+            <circle cx="200" cy="88" r="8" />
+            <circle cx="312" cy="200" r="8" />
+            <circle cx="200" cy="312" r="8" />
+            <circle cx="88" cy="200" r="8" />
+          </g>
+          <circle cx="200" cy="200" r="22" fill="#2f9e6e" />
+          <circle
+            cx="200"
+            cy="200"
+            r="42"
+            fill="none"
+            stroke="#2f9e6e"
+            stroke-width="1.4"
+            opacity="0.45"
+          />
+        </svg>
+      </div>
+
+      <div class="bottom">
+        <div class="chips">
+          <span class="chip c1">Go</span>
+          <span class="chip c2">TypeScript</span>
+          <span class="chip c3">Python</span>
+        </div>
+        <div>10 件作品 · 2026</div>
+      </div>
+    </div>
+  </body>
+</html>

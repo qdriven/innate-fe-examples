@@ -1,5 +1,12 @@
 @import "@innate/ui/globals.css";
 
+/* standalone 构建的 Tailwind 自动扫描基座是 vite root（src/standalone），
+   不覆盖本插件 src/pages、src/components、src/lib；
+   @innate/ui 的 globals.css 只扫框架包自身。
+   本插件 src 独有的 utility（如 max-w-72 / h-56 / -ml-2.5）
+   必须在此显式补扫，否则 standalone 产物整条丢失。 */
+@source "./";
+
 @custom-variant dark (&:is(.dark *));
 
 html,

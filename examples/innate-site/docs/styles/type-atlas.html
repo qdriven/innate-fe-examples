@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>字体图鉴 2026 — Latin / 中文实拍样张</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@100..900&family=Space+Grotesk:wght@300..700&family=Syne:wght@400..800&family=Onest:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Commit+Mono:wght@300;400&family=Noto+Sans+SC:wght@100..900&family=Noto+Serif+SC:wght@200..900&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css"
+    />
+    <style>
+      :root {
+        --cream: #f7f5f0;
+        --card: #ffffff;
+        --line: #e9e3d6;
+        --ink: #14171e;
+        --ink-2: #3a4256;
+        --muted: #7c7a72;
+        --accent: #2f6f5e;
+        --accent-soft: rgba(47, 111, 94, 0.08);
+        --sans: "Inter", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+        --serif: "Instrument Serif", "Songti SC", Georgia, serif;
+        --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.62;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: 72px;
+      }
+
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-size: clamp(30px, 4.4vw, 44px);
+        font-weight: 400;
+        line-height: 1.12;
+        margin-top: 14px;
+      }
+
+      .lede {
+        max-width: 64ch;
+        margin-top: 16px;
+        color: var(--ink-2);
+        font-size: 15.5px;
+      }
+
+      .rule {
+        height: 1px;
+        background: var(--line);
+        border: 0;
+        margin: 44px 0;
+      }
+
+      h2 {
+        font-family: var(--serif);
+        font-size: 25px;
+        font-weight: 400;
+        line-height: 1.25;
+      }
+
+      .section-note {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+        max-width: 68ch;
+      }
+
+      /* ── 趋势表 ── */
+      .trends {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .trend {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+
+      .trend h3 {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+      }
+
+      .trend p {
+        margin-top: 6px;
+        color: var(--ink-2);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .trend .lead {
+        margin-top: 9px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--accent);
+        letter-spacing: 0.02em;
+      }
+
+      .fading {
+        margin-top: 14px;
+        padding: 14px 18px;
+        border: 1px dashed var(--line);
+        border-radius: 14px;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .fading b {
+        color: var(--ink-2);
+        font-weight: 500;
+      }
+
+      /* ── 样张卡 ── */
+      .wall {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .spec {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 220ms ease, box-shadow 220ms ease;
+      }
+
+      .spec:hover {
+        transform: translateY(-3px);
+        border-color: #d8d0be;
+        box-shadow: 0 10px 28px -14px rgba(20, 23, 30, 0.26);
+      }
+
+      .spec-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px 0;
+      }
+
+      .spec-name {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+      }
+
+      .spec-name span {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-left: 7px;
+        text-transform: uppercase;
+      }
+
+      .spec-lic {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        padding: 3px 7px;
+        border-radius: 5px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      /* 样张主行：字体用它自己写自己的名字 */
+      .spec-name-sample {
+        padding: 10px 18px 0;
+        font-size: clamp(30px, 3.6vw, 44px);
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        word-break: break-word;
+      }
+
+      /* 实际内容行：你站里的真实文案 */
+      .spec-line {
+        margin: 12px 18px 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 19px;
+        line-height: 1.35;
+        letter-spacing: -0.02em;
+      }
+
+      .spec-body {
+        margin: 8px 18px 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--ink-2);
+      }
+
+      .spec-meta {
+        margin: 12px 18px 16px;
+        padding-top: 11px;
+        border-top: 1px dashed var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tok {
+        font-family: var(--mono);
+        font-size: 10px;
+        padding: 3px 7px;
+        border-radius: 5px;
+        background: #f2efe7;
+        color: var(--ink-2);
+      }
+
+      .fit {
+        margin: 0 18px 16px;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .fit b {
+        color: var(--ink-2);
+        font-weight: 500;
+      }
+
+      /* 字体类 */
+      .f-geist { font-family: "Geist", "PingFang SC", sans-serif; }
+      .f-geist-mono { font-family: "Geist Mono", ui-monospace, monospace; }
+      .f-instrument { font-family: "Instrument Serif", "Songti SC", Georgia, serif; }
+      .f-fraunces { font-family: "Fraunces", "Songti SC", Georgia, serif; }
+      .f-bricolage { font-family: "Bricolage Grotesque", "PingFang SC", sans-serif; }
+      .f-inter { font-family: "Inter", "PingFang SC", sans-serif; }
+      .f-space { font-family: "Space Grotesk", "PingFang SC", sans-serif; }
+      .f-syne { font-family: "Syne", "PingFang SC", sans-serif; }
+      .f-onest { font-family: "Onest", "PingFang SC", sans-serif; }
+      .f-jetbrains { font-family: "JetBrains Mono", ui-monospace, monospace; }
+      .f-commit { font-family: "Commit Mono", ui-monospace, monospace; }
+      .f-smiley { font-family: "Smiley Sans Oblique", "PingFang SC", sans-serif; }
+      .f-wenkai { font-family: "LXGW WenKai", "PingFang SC", serif; }
+      .f-wenkai-mono { font-family: "LXGW WenKai Mono", ui-monospace, monospace; }
+      .f-noto-sans { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+      .f-noto-serif { font-family: "Noto Serif SC", "Songti SC", serif; }
+
+      /* ── 实测数据块 ── */
+      .metrics {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .metric {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+
+      .metric .v {
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 25px;
+        letter-spacing: -0.03em;
+        margin-top: 6px;
+      }
+
+      .metric .k {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .metric .d {
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      /* 体积对比条 */
+      .bars {
+        margin-top: 22px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 200px 1fr 92px;
+        gap: 14px;
+        align-items: center;
+        padding: 7px 0;
+      }
+
+      .bar-label {
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+
+      .bar-track {
+        height: 15px;
+        background: #f0ede4;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+      }
+
+      .bar-val {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        text-align: right;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ── 授权雷区 ── */
+      .warn {
+        margin-top: 24px;
+        border-radius: 16px;
+        padding: 22px 24px;
+        background: #2a1c14;
+        color: #f0e6dc;
+      }
+
+      .warn h3 {
+        font-family: var(--serif);
+        font-size: 20px;
+        font-weight: 400;
+      }
+
+      .warn p {
+        margin-top: 10px;
+        font-size: 13.5px;
+        color: #c9bdb1;
+        max-width: 66ch;
+        line-height: 1.65;
+      }
+
+      .warn ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        font-size: 13px;
+        color: #c9bdb1;
+        line-height: 1.75;
+      }
+
+      .warn b {
+        color: #f0e6dc;
+        font-weight: 500;
+      }
+
+      /* ── 建议 ── */
+      .rec {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .rec-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+
+      .rec-card .k {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .rec-card h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 9px;
+        letter-spacing: -0.015em;
+      }
+
+      .rec-card p {
+        margin-top: 7px;
+        font-size: 13px;
+        color: var(--ink-2);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 900px) {
+        .wall {
+          grid-template-columns: 1fr;
+        }
+        .trends {
+          grid-template-columns: 1fr;
+        }
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .rec {
+          grid-template-columns: 1fr;
+        }
+        .bar-row {
+          grid-template-columns: 130px 1fr 74px;
+          gap: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header style="padding-top: 56px">
+        <span class="eyebrow">Typeface Atlas · 字体图鉴 2026</span>
+        <h1>现在流行什么字体，以及中文怎么办</h1>
+        <p class="lede">
+          拉丁这边已经很清楚：<strong>2026 是「有性格的衬线」反攻的一年</strong>——
+          Inter / Geist 这种干净无衬线统治了 2020 年代，现在天平正在往表达力那边摆。
+          中文这边则完全是另一套逻辑，问题不在好不好看，在<b>体积和授权</b>。
+        </p>
+        <p class="lede" style="margin-top: 10px">
+          下面所有字体都是<b>真加载、真渲染</b>的样张，每一块用你站里的真实文案排一遍，
+          外加子集化实测体积。
+        </p>
+      </header>
+
+      <hr class="rule" />
+
+      <!-- ── 趋势 ── -->
+      <section>
+        <h2>2026 的十条字体趋势</h2>
+        <p class="section-note">
+          左边是正在上升的，右边那个虚线框是正在退潮的。判断标准不是「好不好看」，
+          而是「现在还有多少新项目在用」。
+        </p>
+
+        <div class="trends">
+          <article class="trend">
+            <h3>01 · 有性格的衬线回来了</h3>
+            <p>最大的转向。带明显笔锋特征、夸张比例的衬线，用来压大标题。</p>
+            <div class="lead">Fraunces · Instrument Serif · Gloock · Newsreader</div>
+          </article>
+          <article class="trend">
+            <h3>02 · 带墨陷的怪诞体</h3>
+            <p>ink-trap grotesque——笔画末端有明显的凹槽，机械感强但不死板。</p>
+            <div class="lead">Bricolage Grotesque · Space Grotesk · Syne</div>
+          </article>
+          <article class="trend">
+            <h3>03 · 安静的 sans 回潮</h3>
+            <p>干净、中性、不抢戏。前一轮的反扑对象，也是最安全的选择。</p>
+            <div class="lead">Inter · Geist · Onest · Hanken Grotesk</div>
+          </article>
+          <article class="trend">
+            <h3>04 · 可访问性优先</h3>
+            <p>为低视力读者设计的字重与开口，x-height 更大、笔画更清晰。</p>
+            <div class="lead">Luciole · Source Serif 4 · Public Sans</div>
+          </article>
+          <article class="trend">
+            <h3>05 · 窄体与宽体展示字</h3>
+            <p>极端窄体做竖排、大字号的英雄区；极端宽体做海报和横幅。</p>
+            <div class="lead">Druk Wide · Archivo Expanded</div>
+          </article>
+          <article class="trend">
+            <h3>06 · 斜体当强调用</h3>
+            <p>斜体不再只用于引用，而是当成重音手段出现在标题里。</p>
+            <div class="lead">Instrument Serif Italic · Newsreader Italic</div>
+          </article>
+          <article class="trend">
+            <h3>07 · 圆润无衬线</h3>
+            <p>终端圆角，友好但不幼稚。教育、消费类产品的默认选择。</p>
+            <div class="lead">Outfit · Figtree · Nunito Sans</div>
+          </article>
+          <article class="trend">
+            <h3>08 · 等宽字体当品牌声音</h3>
+            <p>等宽不再是「代码专用」，被拿来做标签、数字、版本号这类元信息。</p>
+            <div class="lead">Geist Mono · JetBrains Mono · Commit Mono</div>
+          </article>
+          <article class="trend">
+            <h3>09 · 手写体反 AI</h3>
+            <p>AI 内容泛滥，手作感成了「这里有真人」的信号。</p>
+            <div class="lead">Caveat · Kalam · Architects Daughter</div>
+          </article>
+          <article class="trend">
+            <h3>10 · 可变字体彻底成熟</h3>
+            <p>一个文件覆盖字重、字宽、倾斜、视觉大小，甚至 quirky 轴。</p>
+            <div class="lead">Fraunces 的 WONK 轴 · Recursive（等宽↔无衬线连续过渡）</div>
+          </article>
+        </div>
+
+        <div class="fading">
+          <b>正在退潮：</b>
+          纯几何极简的统治（Inter / Geist 一家独大）·
+          霓虹 / 故障风 ·
+          臃肿的 display 大字（一个词占满屏的那种）·
+          只有一个字重的「设计师字体」
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <!-- ── 拉丁样张 ── -->
+      <section>
+        <h2>拉丁字体实拍</h2>
+        <p class="section-note">
+          第一行是字体用它自己写自己的名字，第二行是<b>你站的真实主句</b>，
+          第三行是一段正文。中文会自动回落到系统字体——所以看拉丁部分就够。
+        </p>
+
+        <div class="wall">
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">Geist <span>Vercel</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-geist">Geist</div>
+            <div class="spec-line f-geist">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-geist">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">新怪诞体</span><span class="tok">可变字体</span
+              ><span class="tok">字重 100–900</span>
+            </div>
+            <div class="fit"><b>适合</b>开发者产品、技术站　<b>风险</b>太常见，用的人太多</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">Instrument Serif <span>Google</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-instrument">Instrument Serif</div>
+            <div class="spec-line f-instrument">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-instrument">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">有性格的衬线</span><span class="tok">斜体极美</span
+              ><span class="tok">非可变</span>
+            </div>
+            <div class="fit"><b>适合</b>编辑感标题、人物站　<b>风险</b>中文回落成宋体，混排会断层</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">Fraunces <span>Google</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-fraunces">Fraunces</div>
+            <div class="spec-line f-fraunces">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-fraunces">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">SOFT / WONK 轴</span><span class="tok">可变</span
+              ><span class="tok">衬线复兴代表</span>
+            </div>
+            <div class="fit"><b>适合</b>有态度的品牌、写作类　<b>风险</b>WONK 调过头会显得俏皮</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">Bricolage Grotesque <span>Google</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-bricolage">Bricolage</div>
+            <div class="spec-line f-bricolage">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-bricolage">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">墨陷怪诞</span><span class="tok">宽度可变</span
+              ><span class="tok">轴很多</span>
+            </div>
+            <div class="fit"><b>适合</b>创业品牌、想「不像模板」　<b>风险</b>笔画细节多，小字号发糊</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">Space Grotesk <span>Google</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-space">Space Grotesk</div>
+            <div class="spec-line f-space">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-space">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">等宽味怪诞</span><span class="tok">技术感</span
+              ><span class="tok">几何</span>
+            </div>
+            <div class="fit"><b>适合</b>技术品牌、AI 项目　<b>风险</b>长段落偏窄，中文混排要试</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">Syne <span>Google</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-syne">Syne</div>
+            <div class="spec-line f-syne">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-syne">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">宽字距怪诞</span><span class="tok">实验感</span
+              ><span class="tok">辨识度高</span>
+            </div>
+            <div class="fit"><b>适合</b>艺术、创意工作室　<b>风险</b>正文字距太松，不适合长读</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">Onest <span>Google</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-onest">Onest</div>
+            <div class="spec-line f-onest">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-onest">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">安静几何</span><span class="tok">可变</span
+              ><span class="tok">Inter 之外的安全牌</span>
+            </div>
+            <div class="fit"><b>适合</b>想要「干净但不烂大街」　<b>风险</b>—</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">JetBrains Mono <span>Google</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-jetbrains">JetBrains Mono</div>
+            <div class="spec-line f-jetbrains">~/innate — zsh</div>
+            <div class="spec-body f-jetbrains">
+              $ spark git clone qdriven/innate-vytdl
+            </div>
+            <div class="spec-meta">
+              <span class="tok">等宽</span><span class="tok">代码首选</span
+              ><span class="tok">字形清晰</span>
+            </div>
+            <div class="fit"><b>适合</b>代码块、终端　<b>风险</b>当正文字体偏宽，页面会变松</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">Commit Mono <span>Google</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-commit">Commit Mono</div>
+            <div class="spec-line f-commit">~/innate — zsh</div>
+            <div class="spec-body f-commit">
+              $ spark git clone qdriven/innate-vytdl
+            </div>
+            <div class="spec-meta">
+              <span class="tok">新等宽</span><span class="tok">窄身</span
+              ><span class="tok">2026 新宠</span>
+            </div>
+            <div class="fit"><b>适合</b>想跟 Geist Mono 拉开点距离　<b>风险</b>字重只有两档</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">Inter <span>Google</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-inter">Inter</div>
+            <div class="spec-line f-inter">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-inter">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">屏幕优先</span><span class="tok">6,000 万网站在用</span
+              ><span class="tok">2026 已退潮</span>
+            </div>
+            <div class="fit"><b>适合</b>通用正文　<b>风险</b>和 Geist 撞脸，换来换去没差别</div>
+          </article>
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <!-- ── 中文字体 ── -->
+      <section>
+        <h2>中文字体实拍</h2>
+        <p class="section-note">
+          中文这边没有「趋势」那么热闹，能选的就那么几个。但<b>加载方式</b>比选哪款更关键——
+          后面那组实测数字说明了原因。
+        </p>
+
+        <div class="wall">
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">系统中文 <span>PingFang SC / 微软雅黑</span></div>
+              <div class="spec-lic">系统自带 · 零加载</div>
+            </div>
+            <div class="spec-name-sample f-inter">系统中文</div>
+            <div class="spec-line f-inter">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-inter">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">0 KB</span><span class="tok">永远正确</span
+              ><span class="tok">各平台最好的那个</span>
+            </div>
+            <div class="fit"><b>适合</b>正文、绝大多数场景　<b>风险</b>Windows 上的雅黑和 mac 上的苹方气质不同</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">得意黑 <span>Smiley Sans</span></div>
+              <div class="spec-lic">OFL-1.1 · 14.9k★</div>
+            </div>
+            <div class="spec-name-sample f-smiley">得意黑</div>
+            <div class="spec-line f-smiley">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-smiley">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">窄体斜切</span><span class="tok">矢量压缩率高</span
+              ><span class="tok">只收常用字</span>
+            </div>
+            <div class="fit"><b>适合</b>大标题、SaaS 首屏　<b>风险</b>字形太「设计」，正文完全不能用</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">霞鹜文楷 <span>LXGW WenKai</span></div>
+              <div class="spec-lic">OFL-1.1 · 27k★</div>
+            </div>
+            <div class="spec-name-sample f-wenkai">霞鹜文楷</div>
+            <div class="spec-line f-wenkai">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-wenkai">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">2 万+ 汉字</span><span class="tok">有 Mono 版</span
+              ><span class="tok">有 Screen/Lite 分支</span>
+            </div>
+            <div class="fit"><b>适合</b>长文、教程、文档　<b>风险</b>楷体气质偏「文艺」，技术站要慎用</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">思源黑体 <span>Noto Sans SC</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-noto-sans">思源黑体</div>
+            <div class="spec-line f-noto-sans">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-noto-sans">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">Adobe + Google</span><span class="tok">7 字重</span
+              ><span class="tok">跨 4 语种</span>
+            </div>
+            <div class="fit"><b>适合</b>需要统一字重、正式出版　<b>风险</b>全字集重，必须子集化</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">思源宋体 <span>Noto Serif SC</span></div>
+              <div class="spec-lic">OFL · 免费</div>
+            </div>
+            <div class="spec-name-sample f-noto-serif">思源宋体</div>
+            <div class="spec-line f-noto-serif">把 AI 装进真能用的工具里。</div>
+            <div class="spec-body f-noto-serif">
+              我在写各种小工具：命令行、写作站、技能包、教程工作台。
+            </div>
+            <div class="spec-meta">
+              <span class="tok">衬线</span><span class="tok">严肃古典</span
+              ><span class="tok">长文友好</span>
+            </div>
+            <div class="fit"><b>适合</b>文章、专栏　<b>风险</b>小字号发虚，移动端要加粗或换版</div>
+          </article>
+
+          <article class="spec">
+            <div class="spec-head">
+              <div class="spec-name">霞鹜文楷 Mono <span>LXGW WenKai Mono</span></div>
+              <div class="spec-lic">OFL-1.1 · 免费</div>
+            </div>
+            <div class="spec-name-sample f-wenkai-mono">代码与中文同宽</div>
+            <div class="spec-line f-wenkai-mono">~/innate — zsh</div>
+            <div class="spec-body f-wenkai-mono">
+              $ spark git clone qdriven/innate-vytdl
+            </div>
+            <div class="spec-meta">
+              <span class="tok">中文等宽</span><span class="tok">代码不跳格</span
+              ><span class="tok">分片加载</span>
+            </div>
+            <div class="fit"><b>适合</b>文档站、终端截图、中英混排的代码　<b>风险</b>楷体气质偏人文</div>
+          </article>
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <!-- ── 实测 ── -->
+      <section>
+        <h2>实测：你这个站的中文字体成本</h2>
+        <p class="section-note">
+          我扫了 <code>src/</code> 全部文案，实测只有 <b>585 个不重复的汉字</b>。
+          这个数字决定了中文字体在你这儿完全可行——只要用对加载方式。
+        </p>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="k">唯一汉字</div>
+            <div class="v">585</div>
+            <div class="d">全站文案去重后的实际用字量</div>
+          </div>
+          <div class="metric">
+            <div class="k">唯一拉丁字母</div>
+            <div class="v">50</div>
+            <div class="d">Geist 早就覆盖了</div>
+          </div>
+          <div class="metric">
+            <div class="k">得意黑全量</div>
+            <div class="v">1,097 KB</div>
+            <div class="d">全量 woff2，未子集化</div>
+          </div>
+          <div class="metric">
+            <div class="k">子集化后</div>
+            <div class="v">81 KB</div>
+            <div class="d">fonttools 实测：708 个字形</div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-label">系统中文（零加载）</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 1%"></div></div>
+            <span class="bar-val">0 KB</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">得意黑 · 全量 woff2</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 100%"></div>
+            </div>
+            <span class="bar-val">1,123 KB</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">得意黑 · 子集化（708 字形）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 7.4%"></div>
+            </div>
+            <span class="bar-val">81.2 KB</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">霞鹜文楷 · 分片（每片）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 4.5%"></div>
+            </div>
+            <span class="bar-val">7–62 KB</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">思源黑体 · 整包</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 78%"></div>
+            </div>
+            <span class="bar-val">≈ 8 MB</span>
+          </div>
+        </div>
+
+        <div class="warn">
+          <h3>中文字体的两个坑</h3>
+          <p>
+            <b>坑一：体积。</b>中文整包十几 MB 起步。正确做法不是「压缩」，
+            而是 <b>unicode-range 分片</b>——把字拆成上百个小文件，
+            浏览器只下载当前屏幕用到的那几片（7–62 KB 一片）。
+            <code>lxgw-wenkai-webfont</code> 这个 npm 包就是这么做的，直接抄。
+          </p>
+          <ul>
+            <li>
+              <b>坑二：授权。</b>系统自带的宋体 / 黑体 / 仿宋 / 楷体 / 微软雅黑，
+              授权只允许「随正版系统显示和打印」。拿去做商单、海报、包装是另一回事。
+            </li>
+            <li>
+              公开判例的量级：电影《九层妖塔》道具七个字赔 14 万；
+              家乐福蜂蜜包装四个字赔 2 万；《魔兽世界》客户端五款字体二审赔 200 万。
+            </li>
+            <li>
+              OFL 协议里有一条红线：<b>禁止改字体名后重新发布</b>。想「伪装成自己的」也不行。
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <hr class="rule" />
+
+      <!-- ── 建议 ── -->
+      <section>
+        <h2>给你的站怎么选</h2>
+        <p class="section-note">
+          你现在用的是 <b>Geist + 系统中文</b>。基于上面的实测，最优解可能是什么都不换。
+        </p>
+
+        <div class="rec">
+          <article class="rec-card">
+            <div class="k">推荐 · 保持</div>
+            <h3>正文继续用系统中文</h3>
+            <p>
+              零加载成本，macOS 上是苹方、Windows 上是雅黑——各平台本来就是最好的那个。
+              为中文下载 webfont 换来的那点「统一感」，性价比很低。
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="k">推荐 · 值得加</div>
+            <h3>只给大标题加得意黑</h3>
+            <p>
+              标题的字是固定的（静态文案），用 fonttools 子集化后只压到
+              <b>81 KB</b>（实测 708 个字形），一次性下载不影响首屏。
+              正文保持系统中文。这样能立刻拉开层次，又不牺牲可读性和加载速度。
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="k">可选 · 试试看</div>
+            <h3>拉丁标题换成 Instrument Serif</h3>
+            <p>
+              如果你想要一点「编辑感」，把 Geist 只用在正文和等宽，
+              大标题用 Instrument Serif。代价是中文必须回落成宋体，
+              所以只适合纯拉丁的标题（比如项目名 INNATE DAILY）。
+            </p>
+          </article>
+        </div>
+
+        <div class="bars" style="margin-top: 16px">
+          <div class="bar-row">
+            <span class="bar-label">Geist + 系统中文（现状）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 26%"></div>
+            </div>
+            <span class="bar-val">~29 KB</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">+ 得意黑标题子集</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 100%"></div>
+            </div>
+            <span class="bar-val">≈ 110 KB</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">+ 思源黑体整包</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 100%"></div>
+            </div>
+            <span class="bar-val">≈ 8 MB（×74）</span>
+          </div>
+        </div>
+        <p class="section-note" style="margin-top: 10px">
+          最后一行是反面教材：整包中文字体是很多「加载慢」和「首屏跳动」的元凶。
+          中间那行是可以接受的——81 KB 一次性下载，换首屏标题多一分辨识度。
+        </p>
+      </section>
+    </div>
+
+    <style>
+      /* 得意黑：OFL-1.1，npm 分发 */
+      @font-face {
+        font-family: "Smiley Sans Oblique";
+        src: url("https://cdn.jsdelivr.net/npm/@fontpkg/smiley-sans@2.0.4/SmileySans-Oblique.ttf.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+  </body>
+</html>

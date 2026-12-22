@@ -1,0 +1,528 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* 设计风格实验：23 款修饰层的签名样式（/styles/<slug>/ 与首页图鉴共用） */
+@import "./style-themes.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Geist 负责拉丁与数字，中文交给系统里最好看的那一套
+     （macOS 的 PingFang SC / Windows 的微软雅黑），
+     避免为了中文再拉一份十几 MB 的字体包。 */
+  --font-sans:
+    var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ── 站点自有 token ── */
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-signal: var(--signal);
+  --color-canvas-invert: var(--canvas-invert);
+  --color-canvas-invert-foreground: var(--canvas-invert-foreground);
+}
+
+/* ───────────────────────────────────────────────────────────────
+   配色：近黑墨 + 微暖纸面 + 一枚克制的信号色。
+   彩度不来自主题色，而来自「每件作品自己的色相」——
+   同一套 hash 同时决定标签底色与封面插图，作品之间互相呼应。
+   ─────────────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.75rem;
+
+  /* 纸面：比纯白暖一点点，长时间阅读不刺眼 */
+  --paper: oklch(0.985 0.003 84);
+  --background: oklch(0.985 0.003 84);
+  --foreground: oklch(0.215 0.014 268);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.215 0.014 268);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.215 0.014 268);
+
+  /* 主色是墨色本身：按钮、强调段落一律黑底白字，不做彩色渐变 */
+  --primary: oklch(0.215 0.014 268);
+  --primary-foreground: oklch(0.985 0.003 84);
+
+  --secondary: oklch(0.965 0.004 84);
+  --secondary-foreground: oklch(0.215 0.014 268);
+  --muted: oklch(0.963 0.004 84);
+  --muted-foreground: oklch(0.52 0.012 268);
+  --accent: oklch(0.955 0.008 84);
+  --accent-foreground: oklch(0.215 0.014 268);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.005 84);
+  --input: oklch(0.9 0.005 84);
+  --ring: oklch(0.42 0.02 268);
+
+  /* 发丝线：比 border 更淡，用来画网格而非卡片 */
+  --hairline: oklch(0.215 0.014 268 / 0.13);
+  --hairline-strong: oklch(0.215 0.014 268 / 0.26);
+  --ink: oklch(0.215 0.014 268);
+  --ink-soft: oklch(0.52 0.012 268);
+
+  /* 信号色：全站只有「在动的东西」用它 —— 状态点、悬停箭头、焦点环 */
+  --signal: oklch(0.58 0.185 158);
+
+  /* 反相区块（能力与经验） */
+  --canvas-invert: oklch(0.215 0.013 268);
+  --canvas-invert-foreground: oklch(0.965 0.004 84);
+
+  --chart-1: oklch(0.62 0.16 268);
+  --chart-2: oklch(0.58 0.185 158);
+  --chart-3: oklch(0.72 0.15 70);
+  --chart-4: oklch(0.62 0.13 305);
+  --chart-5: oklch(0.6 0.15 20);
+
+  --sidebar: oklch(0.985 0.003 84);
+  --sidebar-foreground: oklch(0.215 0.014 268);
+  --sidebar-primary: oklch(0.215 0.014 268);
+  --sidebar-primary-foreground: oklch(0.985 0.003 84);
+  --sidebar-accent: oklch(0.955 0.008 84);
+  --sidebar-accent-foreground: oklch(0.215 0.014 268);
+  --sidebar-border: oklch(0.9 0.005 84);
+  --sidebar-ring: oklch(0.42 0.02 268);
+
+  /* 作品色相系统：标签 / 封面共用一套 lightness + chroma */
+  --label-l: 0.56;
+  --label-c: 0.13;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --paper: oklch(0.145 0.01 268);
+  --background: oklch(0.145 0.01 268);
+  --foreground: oklch(0.955 0.004 84);
+
+  --card: oklch(0.205 0.013 268);
+  --card-foreground: oklch(0.955 0.004 84);
+  --popover: oklch(0.205 0.013 268);
+  --popover-foreground: oklch(0.955 0.004 84);
+
+  --primary: oklch(0.955 0.004 84);
+  --primary-foreground: oklch(0.185 0.012 268);
+
+  --secondary: oklch(0.245 0.013 268);
+  --secondary-foreground: oklch(0.955 0.004 84);
+  --muted: oklch(0.235 0.013 268);
+  --muted-foreground: oklch(0.7 0.014 268);
+  --accent: oklch(0.265 0.014 268);
+  --accent-foreground: oklch(0.955 0.004 84);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 0.12);
+  --input: oklch(1 0 0 / 0.16);
+  --ring: oklch(0.72 0.014 268);
+
+  --hairline: oklch(0.955 0.004 84 / 0.14);
+  --hairline-strong: oklch(0.955 0.004 84 / 0.3);
+  --ink: oklch(0.955 0.004 84);
+  --ink-soft: oklch(0.7 0.014 268);
+
+  --signal: oklch(0.72 0.16 158);
+
+  /* 反相区块：浅色下比页面深，深色下比页面浅，
+     两种模式里都能把这一段从整页里切出来。 */
+  --canvas-invert: oklch(0.205 0.013 268);
+  --canvas-invert-foreground: oklch(0.955 0.004 84);
+
+  --chart-1: oklch(0.7 0.14 268);
+  --chart-2: oklch(0.72 0.16 158);
+  --chart-3: oklch(0.78 0.13 70);
+  --chart-4: oklch(0.7 0.12 305);
+  --chart-5: oklch(0.68 0.13 20);
+
+  --sidebar: oklch(0.185 0.012 268);
+  --sidebar-foreground: oklch(0.955 0.004 84);
+  --sidebar-primary: oklch(0.955 0.004 84);
+  --sidebar-primary-foreground: oklch(0.185 0.012 268);
+  --sidebar-accent: oklch(0.265 0.014 268);
+  --sidebar-accent-foreground: oklch(0.955 0.004 84);
+  --sidebar-border: oklch(1 0 0 / 0.12);
+  --sidebar-ring: oklch(0.72 0.014 268);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* 得意黑子集：只含本站用到的 708 个字形，81 KB。
+     用在 Eden 变体的「重点词」上 —— 见 docs/fonts/README.md */
+  @font-face {
+    font-family: "Smiley Sans Oblique";
+    src: url("/fonts/smiley-subset.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--foreground) 88%, transparent);
+    color: var(--background);
+  }
+
+  /* 细滚动条：默认藏起，滚动时露一截。 */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 24%, transparent)
+      transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--foreground) 22%, transparent);
+    border: 2.5px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--foreground) 38%, transparent);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* ── 排版原子 ── */
+  .eyebrow {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .display {
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .prose-note {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  /* ── 纸面网格：整站背景的细网格，给版面一个底 ── */
+  .grid-paper {
+    background-image: linear-gradient(
+        to right,
+        var(--hairline) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+    background-size: 72px 72px;
+    /* 向下淡出：网格只负责给首屏一个底，不一路铺到内容里 */
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 42%,
+      transparent 92%
+    );
+  }
+
+}
+
+/* ═══════════════════════════════════════════════════════════
+   变体层放在 @layer 之外（unlayered）——
+   cascade layer 里 utilities 永远压过 components，
+   而且无层级的 :root / .dark 也会盖掉 layer 内的 token 覆盖。
+   变体要压得住 Tailwind 工具类、也要能重定义 token，就必须提到无层级作用域。
+   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════
+   Eden 变体（/eden 路由）—— 只改三样：
+     1. 衬线大标题（思源宋体）
+     2. 点阵网格替掉线网格
+     3. 「重点词」用得意黑做重音
+   其余全部沿用默认版，所以两个页面能直接对比。
+   ═══════════════════════════════════════════════════════════ */
+.v-eden .display {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+}
+
+.v-eden .grid-paper {
+  background-image: radial-gradient(
+    rgba(23, 27, 33, 0.09) 1px,
+    transparent 1px
+  );
+  background-size: 12px 12px;
+  mask-image: linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
+}
+
+/* 重点词：得意黑本身就是斜切窄体，斜度即是重音 */
+.v-eden .emph {
+  font-family: "Smiley Sans Oblique", "Noto Serif SC", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  /* 得意黑的字面比宋体小，同号会显矮——补一点 */
+  font-size: 1.04em;
+}
+
+.dark .v-eden .grid-paper {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.086) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Soft Brutalism 变体（/brutal 路由）
+     粗边框 + 硬投影 + 厚圆角 + 暴露的网格 + 大标语
+   和 Eden 变体一样，差异只在这一层里。
+
+   这个变体是「印在纸上的海报」，所以强制浅色：
+   在 .v-brutal 里重新声明整套浅色 token，
+   无论 html 上有没有 .dark，块内永远按纸面渲染。
+   （token 作用域只对子树生效，不依赖特异性打架。）
+   ═══════════════════════════════════════════════════════════ */
+.v-brutal {
+  /* 粗野的圆角是"厚"不是"尖" */
+  --radius: 1.1rem;
+
+  --background: oklch(0.985 0.003 84);
+  --foreground: oklch(0.215 0.014 268);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.215 0.014 268);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.215 0.014 268);
+  --primary: oklch(0.215 0.014 268);
+  --primary-foreground: oklch(0.985 0.003 84);
+  --secondary: oklch(0.965 0.004 84);
+  --secondary-foreground: oklch(0.215 0.014 268);
+  --muted: oklch(0.963 0.004 84);
+  --muted-foreground: oklch(0.52 0.012 268);
+  --accent: oklch(0.955 0.008 84);
+  --accent-foreground: oklch(0.215 0.014 268);
+  --border: oklch(0.9 0.005 84);
+  --input: oklch(0.9 0.005 84);
+  --ring: oklch(0.42 0.02 268);
+  --paper: oklch(0.985 0.003 84);
+  --ink: oklch(0.215 0.014 268);
+  --ink-soft: oklch(0.52 0.012 268);
+  --hairline: oklch(0.215 0.014 268 / 0.13);
+  --hairline-strong: oklch(0.215 0.014 268 / 0.26);
+  --signal: oklch(0.58 0.185 158);
+  --canvas-invert: oklch(0.185 0.012 268);
+  --canvas-invert-foreground: oklch(0.965 0.004 84);
+}
+
+/* 海报没有明暗切换可言——把切换键藏掉 */
+.v-brutal [data-theme-toggle] {
+  display: none;
+}
+
+/* 大标语：拉丁走 Archivo，中文走思源黑体 900 */
+.v-brutal .display {
+  font-family: "Archivo", "Noto Sans SC", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+/* 暴露的网格：底纹从"隐约"升级成"结构" */
+.v-brutal .grid-paper {
+  background-image:
+    linear-gradient(to right, var(--hairline-strong) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, var(--hairline-strong) 1.5px, transparent 1.5px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 82%,
+    transparent 100%
+  );
+}
+
+/* 卡片：粗边框 + 硬投影（没有模糊） */
+.v-brutal [data-card],
+.v-brutal [data-panel] {
+  border-width: 2px;
+  border-color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.v-brutal [data-card]:hover,
+.v-brutal [data-panel]:hover {
+  transform: translate(-3px, -3px);
+  border-color: var(--ink);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+/* 深色区块里的能力卡：边框加粗但不用黑投影（黑上加黑看不见） */
+.v-brutal [data-cap] {
+  border: 2px solid
+    color-mix(in oklch, var(--canvas-invert-foreground) 26%, transparent);
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.v-brutal [data-cap]:hover {
+  border-color: var(--canvas-invert-foreground);
+  background: color-mix(
+    in oklch,
+    var(--canvas-invert-foreground) 6%,
+    var(--canvas-invert)
+  );
+}
+
+/* 眉题在粗野版里变成"标签块" */
+.v-brutal .eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* 标签 chip：粗野版是实心的，不是淡底 */
+.v-brutal [data-card] .rounded-full {
+  border: 1.5px solid currentColor;
+}
+
+/* ── 纸纹：极淡的噪点，避免纯色平面显得廉价 ── */
+.grain::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .grain::after {
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* ── 悬停反馈：只动两处 —— 颜色与 1px 的位移 ── */
+.lift {
+  transition:
+    transform 260ms var(--ease-out),
+    border-color 260ms var(--ease-out),
+    background-color 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
+}
+.lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--hairline-strong);
+}
+
+/* ── 一次性淡入上移：进入视口后只播一次 ──
+   只有在 JS 确认可用时（html.motion-ready）才隐藏初始状态，
+   没有 JS 的环境下内容照常显示，不会留下空白。 */
+.motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready .reveal[data-shown="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── 文字链接：下划线从左展开 ── */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 300ms var(--ease-out);
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .motion-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

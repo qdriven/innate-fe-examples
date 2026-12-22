@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A/B 对照 — 默认版 / Eden 变体 / Soft Brutalism</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #14171e;
+        color: #e9e8e3;
+        font-family:
+          "Inter", "PingFang SC", -apple-system, BlinkMacSystemFont, system-ui,
+          sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        padding: 28px;
+      }
+      header {
+        margin-bottom: 24px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        color: #8b8f98;
+        font-size: 13px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .pane {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-direction: column;
+      }
+      .pane-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 15px;
+        background: #1c1f27;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      .pane-head h2 {
+        font-size: 13.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .swatch {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        flex: none;
+      }
+      .pane-head a {
+        color: #7fb4ff;
+        font-size: 12px;
+        text-decoration: none;
+      }
+      .pane-head a:hover {
+        text-decoration: underline;
+      }
+      .tag {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: #8b8f98;
+        text-transform: uppercase;
+      }
+      .shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: #f6f5f1;
+      }
+      .notes {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .note {
+        background: #1c1f27;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .note .k {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #7fb4ff;
+      }
+      .note h3 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 7px;
+      }
+      .note p {
+        margin-top: 5px;
+        font-size: 12.5px;
+        color: #a5a9b2;
+      }
+      .more {
+        margin-top: 20px;
+        font-size: 12.5px;
+        color: #8b8f98;
+      }
+      .more a {
+        color: #7fb4ff;
+        text-decoration: none;
+      }
+      .more a:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 1000px) {
+        .grid,
+        .notes {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>A/B 对照 · 三个版本</h1>
+        <p class="sub">
+          同一份内容、三种骨架。默认版是「工具人的工作台」，Eden 版是「编辑感」，
+          Soft Brutalism 版是「要传播」。
+        </p>
+      </div>
+      <p class="sub">站内路径：<span class="tag">/default/ · /eden/ · /brutal/</span></p>
+    </header>
+
+    <div class="grid">
+      <section class="pane">
+        <div class="pane-head">
+          <h2>
+            <span class="swatch" style="background: #7c7a72"></span>
+            默认版 <span class="tag">/default</span>
+          </h2>
+          <a href="../../default/" target="_blank">单独打开 ↗</a>
+        </div>
+        <img
+          class="shot"
+          src="./preview/ab-default-hero.png"
+          alt="默认版首屏：Geist 大标题 + 72px 线网格 + 终端卡 + 生成式封面"
+        />
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <h2>
+            <span class="swatch" style="background: #2f6f5e"></span>
+            Eden 变体 <span class="tag">/eden</span>
+          </h2>
+          <a href="../../eden/" target="_blank">单独打开 ↗</a>
+        </div>
+        <img
+          class="shot"
+          src="./preview/ab-eden-hero.png"
+          alt="Eden 变体首屏：思源宋体大标题 + 12px 点阵网格 + 得意黑重点词"
+        />
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <h2>
+            <span class="swatch" style="background: #ffe94a"></span>
+            Soft Brutalism <span class="tag">/brutal</span>
+          </h2>
+          <a href="../../brutal/" target="_blank">单独打开 ↗</a>
+        </div>
+        <img
+          class="shot"
+          src="./preview/ab-brutal-hero.png"
+          alt="Soft Brutalism 首屏：Archivo 大标语 + 粗边框硬投影 + 真实终端输出与产品截图"
+        />
+      </section>
+    </div>
+
+    <div class="notes">
+      <article class="note">
+        <div class="k">默认版</div>
+        <h3>瑞士网格 + 发丝线</h3>
+        <p>
+          Geist 新怪诞体大标题，72px 线网格，终端卡 + 生成式封面。
+          最像「工具人的工作台」，也最不容易出错。
+        </p>
+      </article>
+      <article class="note">
+        <div class="k">Eden 变体</div>
+        <h3>衬线 + 点阵 + 重点词</h3>
+        <p>
+          思源宋体大标题，12px 点阵网格，得意黑做重点词重音。
+          参考 eden.so 的罗马体 + 斜体手法，中文改用斜切窄体。
+        </p>
+      </article>
+      <article class="note">
+        <div class="k">Soft Brutalism</div>
+        <h3>粗边框 + 硬投影 + 真实素材</h3>
+        <p>
+          Archivo / 思源黑体 900 大标语，粗边框硬投影，暴露网格。
+          终端里是本机真跑出来的 spark / gh 输出，截图是三个工具自己的界面。
+        </p>
+      </article>
+    </div>
+
+    <p class="more">
+      更多视角：<a href="./preview/ab-eden-full.png" target="_blank">Eden 整页</a> ·
+      <a href="./preview/ab-brutal-full.png" target="_blank">Brutalism 整页</a> ·
+      <a href="./preview/ab-eden-dark.png" target="_blank">Eden 深色模式</a> ·
+      <a href="./preview/ab-eden-mobile.png" target="_blank">Eden 移动端</a> ·
+      <a href="./preview/ab-brutal-mobile.png" target="_blank">Brutalism 移动端</a>
+    </p>
+  </body>
+</html>

@@ -1,0 +1,534 @@
+{
+  "generatedAt": "2026-11-17T00:22:28.506Z",
+  "days": 45,
+  "perSource": 8,
+  "sourceStatus": [
+    {
+      "id": "one-page-love",
+      "label": "One Page Love · 单页画廊",
+      "count": 8
+    },
+    {
+      "id": "recent-design",
+      "label": "Recent (Godly) · 策展画廊",
+      "count": 7
+    },
+    {
+      "id": "landingfolio",
+      "label": "Landingfolio · 落地页画廊",
+      "count": 8
+    },
+    {
+      "id": "awwwards",
+      "label": "Awwwards · SOTD",
+      "count": 8
+    },
+    {
+      "id": "smashing",
+      "label": "Smashing Magazine · 深度文章",
+      "count": 4
+    },
+    {
+      "id": "css-tricks",
+      "label": "CSS-Tricks · 实现文章",
+      "count": 5
+    },
+    {
+      "id": "dev-to",
+      "label": "dev.to · 社区实现",
+      "count": 3
+    },
+    {
+      "id": "hackernews",
+      "label": "Hacker News · 讨论",
+      "count": 6
+    },
+    {
+      "id": "github",
+      "label": "GitHub · 聚合仓库",
+      "count": 3
+    }
+  ],
+  "items": [
+    {
+      "title": "Website Inspiration: Wowww studio",
+      "url": "https://onepagelove.com/wowww-studio",
+      "date": "2026-11-13T10:52:49.000Z",
+      "image": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/wowww.art_.png",
+      "summary": "The Wowww design studio website combines iridescent 3D lettering, particles and playful scroll-driven transformations, unique rotating testimonials, and fun contact mailbox all against a black canvas ",
+      "source": "one-page-love",
+      "sourceLabel": "One Page Love · 单页画廊",
+      "imageFile": "img/one-page-love-3bb8680907.png",
+      "tags": [
+        "3D"
+      ]
+    },
+    {
+      "title": "Website Inspiration: Justin Schüler",
+      "url": "https://onepagelove.com/justin-schuler",
+      "date": "2026-11-12T11:48:14.000Z",
+      "image": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-justin-schueler-1794321231950-desktop.jpg",
+      "summary": "Justin is a designer and founder who runs Smalltribe, a branding studio, and Tribehouse, a creative community in Leipzig. The site uses a narrow editorial column, abundant white space, restrained sans",
+      "source": "one-page-love",
+      "sourceLabel": "One Page Love · 单页画廊",
+      "imageFile": "img/one-page-love-cb45cfa02f.jpg",
+      "tags": []
+    },
+    {
+      "title": "Website Inspiration: Clips",
+      "url": "https://onepagelove.com/clips",
+      "date": "2026-11-11T10:25:33.000Z",
+      "image": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-clips-c2b7-1794319289435-desktop.jpg",
+      "summary": "Plastic Audio Clips turns songs into batches of vertical lyric and lip-sync videos, automatically cutting sections on the beat and synchronizing lyrics word by word. The dark, high-contrast landing pa",
+      "source": "one-page-love",
+      "sourceLabel": "One Page Love · 单页画廊",
+      "imageFile": "img/one-page-love-6981cc2cbe.jpg",
+      "tags": []
+    },
+    {
+      "title": "Website Inspiration: Ilnaz Khasanshin",
+      "url": "https://onepagelove.com/ilnaz-khasanshin",
+      "date": "2026-11-10T10:57:41.000Z",
+      "image": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-ilnaz-khasanshin-1794041202692-desktop.jpg",
+      "summary": "Ilnaz Khasanshin is a senior product designer, showcasing design systems, industrial design, web design and AI-generated artwork. The portfolio resembles an interactive retro television interface, com",
+      "source": "one-page-love",
+      "sourceLabel": "One Page Love · 单页画廊",
+      "imageFile": "img/one-page-love-f89deb02eb.jpg",
+      "tags": [
+        "复古",
+        "作品集"
+      ]
+    },
+    {
+      "title": "Website Inspiration: La Coignardière",
+      "url": "https://onepagelove.com/la-coignardiere",
+      "date": "2026-11-09T11:48:45.000Z",
+      "image": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-la-coignardiere-1793986315636-desktop.jpg",
+      "summary": "La Coignardière houses René Coignard&#8217;s music archive, preserving and providing access to his musical organ recordings and compositions. The stark monochrome interface uses bold typography, thin ",
+      "source": "one-page-love",
+      "sourceLabel": "One Page Love · 单页画廊",
+      "imageFile": "img/one-page-love-0853196f32.jpg",
+      "tags": [
+        "排版"
+      ]
+    },
+    {
+      "title": "Website Inspiration: Oluwatobi Salawu",
+      "url": "https://onepagelove.com/oluwatobi-salawu",
+      "date": "2026-11-08T11:50:24.000Z",
+      "image": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-oluwatobi-salawu-1793810183735-desktop.jpg",
+      "summary": "Oluwatobi Salawu is a full-stack engineer who built a portfolio to look and feel like his 10 year old self when he first started coding. Its centered single-column layout mixes playful handwritten ann",
+      "source": "one-page-love",
+      "sourceLabel": "One Page Love · 单页画廊",
+      "imageFile": "img/one-page-love-0ea5e88147.jpg",
+      "tags": [
+        "作品集"
+      ]
+    },
+    {
+      "title": "Website Inspiration: Tegra",
+      "url": "https://onepagelove.com/tegra",
+      "date": "2026-11-07T08:31:47.000Z",
+      "image": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-tegra-1793808856344-desktop.jpg",
+      "summary": "Tegra, a New York interior-construction company, has a website that uses a disciplined white layout, bold geometric branding, red accents and large construction photography to communicate strength, pr",
+      "source": "one-page-love",
+      "sourceLabel": "One Page Love · 单页画廊",
+      "imageFile": "img/one-page-love-d90144ab6e.jpg",
+      "tags": []
+    },
+    {
+      "title": "Website Inspiration: JUNGLE",
+      "url": "https://onepagelove.com/jungle",
+      "date": "2026-11-06T11:09:41.000Z",
+      "image": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-jungle-1793803469928-desktop.jpg",
+      "summary": "Jungle is an independent graphic design and art direction studio based in Neuchâtel, Switzerland. The playful portfolio resembles a factory conveyor belt, using raw interface controls, horizontal thum",
+      "source": "one-page-love",
+      "sourceLabel": "One Page Love · 单页画廊",
+      "imageFile": "img/one-page-love-fc7307942c.jpg",
+      "tags": [
+        "作品集"
+      ]
+    },
+    {
+      "source": "recent-design",
+      "sourceLabel": "Recent (Godly) · 策展画廊",
+      "title": "GrokBot on The Sphere — Recent",
+      "url": "https://recent.design/i/f6w6klo-grokbot-on-the-sphere",
+      "image": "https://cdn.recent.design/posts/f6w6klo/og/740c3d132a2435f6829c29a319352153c0705738c49e5a98b00b4da6d036e174.png",
+      "imageFile": "img/recent-design-c14c9e7ffd.png",
+      "tags": []
+    },
+    {
+      "source": "recent-design",
+      "sourceLabel": "Recent (Godly) · 策展画廊",
+      "title": "Allo Variable Font — Recent",
+      "url": "https://recent.design/i/yxjp23s-allo-variable-font",
+      "image": "https://cdn.recent.design/posts/yxjp23s/og/e8919a0d16cefde0a2173792846f6cf3647f40767a0d9053af1e3e09524d55e7.png",
+      "imageFile": "img/recent-design-8ceacd022c.png",
+      "tags": [
+        "排版",
+        "字体"
+      ]
+    },
+    {
+      "source": "recent-design",
+      "sourceLabel": "Recent (Godly) · 策展画廊",
+      "title": "Textured App Icons — Recent",
+      "url": "https://recent.design/i/c5eums8-crayon-textured-app-icons",
+      "image": "https://cdn.recent.design/posts/c5eums8/og/670c01d9c710c0da0e3087f70110b991095846ef4302b9859532bb33eee11c92.png",
+      "imageFile": "img/recent-design-f2970eb895.png",
+      "tags": []
+    },
+    {
+      "source": "recent-design",
+      "sourceLabel": "Recent (Godly) · 策展画廊",
+      "title": "Joby Sans — Recent",
+      "url": "https://recent.design/i/n8vaetb-joby-sans-custom-typeface",
+      "image": "https://cdn.recent.design/posts/n8vaetb/og/bac9e070497d7a8d2bb8fc33cd7d874881dc4b3a0d4671be49c321cf27a89f72.png",
+      "imageFile": "img/recent-design-9a4f0a2395.png",
+      "tags": []
+    },
+    {
+      "source": "recent-design",
+      "sourceLabel": "Recent (Godly) · 策展画廊",
+      "title": "Graphic Ticket Rolls — Recent",
+      "url": "https://recent.design/i/e4nb43w-graphic-ticket-rolls",
+      "image": "https://cdn.recent.design/posts/e4nb43w/og/267825a2cd1720a56d5cecd36d2b92b30b3ba06a01d6a406a448a0e69f7cabef.png",
+      "imageFile": "img/recent-design-a33e4fe49c.png",
+      "tags": []
+    },
+    {
+      "source": "recent-design",
+      "sourceLabel": "Recent (Godly) · 策展画廊",
+      "title": "Geometric Logo Animation — Recent",
+      "url": "https://recent.design/i/1xh94om-geometric-logo-mark-animation",
+      "image": "https://cdn.recent.design/posts/1xh94om/og/71257d6e693fa5b7f3fdbcfd8487ec35e5af827ccb0e56986679dde5ff499a4f.png",
+      "imageFile": "img/recent-design-737beeccec.png",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "source": "recent-design",
+      "sourceLabel": "Recent (Godly) · 策展画廊",
+      "title": "Prefer Taste Quiz — Recent",
+      "url": "https://recent.design/i/01nuhob-prefer-taste-quiz",
+      "image": "https://cdn.recent.design/posts/01nuhob/og/e4afe1ebb897e214bc1c88dda32c6db8be3a1f1a2c8fa9f198a68aba724db942.png",
+      "imageFile": "img/recent-design-114503d9db.png",
+      "tags": []
+    },
+    {
+      "source": "landingfolio",
+      "sourceLabel": "Landingfolio · 落地页画廊",
+      "title": "RingOtter",
+      "url": "https://landingfolio.com/",
+      "image": "https://landingfoliocom.imgix.net/inspiration/1794796739585-your-business-numbers-one-phone-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800",
+      "imageFile": "img/landingfolio-166b70dbab.jpg",
+      "tags": []
+    },
+    {
+      "source": "landingfolio",
+      "sourceLabel": "Landingfolio · 落地页画廊",
+      "title": "clankerinbox",
+      "url": "https://landingfolio.com/",
+      "image": "https://landingfoliocom.imgix.net/inspiration/1794384165105-clankerinbox-safe-email-for-any-coding-agent-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800",
+      "imageFile": "img/landingfolio-49c0a3a871.jpg",
+      "tags": []
+    },
+    {
+      "source": "landingfolio",
+      "sourceLabel": "Landingfolio · 落地页画廊",
+      "title": "Loaf",
+      "url": "https://landingfolio.com/",
+      "image": "https://landingfoliocom.imgix.net/inspiration/1794449851594-loaf-free-baby-tracker-for-newborns-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800",
+      "imageFile": "img/landingfolio-3db737a9b7.jpg",
+      "tags": []
+    },
+    {
+      "source": "landingfolio",
+      "sourceLabel": "Landingfolio · 落地页画廊",
+      "title": "Highseat",
+      "url": "https://landingfolio.com/",
+      "image": "https://landingfoliocom.imgix.net/inspiration/1794384170852-highseat-see-which-traffic-makes-money-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800",
+      "imageFile": "img/landingfolio-7bd986f590.jpg",
+      "tags": []
+    },
+    {
+      "source": "landingfolio",
+      "sourceLabel": "Landingfolio · 落地页画廊",
+      "title": "FinalLap",
+      "url": "https://landingfolio.com/",
+      "image": "https://landingfoliocom.imgix.net/inspiration/1793921882613-finallap-the-weekly-online-car-auction-event-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800",
+      "imageFile": "img/landingfolio-d7bf64b6d9.jpg",
+      "tags": []
+    },
+    {
+      "source": "landingfolio",
+      "sourceLabel": "Landingfolio · 落地页画廊",
+      "title": "ProIntro",
+      "url": "https://landingfolio.com/",
+      "image": "https://landingfoliocom.imgix.net/inspiration/1792636425599-free-digital-business-card-no-app-required-prointro-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800",
+      "imageFile": "img/landingfolio-e37ec1ca64.jpg",
+      "tags": []
+    },
+    {
+      "source": "landingfolio",
+      "sourceLabel": "Landingfolio · 落地页画廊",
+      "title": "Juicy",
+      "url": "https://landingfolio.com/",
+      "image": "https://landingfoliocom.imgix.net/inspiration/1792550572309-juicy-custom-mac-battery-alerts-health-monitoring-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800",
+      "imageFile": "img/landingfolio-d5fd4a2396.jpg",
+      "tags": []
+    },
+    {
+      "source": "landingfolio",
+      "sourceLabel": "Landingfolio · 落地页画廊",
+      "title": "Lindy",
+      "url": "https://landingfolio.com/",
+      "image": "https://landingfoliocom.imgix.net/inspiration/1792463023698-lindy-the-ai-teammate-that-lets-you-do-more-landing-page-desktop.jpg?q=75&amp;auto=format&amp;fit=crop&amp;crop=top,left&amp;w=600&amp;h=800",
+      "imageFile": "img/landingfolio-cb3799c5af.jpg",
+      "tags": []
+    },
+    {
+      "source": "awwwards",
+      "sourceLabel": "Awwwards · SOTD",
+      "title": "The Sugar Coated Cult",
+      "url": "https://www.awwwards.com/sites/the-sugar-coated-cult",
+      "image": "https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae34a9606192696748647.jpg",
+      "imageFile": "img/awwwards-b5f68ddfd9.jpg",
+      "tags": []
+    },
+    {
+      "source": "awwwards",
+      "sourceLabel": "Awwwards · SOTD",
+      "title": "MG - MUSEUM OF CURIOSITIES",
+      "url": "https://www.awwwards.com/sites/mg-museum-of-curiosities",
+      "image": "https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae1f5d8983a9895047341.png",
+      "imageFile": "img/awwwards-123e2e0165.png",
+      "tags": []
+    },
+    {
+      "source": "awwwards",
+      "sourceLabel": "Awwwards · SOTD",
+      "title": "House of Giants",
+      "url": "https://www.awwwards.com/sites/house-of-giants",
+      "image": "https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae221938e032563497020.jpg",
+      "imageFile": "img/awwwards-0b8dc58d65.jpg",
+      "tags": []
+    },
+    {
+      "source": "awwwards",
+      "sourceLabel": "Awwwards · SOTD",
+      "title": "The Moral Catch",
+      "url": "https://www.awwwards.com/sites/the-moral-catch",
+      "image": "https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae3050b175db617266689.jpg",
+      "imageFile": "img/awwwards-3f3e78df95.jpg",
+      "tags": []
+    },
+    {
+      "source": "awwwards",
+      "sourceLabel": "Awwwards · SOTD",
+      "title": "Department of Emotions",
+      "url": "https://www.awwwards.com/sites/department-of-emotions",
+      "image": "https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae180e09e6db766991641.png",
+      "imageFile": "img/awwwards-70a55d3933.png",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "source": "awwwards",
+      "sourceLabel": "Awwwards · SOTD",
+      "title": "The Contenders",
+      "url": "https://www.awwwards.com/sites/the-contenders",
+      "image": "https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae120d394b31246933924.png",
+      "imageFile": "img/awwwards-5dce610096.png",
+      "tags": []
+    },
+    {
+      "source": "awwwards",
+      "sourceLabel": "Awwwards · SOTD",
+      "title": "The Aviator",
+      "url": "https://www.awwwards.com/sites/the-aviator",
+      "image": "https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/10/6ae08e7b7348e959671689.jpg",
+      "imageFile": "img/awwwards-0048a6210c.jpg",
+      "tags": []
+    },
+    {
+      "source": "awwwards",
+      "sourceLabel": "Awwwards · SOTD",
+      "title": "The Rechabite",
+      "url": "https://www.awwwards.com/sites/the-rechabite",
+      "image": "https://assets.awwwards.com/awards/media/cache/thumb_440_330/submissions/2026/11/6aec2d17c4339390270059.png",
+      "imageFile": "img/awwwards-7486d6bbd0.png",
+      "tags": []
+    },
+    {
+      "title": "A New Community For In-House UX People",
+      "url": "https://smashingmagazine.com/2026/11/ux-insiders-community-in-house-ux-people/",
+      "date": "2026-11-06T08:00:00.000Z",
+      "image": "https://files.smashing.media/articles/ux-insiders-community-in-house-ux-people/ux-insiders.jpg",
+      "summary": "We’ve been working on something new! We’ve teamed up for a **new small community** for people doing UX-inside organizations &mdash; with weekly calls and a shared library of the business cases, templa",
+      "source": "smashing",
+      "sourceLabel": "Smashing Magazine · 深度文章",
+      "imageFile": "img/smashing-4b0921f640.jpg",
+      "tags": [],
+      "shotFile": "shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png"
+    },
+    {
+      "title": "Modern CSS Might Make Your Front-End More Complex",
+      "url": "https://smashingmagazine.com/2026/11/modern-css-might-make-your-front-end-more-complex/",
+      "date": "2026-11-03T10:00:00.000Z",
+      "image": "https://files.smashing.media/articles/modern-css-might-make-your-front-end-more-complex/comment-paragraph-devtools.png",
+      "summary": "Replacing JavaScript with a modern CSS feature can simplify a piece of code while making the wider application harder to reason about. Gabriel Shoyombo explores what happens when logic is split betwee",
+      "source": "smashing",
+      "sourceLabel": "Smashing Magazine · 深度文章",
+      "imageFile": "img/smashing-5661b23a4f.png",
+      "tags": [],
+      "shotFile": "shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png"
+    },
+    {
+      "title": "A Spark Of Color In November’s Gray (2026 Wallpapers Edition)",
+      "url": "https://smashingmagazine.com/2026/10/desktop-wallpaper-calendars-november-2026/",
+      "date": "2026-10-31T08:00:00.000Z",
+      "image": "https://files.smashing.media/articles/desktop-wallpaper-calendars-november-2026/nov-26-from-spooky-to-scruffy-preview-opt.png",
+      "summary": "Let’s kick of November with a new collection of desktop wallpapers! Designed by creatives from across the globe, the wallpapers come in a variety of screen resolutions and can be downloaded for free. ",
+      "source": "smashing",
+      "sourceLabel": "Smashing Magazine · 深度文章",
+      "imageFile": "img/smashing-b18f10dfd6.png",
+      "tags": [],
+      "shotFile": "shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png"
+    },
+    {
+      "title": "Embracing Playful Imperfection With The CSS `random()` Function",
+      "url": "https://smashingmagazine.com/2026/10/embracing-playful-imperfection-css-random-function/",
+      "date": "2026-10-20T10:00:00.000Z",
+      "summary": "Design systems thrive on consistency, so where does randomness fit in? Through playful demos of organic typography, bouncing letters, and splayed cards, Brecht De Ruyte shows how the new CSS `random()",
+      "source": "smashing",
+      "sourceLabel": "Smashing Magazine · 深度文章",
+      "tags": [
+        "排版"
+      ],
+      "shotFile": "shots/smashingmagazine-com-2026-10-embracing-playful-imperfection-.png"
+    },
+    {
+      "title": "Staggering Scroll-Driven Animations with animation-range-start",
+      "url": "https://css-tricks.com/staggering-scroll-driven-animations-with-animation-range-start/",
+      "date": "2026-11-16T16:47:05.000Z",
+      "summary": "Imagine a CSS karaoke machine that displays a ball bouncing on text that incrementally highlights, based on progress through via speech recognition and running that kind of animation as a single predi",
+      "source": "css-tricks",
+      "sourceLabel": "CSS-Tricks · 实现文章",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "title": "CSS Optimization: Is Using Declarations Just Once (UDJO) Still Effective Today?",
+      "url": "https://css-tricks.com/css-using-declarations-just-once/",
+      "date": "2026-11-10T16:42:18.000Z",
+      "summary": "Is the technique inspired by the DRY principle by identifying and reducing (if not eliminating) CSS declaration repetition still a relevant optimization strategy? CSS Optimization: Is Using Declaratio",
+      "source": "css-tricks",
+      "sourceLabel": "CSS-Tricks · 实现文章",
+      "tags": []
+    },
+    {
+      "title": "CSS-Tricks, Version 20",
+      "url": "https://css-tricks.com/css-tricks-version-20/",
+      "date": "2026-11-09T15:49:48.000Z",
+      "summary": "Things look a little different around here? I hope so because we just pushed a site redesign! Here's everything new with the 20th(!!) version of CSS-Tricks. CSS-Tricks, Version 20 originally handwritt",
+      "source": "css-tricks",
+      "sourceLabel": "CSS-Tricks · 实现文章",
+      "tags": []
+    },
+    {
+      "title": "RSS Club: CSS-Tricks Redesign Preview",
+      "url": "https://css-tricks.com/css-tricks-redesign-preview/",
+      "date": "2026-11-06T18:52:59.000Z",
+      "summary": "Hey you wonderful RSS subscribers! We just soft-pushed a site redesign and wanted to give ya'll the first heads-up. A full write-up is coming but here are the high-level details. RSS Club: CSS-Tricks ",
+      "source": "css-tricks",
+      "sourceLabel": "CSS-Tricks · 实现文章",
+      "tags": []
+    },
+    {
+      "title": "Taming Typography: Building a Modern CSS Reset",
+      "url": "https://css-tricks.com/taming-typography-modern-css-reset/",
+      "date": "2026-11-05T14:55:31.000Z",
+      "summary": "Stu created tidy-typography.css: a style reset for taming typography with modern CSS features for everything from fluid typography and vertical rhythm, to hyphens and variable fonts. Taming Typography",
+      "source": "css-tricks",
+      "sourceLabel": "CSS-Tricks · 实现文章",
+      "tags": [
+        "排版"
+      ]
+    },
+    {
+      "source": "dev-to",
+      "sourceLabel": "dev.to · 社区实现",
+      "title": "Are You a CSS Developer or a CSS Expert? 9 Tests I Failed Styling a 12,400-Line Photo Editor",
+      "url": "https://dev.to/akhourianmolkumar/are-you-a-css-developer-or-a-css-expert-9-tests-i-failed-styling-a-12400-line-photo-editor-161p",
+      "date": "2026-11-15T06:01:51Z",
+      "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fepphb5wx689lsjdwlkd6.png",
+      "summary": "Most developers can make a button blue, centre a div and copy a flexbox cheat sheet.  CSS experts...",
+      "imageFile": "img/dev-to-83e9585ac9.png",
+      "tags": []
+    },
+    {
+      "source": "dev-to",
+      "sourceLabel": "dev.to · 社区实现",
+      "title": "CSS-only Offcanvas with Native HTML",
+      "url": "https://dev.to/dday9/css-only-offcanvas-with-native-html-1jee",
+      "date": "2026-11-16T18:10:43Z",
+      "summary": "I previously wrote an article on my rewrite of PicoCSS. One of the components that I introduced in...",
+      "tags": []
+    },
+    {
+      "source": "dev-to",
+      "sourceLabel": "dev.to · 社区实现",
+      "title": "How Modern CSS Anchor Positioning Replaces Popper.js (Zero JavaScript)",
+      "url": "https://dev.to/cascadedev/how-modern-css-anchor-positioning-replaces-popperjs-zero-javascript-4671",
+      "date": "2026-11-16T15:28:26Z",
+      "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz1qq1x7kcxmk8jx682pb.png",
+      "summary": "For years, whenever you needed a tooltip or dropdown that dynamically stays attached to a button and...",
+      "imageFile": "img/dev-to-a984833ec4.png",
+      "tags": []
+    },
+    {
+      "source": "github",
+      "sourceLabel": "GitHub · 聚合仓库",
+      "title": "FNX-Labs-1971/lafabulosa-moratalaz · ★0",
+      "url": "https://github.com/FNX-Labs-1971/lafabulosa-moratalaz",
+      "date": "2026-11-16T23:49:04Z",
+      "image": "https://opengraph.githubassets.com/radar/FNX-Labs-1971/lafabulosa-moratalaz",
+      "summary": "Landing de La Fabulosa, cafetería ficticia en Moratalaz (proyecto de portfolio)",
+      "imageError": "HTTP 429",
+      "tags": [
+        "作品集"
+      ]
+    },
+    {
+      "source": "github",
+      "sourceLabel": "GitHub · 聚合仓库",
+      "title": "jsanhuezamolina-ai/web_superc · ★0",
+      "url": "https://github.com/jsanhuezamolina-ai/web_superc",
+      "date": "2026-11-16T23:41:51Z",
+      "image": "https://opengraph.githubassets.com/radar/jsanhuezamolina-ai/web_superc",
+      "summary": "Landing 3D de producto (vitamina C) con despiece por scroll: modelo y animación en Blender, scrollytelling en canvas, visor 3D, WhatsApp y cookies conforme a la ley chilena.",
+      "imageFile": "img/github-316d30803e.jpg",
+      "tags": [
+        "3D"
+      ]
+    },
+    {
+      "source": "github",
+      "sourceLabel": "GitHub · 聚合仓库",
+      "title": "MaxiPerlo15/design-honex · ★0",
+      "url": "https://github.com/MaxiPerlo15/design-honex",
+      "date": "2026-11-16T23:41:08Z",
+      "image": "https://opengraph.githubassets.com/radar/MaxiPerlo15/design-honex",
+      "summary": "Landing de Design Honex: branding, diseño gráfico y contenido para redes, portfolio y diagnóstico interactivo con contacto por WhatsApp.",
+      "imageFile": "img/github-8194427eff.jpg",
+      "tags": [
+        "作品集"
+      ]
+    }
+  ]
+}

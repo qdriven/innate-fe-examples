@@ -1,0 +1,18 @@
+{
+  "protocol": "innate.plugin.v1",
+  "id": "innate-site",
+  "kind": "iframe",
+  "category": "apps",
+  "version": "0.1.0",
+  "name": "Innate Site",
+  "runtime": "iframe",
+  "iframeSrc": "/plugins/innate-site/index.html",
+  "origins": ["self"],
+  "ui": {
+    "nav": {
+      "label": "个人站",
+      "icon": "House",
+      "order": 50
+    }
+  }
+}

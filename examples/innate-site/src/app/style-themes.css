@@ -1,0 +1,1534 @@
+/* ═══════════════════════════════════════════════════════════════
+   设计风格实验 —— 23 款修饰层（docs/styles/design-styles.html 的落地）。
+
+   结构：
+     A. .st-page 作用域基础规则（配色 / 字体来自注册表的 inline vars）
+     B. .specimen 图鉴迷你样张（首页每一格的缩略预览）
+     C. 23 款各自的签名手法块（.st-<slug>）
+
+   骨架不动：五个区块的结构、文案、动效全部沿用默认版；
+   换的只是颜色、字体、圆角、阴影和每款一处「签名装饰」。
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── A. 作用域基础 ───────────────────────────────────────────── */
+
+.st-page {
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--st-body);
+}
+
+/* .display 原本继承正文；风格页把大标题交给 --st-display 管 */
+.st-page .display {
+  font-family: var(--st-display);
+}
+
+/* eyebrow / font-mono 的字体也按款切换（等宽款会整体换等宽族） */
+.st-page .eyebrow {
+  font-family: var(--st-mono);
+}
+
+.st-page .font-mono {
+  font-family: var(--st-mono);
+}
+
+/* ── B. 图鉴迷你样张（首页格子里那一小块） ─────────────────── */
+
+.specimen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  padding: 16px;
+  background: var(--background, #fff);
+  color: var(--foreground, #171a21);
+  border: 1px solid var(--border, var(--hairline, rgba(0, 0, 0, 0.1)));
+  border-radius: var(--radius, 0.75rem);
+  font-family: var(--st-body, inherit);
+}
+
+.sp-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--st-mono, ui-monospace, monospace);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft, #7c7a72);
+}
+
+.sp-title {
+  font-family: var(--st-display, inherit);
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: var(--st-display-weight, 500);
+  letter-spacing: var(--st-display-spacing, -0.02em);
+  line-height: 1.14;
+}
+
+.sp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sp-chip {
+  font-family: var(--st-mono, ui-monospace, monospace);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  padding: 2.5px 8px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  border-radius: 999px;
+  color: var(--ink-soft, inherit);
+}
+
+.sp-cta {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 500;
+  padding: 4px 11px;
+  background: var(--primary, #171a21);
+  color: var(--primary-foreground, #fff);
+  border-radius: 999px;
+}
+
+/* ── C. 各款签名手法 ─────────────────────────────────────────── */
+
+/* ── 01 瑞士国际主义 ────────────────────────────────────────── */
+.st-swiss .rounded-full {
+  border-radius: 0;
+}
+.st-swiss .rounded-xl,
+.st-swiss .rounded-lg {
+  border-radius: 0;
+  box-shadow: none;
+}
+.st-swiss .display {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.st-swiss .emph {
+  color: var(--signal);
+}
+.st-swiss .grid-paper {
+  background-size: 80px 80px;
+}
+.st-swiss .specimen {
+  border-width: 1.5px;
+}
+.st-swiss .sp-chip,
+.st-swiss .sp-cta {
+  border-radius: 0;
+}
+/* 瑞士款的小签名：左上角一枚红方块 */
+.st-swiss section#top::before {
+  content: "";
+  position: absolute;
+  top: 88px;
+  left: max(20px, calc((100% - 1360px) / 2));
+  width: 10px;
+  height: 10px;
+  background: var(--signal);
+  z-index: 1;
+}
+
+/* ── 02 编辑 / 杂志 ──────────────────────────────────────────── */
+.st-editorial .display {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.06;
+}
+.st-editorial .emph {
+  font-family: var(--st-display);
+  font-style: italic;
+  color: var(--signal);
+  letter-spacing: 0;
+}
+.st-editorial .rounded-xl {
+  border-radius: 2px;
+}
+/* 杂志语法：首字下沉 + 双栏（宽屏才开栏，窄屏单栏照常读） */
+@media (min-width: 640px) {
+  .st-editorial #about .prose-note {
+    columns: 2;
+    column-gap: 2.25rem;
+    column-rule: 1px solid var(--hairline);
+  }
+}
+.st-editorial #about .prose-note p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--st-display);
+  font-size: 3.1em;
+  line-height: 0.86;
+  padding: 4px 10px 0 0;
+  color: var(--signal);
+}
+.st-editorial .specimen {
+  border-color: var(--border);
+}
+
+/* ── 03 新粗野主义 ───────────────────────────────────────────── */
+.st-neo-brutalism .rounded-full {
+  border-radius: 0;
+  border: 2.5px solid #111;
+  box-shadow: 4px 4px 0 0 #111;
+}
+.st-neo-brutalism .rounded-xl {
+  border-radius: 0;
+  border: 2.5px solid #111;
+  box-shadow: 7px 7px 0 0 #111;
+}
+.st-neo-brutalism .rounded-lg {
+  border-radius: 0;
+  border: 2.5px solid #111;
+  box-shadow: 5px 5px 0 0 #111;
+}
+.st-neo-brutalism .display {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.st-neo-brutalism .emph {
+  display: inline-block;
+  transform: rotate(-1.5deg);
+  background: #ffe94a;
+  padding: 0 0.14em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.st-neo-brutalism .grid-paper {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(17, 17, 17, 0.06) 0 2px,
+    transparent 2px 22px
+  );
+}
+.st-neo-brutalism .sp-chip,
+.st-neo-brutalism .sp-cta {
+  border-radius: 0;
+  box-shadow: 2.5px 2.5px 0 0 #111;
+}
+.st-neo-brutalism .sp-cta {
+  border: 2px solid #111;
+}
+
+/* ── 04 产品级克制（默认版本身，无签名块） ─────────────────── */
+
+/* ── 05 包豪斯 ───────────────────────────────────────────────── */
+.st-bauhaus .rounded-full {
+  border-radius: 0;
+}
+.st-bauhaus .rounded-xl,
+.st-bauhaus .rounded-lg {
+  border-radius: 0;
+  box-shadow: none;
+}
+.st-bauhaus .display {
+  letter-spacing: 0;
+}
+.st-bauhaus .emph {
+  display: inline-block;
+  background: #e8b53c;
+  color: #17130e;
+  padding: 0 0.16em;
+}
+/* 原色几何：一枚黄圆 + 一枚红色半圆，钉在首屏右上 */
+.st-bauhaus section#top::before {
+  content: "";
+  position: absolute;
+  right: 7%;
+  top: 16%;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #e8b53c;
+  pointer-events: none;
+}
+.st-bauhaus section#top::after {
+  content: "";
+  position: absolute;
+  right: 14%;
+  top: 34%;
+  width: 92px;
+  height: 46px;
+  border-radius: 0 0 92px 92px;
+  background: #d8442e;
+  pointer-events: none;
+}
+.st-bauhaus .sp-chip,
+.st-bauhaus .sp-cta {
+  border-radius: 0;
+}
+.st-bauhaus .specimen::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d8442e;
+}
+
+/* ── 06 孟菲斯 ───────────────────────────────────────────────── */
+.st-memphis .display {
+  font-weight: 800;
+}
+.st-memphis .emph {
+  display: inline-block;
+  transform: rotate(-4deg);
+  color: var(--primary);
+  text-shadow: 3px 3px 0 #ffe94a;
+}
+.st-memphis .rounded-xl {
+  border: 2px solid #1e1616;
+  box-shadow: 5px 5px 0 0 #ff6b81;
+}
+.st-memphis .rounded-lg {
+  border: 2px solid #1e1616;
+  box-shadow: 3.5px 3.5px 0 0 #22c3c3;
+}
+.st-memphis .sp-cta {
+  background: #6c5ce7;
+  transform: rotate(-2deg);
+  box-shadow: 2.5px 2.5px 0 0 #ffe94a;
+}
+/* 波浪线 + 圆点纸屑 */
+.st-memphis .specimen::before {
+  content: "";
+  position: absolute;
+  inset: 6px 6px auto;
+  height: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='12'%3E%3Cpath d='M0 6 Q7 0 14 6 T28 6 T42 6 T56 6' fill='none' stroke='%236c5ce7' stroke-width='2.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  opacity: 0.85;
+}
+.st-memphis .specimen::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 52px;
+  height: 34px;
+  background-image: radial-gradient(#ff6b81 2.5px, transparent 2.6px),
+    radial-gradient(#22c3c3 2.5px, transparent 2.6px);
+  background-size: 18px 18px, 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* ── 07 玻璃拟态 ─────────────────────────────────────────────── */
+.st-glassmorphism.st-page,
+.st-glassmorphism .specimen {
+  background: linear-gradient(135deg, #7f7ff0 0%, #9d7bea 32%, #e17fb4 66%, #f2a48f 100%);
+}
+.st-glassmorphism.st-page {
+  background-attachment: fixed;
+}
+.st-glassmorphism .rounded-xl,
+.st-glassmorphism .rounded-lg {
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  background: var(--card);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 30px rgba(23, 18, 51, 0.18);
+}
+.st-glassmorphism .display {
+  font-weight: 600;
+}
+.st-glassmorphism .emph {
+  color: #4a2bd8;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.st-glassmorphism .grid-paper {
+  opacity: 0.4;
+}
+
+/* ── 08 极光 ─────────────────────────────────────────────────── */
+.st-aurora.st-page {
+  position: relative;
+}
+.st-aurora.st-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 38% at 16% 6%, rgba(124, 58, 237, 0.5), transparent 70%),
+    radial-gradient(40% 34% at 86% 16%, rgba(34, 224, 255, 0.3), transparent 70%),
+    radial-gradient(48% 42% at 55% 88%, rgba(236, 72, 153, 0.26), transparent 72%);
+  filter: blur(38px);
+}
+.st-aurora .display {
+  text-shadow:
+    0 0 26px rgba(139, 92, 246, 0.45),
+    0 0 64px rgba(34, 224, 255, 0.18);
+}
+.st-aurora .emph {
+  background: linear-gradient(90deg, #8b5cf6, #22e0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.st-aurora .grid-paper {
+  opacity: 0.3;
+}
+.st-aurora .specimen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 60% at 20% 15%, rgba(124, 58, 237, 0.55), transparent 70%),
+    radial-gradient(55% 55% at 90% 85%, rgba(34, 224, 255, 0.4), transparent 70%);
+  filter: blur(14px);
+  z-index: 0;
+}
+.st-aurora .specimen > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 09 新拟态 ───────────────────────────────────────────────── */
+.st-neomorphism .rounded-xl,
+.st-neomorphism .rounded-lg,
+.st-neomorphism .rounded-full {
+  border-color: transparent;
+  background: var(--card);
+  box-shadow:
+    8px 8px 18px #c9cfda,
+    -8px -8px 18px #ffffff;
+}
+.st-neomorphism .display {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #4a5568;
+}
+.st-neomorphism .emph {
+  color: var(--signal);
+}
+.st-neomorphism .grid-paper {
+  opacity: 0.4;
+}
+/* 按钮做成「凸起可按」的样子 */
+.st-neomorphism a.bg-primary {
+  color: #4a5568;
+}
+.st-neomorphism .specimen {
+  box-shadow:
+    8px 8px 18px #c9cfda,
+    -8px -8px 18px #ffffff;
+  border-color: transparent;
+}
+.st-neomorphism .sp-cta {
+  box-shadow:
+    4px 4px 10px #c9cfda,
+    -4px -4px 10px #ffffff;
+  color: #4a5568;
+}
+
+/* ── 10 终端 ─────────────────────────────────────────────────── */
+.st-terminal .display {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.st-terminal .emph {
+  color: var(--signal);
+}
+.st-terminal .eyebrow {
+  color: var(--signal);
+  opacity: 0.85;
+}
+.st-terminal.st-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.26) 0 1px,
+    transparent 1px 3px
+  );
+  opacity: 0.55;
+  z-index: 80;
+}
+.st-terminal .rounded-xl {
+  box-shadow: 0 0 0 1px #30363d, 0 0 24px rgba(63, 185, 80, 0.07);
+}
+.st-terminal .specimen {
+  box-shadow: inset 0 0 22px rgba(63, 185, 80, 0.08);
+}
+.st-terminal .specimen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.3) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+}
+.st-terminal .sp-title {
+  font-size: clamp(12px, 1.2vw, 15px);
+}
+
+/* ── 11 蓝图 ─────────────────────────────────────────────────── */
+.st-blueprint .grid-paper {
+  background-size: 22px 22px;
+}
+.st-blueprint .display {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.st-blueprint .emph {
+  color: var(--signal);
+}
+/* 施工图边框：虚线内框 + 四角刻度 */
+.st-blueprint section#top::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed rgba(219, 231, 255, 0.35);
+  pointer-events: none;
+}
+.st-blueprint .rounded-xl {
+  border-radius: 0;
+  box-shadow: none;
+}
+.st-blueprint .sp-cta {
+  border-radius: 0;
+}
+.st-blueprint .specimen::after {
+  content: "SCALE 1:2 · REV A";
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-family: var(--st-mono, monospace);
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  color: rgba(219, 231, 255, 0.65);
+}
+.st-blueprint .specimen::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(219, 231, 255, 0.3);
+  pointer-events: none;
+}
+
+/* ── 12 孔版 ─────────────────────────────────────────────────── */
+.st-risograph .display {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  /* 双色错位：蓝字坠一层红影 */
+  text-shadow: 3px 3px 0 rgba(209, 69, 59, 0.5);
+}
+.st-risograph .emph {
+  color: var(--signal);
+  text-shadow: none;
+}
+.st-risograph .rounded-xl {
+  box-shadow: 5px 5px 0 0 rgba(209, 69, 59, 0.35);
+}
+.st-risograph .rounded-lg {
+  box-shadow: 3px 3px 0 0 rgba(31, 79, 168, 0.3);
+}
+/* 颗粒噪点盖全页 */
+.st-risograph.st-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 80;
+}
+.st-risograph .specimen::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 26px;
+  background: #d1453b;
+  transform: translate(3px, 3px);
+  z-index: 0;
+}
+.st-risograph .sp-row {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 13 生成式 ───────────────────────────────────────────────── */
+.st-generative .grid-paper {
+  background-size: 48px 48px;
+}
+.st-generative .emph {
+  color: var(--signal);
+}
+/* 签名：一条由规则画出的曲线，横在首屏底边 */
+.st-generative section#top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='64' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q 175 12 350 40 T 700 26 T 1050 44 T 1400 20' fill='none' stroke='%232e6f5e' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M0 54 Q 175 26 350 50 T 700 38 T 1050 52 T 1400 32' fill='none' stroke='%232e6f5e' stroke-opacity='0.16' stroke-width='1.5'/%3E%3Ccircle cx='700' cy='26' r='4' fill='%232e6f5e'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+.st-generative .specimen::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='18' preserveAspectRatio='none'%3E%3Cpath d='M0 13 Q 55 3 110 11 T 220 5' fill='none' stroke='%232e6f5e' stroke-opacity='0.5' stroke-width='1.5'/%3E%3Ccircle cx='110' cy='11' r='2.5' fill='%232e6f5e'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+
+/* ── 14 装饰艺术 ─────────────────────────────────────────────── */
+.st-art-deco .display {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+}
+.st-art-deco .eyebrow {
+  letter-spacing: 0.24em;
+}
+.st-art-deco .emph {
+  color: #f3d9a0;
+}
+.st-art-deco .rounded-xl,
+.st-art-deco .rounded-lg {
+  border-radius: 0;
+  box-shadow: none;
+}
+/* 金色双线内框，装饰艺术的「成套边框」 */
+.st-art-deco section#top::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(232, 195, 122, 0.4);
+  outline: 1px solid rgba(232, 195, 122, 0.18);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+.st-art-deco .specimen {
+  background: #143029;
+  border: 1px solid rgba(232, 195, 122, 0.5);
+  outline: 1px solid rgba(232, 195, 122, 0.2);
+  outline-offset: 3px;
+}
+.st-art-deco .sp-title {
+  letter-spacing: 0.06em;
+}
+.st-art-deco .sp-cta {
+  border-radius: 0;
+}
+
+/* ── 15 原子时代 ─────────────────────────────────────────────── */
+.st-atomic-age .display {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.st-atomic-age .emph {
+  color: var(--primary);
+}
+/* 轨道环：一大一小两圈同心圆 */
+.st-atomic-age section#top::before {
+  content: "";
+  position: absolute;
+  right: 6%;
+  top: 14%;
+  width: 150px;
+  height: 150px;
+  border: 2.5px solid rgba(201, 106, 46, 0.5);
+  border-radius: 50%;
+  box-shadow: 0 0 0 16px rgba(42, 111, 119, 0.14);
+  pointer-events: none;
+}
+.st-atomic-age section#top::after {
+  content: "";
+  position: absolute;
+  right: 15%;
+  top: 30%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--signal);
+  pointer-events: none;
+}
+.st-atomic-age .specimen::before {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(201, 106, 46, 0.55);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(42, 111, 119, 0.18);
+}
+
+/* ── 16 千禧复古 ─────────────────────────────────────────────── */
+.st-vaporwave .display {
+  background: linear-gradient(
+    180deg,
+    #fdfdff 10%,
+    #c7d2ff 38%,
+    #8f9bff 52%,
+    #4d3fd6 70%,
+    #2b2a8f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+.st-vaporwave .emph {
+  display: inline-block;
+  background: linear-gradient(180deg, #ffb4d9 8%, #ff5fa8 55%, #c2337f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 95, 168, 0.45));
+}
+/* 网格地面：压扁、透视、霓虹双色 */
+.st-vaporwave .grid-paper {
+  background-image: linear-gradient(rgba(255, 95, 168, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 224, 255, 0.4) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(420px) rotateX(58deg) scale(1.7);
+  transform-origin: 50% 100%;
+  opacity: 0.5;
+  mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 95%);
+}
+.st-vaporwave .rounded-xl {
+  box-shadow: 0 0 22px rgba(255, 95, 168, 0.14);
+}
+.st-vaporwave .specimen {
+  background: #150a2e;
+}
+.st-vaporwave .specimen::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 22px;
+  background-image: linear-gradient(rgba(255, 95, 168, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 224, 255, 0.45) 1px, transparent 1px);
+  background-size: 12px 12px;
+  transform: perspective(140px) rotateX(55deg);
+  transform-origin: 50% 100%;
+}
+
+/* ── 17 原始粗野主义网页 ─────────────────────────────────────── */
+.st-brutalist-web .display {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+.st-brutalist-web .emph {
+  color: #0000ee;
+}
+.st-brutalist-web .grid-paper {
+  display: none;
+}
+.st-brutalist-web .rounded-xl,
+.st-brutalist-web .rounded-lg {
+  border-radius: 0;
+  box-shadow: none;
+  border: 1px solid #999;
+}
+.st-brutalist-web .rounded-full {
+  border-radius: 0;
+  box-shadow: none;
+}
+/* 内联导航走 90 年代链接语法；作品卡是「表格」，不当链接刷蓝 */
+.st-brutalist-web nav a,
+.st-brutalist-web .link-underline {
+  color: #0000ee;
+  text-decoration: underline;
+}
+.st-brutalist-web nav a:hover,
+.st-brutalist-web .link-underline:hover {
+  color: #551a8b;
+}
+.st-brutalist-web a.lift {
+  color: #000;
+  text-decoration: none;
+}
+.st-brutalist-web a.bg-primary {
+  background: #fff;
+  color: #0000ee;
+  border: 1px solid #999;
+  text-decoration: underline;
+}
+.st-brutalist-web .grid > .rounded-xl,
+.st-brutalist-web section .bg-card {
+  background: #fff;
+}
+/* 页顶一行经典的「Best viewed in」 */
+.st-brutalist-web main::before {
+  content: "★ Best viewed in 800×600 ★";
+  display: block;
+  text-align: center;
+  font-family: var(--st-mono);
+  font-size: 11px;
+  background: #ffffcc;
+  border-bottom: 1px solid #999;
+  padding: 3px 0;
+}
+.st-brutalist-web .specimen::after {
+  content: "Last update: 2003-04-12";
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-family: var(--st-mono);
+  font-size: 7.5px;
+  color: #555;
+}
+
+/* ── 18 扁平化 ───────────────────────────────────────────────── */
+.st-flat-design .rounded-xl,
+.st-flat-design .rounded-lg,
+.st-flat-design .rounded-full {
+  box-shadow: none;
+}
+.st-flat-design .rounded-full {
+  border-radius: 2px;
+}
+.st-flat-design .display {
+  font-weight: 700;
+}
+.st-flat-design .emph {
+  color: #d93a2b;
+}
+.st-flat-design .grid-paper {
+  opacity: 0.35;
+}
+.st-flat-design .specimen::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 38%;
+  height: 8px;
+  background: #1b5e9c;
+}
+
+/* ── 19 Material You ─────────────────────────────────────────── */
+.st-material-you .rounded-xl {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 6px 20px rgba(103, 80, 164, 0.14);
+}
+.st-material-you .rounded-lg {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.st-material-you .display {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.st-material-you .emph {
+  color: var(--primary);
+}
+/* FAB：一枚悬浮的操作钮，钉在首屏右下 */
+.st-material-you section#top::after {
+  content: "＋";
+  position: absolute;
+  right: 6%;
+  bottom: 12%;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: #6750a4;
+  color: #fff;
+  font-size: 26px;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(103, 80, 164, 0.4);
+  pointer-events: none;
+}
+.st-material-you .sp-cta {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(103, 80, 164, 0.35);
+}
+.st-material-you .specimen {
+  border-radius: 16px;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(103, 80, 164, 0.14);
+}
+
+/* ── 20 液态玻璃 ─────────────────────────────────────────────── */
+.st-liquid-glass.st-page,
+.st-liquid-glass .specimen {
+  background:
+    radial-gradient(60% 50% at 20% 8%, #1b2a6b 0%, transparent 60%),
+    radial-gradient(52% 46% at 86% 18%, #5b2a86 0%, transparent 62%),
+    radial-gradient(56% 50% at 50% 96%, #0b3a5e 0%, transparent 66%),
+    #0a0f24;
+}
+.st-liquid-glass.st-page {
+  background-attachment: fixed;
+}
+.st-liquid-glass .rounded-xl,
+.st-liquid-glass .rounded-lg {
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+    0 16px 44px rgba(2, 6, 30, 0.5);
+}
+.st-liquid-glass .emph {
+  background: linear-gradient(90deg, #7ef0ff, #b8a6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.st-liquid-glass .grid-paper {
+  opacity: 0.25;
+}
+
+/* ── 21 黏土 3D ──────────────────────────────────────────────── */
+.st-claymorphism .rounded-xl {
+  border-color: transparent;
+  box-shadow:
+    0 14px 28px rgba(93, 76, 140, 0.16),
+    inset 0 10px 14px rgba(255, 255, 255, 0.9),
+    inset 0 -10px 14px rgba(124, 108, 240, 0.1);
+}
+.st-claymorphism .rounded-lg {
+  border-color: transparent;
+  box-shadow:
+    0 8px 18px rgba(93, 76, 140, 0.14),
+    inset 0 6px 10px rgba(255, 255, 255, 0.85);
+}
+.st-claymorphism .display {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.st-claymorphism .emph {
+  color: var(--primary);
+}
+/* CTA 做成可按压的黏土块 */
+.st-claymorphism a.bg-primary {
+  background: linear-gradient(145deg, #8f7ff5, #6f5ce8);
+  box-shadow: 0 8px 0 0 #d9d2f2, 0 16px 30px rgba(93, 76, 140, 0.25);
+}
+.st-claymorphism .sp-cta {
+  background: linear-gradient(145deg, #8f7ff5, #6f5ce8);
+  box-shadow: 0 4px 0 0 #d9d2f2;
+}
+.st-claymorphism .specimen {
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(93, 76, 140, 0.14);
+}
+.st-claymorphism .specimen::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ff8fb1, #f76f97);
+  box-shadow: 0 5px 0 0 #e9c2d4;
+}
+
+/* ── 22 便当盒 ───────────────────────────────────────────────── */
+.st-bento-grid .display {
+  letter-spacing: -0.03em;
+}
+.st-bento-grid .emph {
+  color: #0e9f6e;
+}
+/* 拼贴感：作品网格的三张卡各染一种淡色，像一格一格便当 */
+.st-bento-grid #work .mt-8 .grid > :nth-child(3n + 1) .rounded-xl {
+  background: #e8eefc;
+}
+.st-bento-grid #work .mt-8 .grid > :nth-child(3n + 2) .rounded-xl {
+  background: #fdeee8;
+}
+.st-bento-grid #work .mt-8 .grid > :nth-child(3n + 3) .rounded-xl {
+  background: #e9f5ee;
+}
+.st-bento-grid #work .mt-8 > * > .rounded-xl {
+  background: #f3eefc;
+}
+.st-bento-grid .specimen {
+  border-radius: 14px;
+}
+.st-bento-grid .sp-cta {
+  border-radius: 10px;
+}
+
+/* ── 23 侘寂 ─────────────────────────────────────────────────── */
+.st-wabi-sabi .display {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.22;
+}
+.st-wabi-sabi .emph {
+  color: var(--signal);
+}
+/* 卡片退场：只剩纸面与发丝线 */
+.st-wabi-sabi .rounded-xl,
+.st-wabi-sabi .rounded-lg {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.st-wabi-sabi .rounded-full {
+  border-radius: 2px;
+}
+/* 留白翻倍：内容密度的取舍在这款上最直白 */
+@media (min-width: 640px) {
+  .st-wabi-sabi section > div {
+    padding-top: 9rem;
+    padding-bottom: 9rem;
+  }
+}
+/* 一枚「不完美」的墨圈：手作痕迹 */
+.st-wabi-sabi section#top::after {
+  content: "";
+  position: absolute;
+  right: 9%;
+  top: 20%;
+  width: 88px;
+  height: 88px;
+  border: 2.5px solid rgba(64, 58, 49, 0.35);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 52%;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.st-wabi-sabi .specimen {
+  border-color: transparent;
+}
+.st-wabi-sabi .specimen::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(64, 58, 49, 0.35);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 52%;
+}
+.st-wabi-sabi .sp-cta {
+  border-radius: 2px;
+}
+
+/* ══ 第三批 · 2026 新起来的 8 款 ══════════════════════════════ */
+
+/* ── 24 软粗野主义：粗野骨架 + 圆角 + 暴露网格 ─────────────── */
+.st-soft-brutalism .rounded-xl {
+  border: 2px solid #14171e;
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 0 #14171e;
+}
+.st-soft-brutalism .rounded-lg {
+  border: 2px solid #14171e;
+  box-shadow: 4px 4px 0 0 #14171e;
+}
+.st-soft-brutalism .display {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.st-soft-brutalism .emph {
+  display: inline-block;
+  background: #ffe94a;
+  border: 2px solid #14171e;
+  border-radius: 8px;
+  padding: 0 0.16em;
+}
+/* 暴露的网格：26px 粗一档的线 */
+.st-soft-brutalism .grid-paper {
+  background-image: linear-gradient(to right, rgba(20, 23, 30, 0.12) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(20, 23, 30, 0.12) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+/* 紫色圆角块 + 黄色 CTA */
+.st-soft-brutalism section#top::before {
+  content: "";
+  position: absolute;
+  right: 7%;
+  top: 16%;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #14171e;
+  border-radius: 12px;
+  background: #6c5ce7;
+  pointer-events: none;
+}
+.st-soft-brutalism a.bg-primary {
+  background: #ffe94a;
+  color: #14171e;
+  border: 2px solid #14171e;
+  box-shadow: 5px 5px 0 0 #14171e;
+}
+.st-soft-brutalism .sp-cta {
+  background: #ffe94a;
+  color: #14171e;
+  border: 2px solid #14171e;
+  box-shadow: 3px 3px 0 0 #14171e;
+}
+.st-soft-brutalism .sp-chip {
+  border: 2px solid #14171e;
+}
+
+/* ── 25 拨号上网风：酸绿 + 热粉 + 像素字 + 计数器 ──────────── */
+.st-dial-up .display {
+  color: #ff2bd6;
+  text-shadow: 3px 3px 0 #22ff88;
+  letter-spacing: 0;
+}
+.st-dial-up .emph {
+  color: #ff2bd6;
+  text-shadow: 2px 2px 0 #22ff88;
+}
+.st-dial-up .eyebrow {
+  color: rgba(34, 255, 136, 0.75);
+}
+/* 星点底纹 */
+.st-dial-up.st-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(#fff 1px, transparent 1.4px),
+    radial-gradient(#ff2bd6 1px, transparent 1.4px);
+  background-size: 26px 26px, 44px 44px;
+  background-position: 0 0, 11px 13px;
+  opacity: 0.28;
+  z-index: 70;
+}
+.st-dial-up .rounded-xl {
+  box-shadow: 0 0 0 1px rgba(34, 255, 136, 0.35);
+}
+/* 访问计数器：钉在首屏右下 */
+.st-dial-up section#top::after {
+  content: "visitors: 00042";
+  position: absolute;
+  right: 5%;
+  bottom: 10%;
+  font-family: var(--st-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #ffe94a;
+  border: 1px solid #ffe94a;
+  padding: 2px 8px;
+  pointer-events: none;
+}
+.st-dial-up .specimen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#fff 1px, transparent 1.4px),
+    radial-gradient(#ff2bd6 1px, transparent 1.4px);
+  background-size: 22px 22px, 40px 40px;
+  background-position: 0 0, 9px 11px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.st-dial-up .specimen > * {
+  position: relative;
+  z-index: 1;
+}
+.st-dial-up .sp-title {
+  font-size: clamp(11px, 1.1vw, 14px);
+  color: #ff2bd6;
+  text-shadow: 2px 2px 0 #22ff88;
+}
+.st-dial-up .sp-cta {
+  background: #22ff88;
+  color: #0b0b0b;
+  border-radius: 0;
+}
+
+/* ── 26 拼贴 / 混合媒介：纸片 + 胶带 + 半调网点 ────────────── */
+.st-collage .display {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.st-collage .emph {
+  display: inline-block;
+  transform: rotate(-2deg);
+  color: var(--primary);
+}
+.st-collage .rounded-xl {
+  border: 1px solid rgba(20, 23, 30, 0.3);
+  box-shadow: 3px 3px 0 0 rgba(20, 23, 30, 0.2);
+}
+/* 封面像贴上去的照片：轻轻歪一点 */
+.st-collage .rounded-xl svg {
+  transform: rotate(-1.1deg) scale(1.02);
+}
+/* 胶带两截 + 半调网点一撮 */
+.st-collage section#top::before {
+  content: "";
+  position: absolute;
+  left: 38%;
+  top: 60px;
+  width: 84px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(20, 23, 30, 0.12);
+  transform: rotate(-18deg);
+  z-index: 1;
+  pointer-events: none;
+}
+.st-collage section#top::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 12%;
+  width: 58px;
+  height: 58px;
+  background-image: radial-gradient(#d1453b 1.6px, transparent 1.7px);
+  background-size: 6px 6px;
+  pointer-events: none;
+}
+.st-collage .specimen {
+  background: #efe9dc;
+}
+.st-collage .specimen::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 44px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(20, 23, 30, 0.12);
+  transform: rotate(14deg);
+}
+.st-collage .specimen::before {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  width: 34px;
+  height: 34px;
+  background-image: radial-gradient(#d1453b 1.4px, transparent 1.5px);
+  background-size: 5px 5px;
+}
+
+/* ── 27 极繁主义：红底 + 撞色圆 + 斜纹叠底 ─────────────────── */
+.st-maximalism.st-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1) 0 12px,
+    transparent 12px 26px
+  );
+  z-index: 0;
+}
+.st-maximalism .display {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  text-shadow: 4px 4px 0 #14171e;
+}
+.st-maximalism .emph {
+  display: inline-block;
+  background: #ffe94a;
+  color: #14171e;
+  padding: 0 0.18em;
+  transform: rotate(-1.5deg);
+  text-shadow: none;
+}
+.st-maximalism .rounded-xl {
+  border: 2px solid #14171e;
+  box-shadow: 6px 6px 0 0 #ffe94a;
+}
+/* 撞色大圆：黄圆 + 紫（difference 叠绿圆用盒影近似） */
+.st-maximalism section#top::before {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: 10%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #ffe94a;
+  pointer-events: none;
+}
+.st-maximalism section#top::after {
+  content: "";
+  position: absolute;
+  left: 34%;
+  bottom: -40px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #6c5ce7;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.st-maximalism .specimen {
+  background: #ff4d3d;
+  border: 2px solid #14171e;
+}
+.st-maximalism .specimen::after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  top: -14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffe94a;
+}
+.st-maximalism .sp-title {
+  color: #fff;
+  text-shadow: 3px 3px 0 #14171e;
+}
+.st-maximalism .sp-cta {
+  background: #ffe94a;
+  color: #14171e;
+  box-shadow: 2.5px 2.5px 0 0 #14171e;
+}
+.st-maximalism .specimen > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 28 颗粒渐变：暖色渐变 + 抖动噪点（比极光「算出来」） ──── */
+.st-grainy-gradients.st-page {
+  position: relative;
+}
+.st-grainy-gradients.st-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(44% 40% at 16% 10%, rgba(255, 122, 69, 0.42), transparent 70%),
+    radial-gradient(42% 38% at 82% 22%, rgba(177, 75, 245, 0.4), transparent 70%),
+    radial-gradient(46% 42% at 55% 88%, rgba(55, 208, 214, 0.32), transparent 72%);
+  filter: blur(30px);
+}
+/* 抖动噪点盖全页：颗粒是签名，不是装饰 */
+.st-grainy-gradients.st-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='6' height='6' filter='url(%23d)'/%3E%3C/svg%3E");
+  z-index: 70;
+}
+.st-grainy-gradients .display {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+.st-grainy-gradients .emph {
+  background: linear-gradient(90deg, #ff7a45, #b14bf5 55%, #37d0d6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.st-grainy-gradients .grid-paper {
+  opacity: 0.25;
+}
+.st-grainy-gradients .specimen {
+  background: #10101a;
+}
+.st-grainy-gradients .specimen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 122, 69, 0.75), rgba(177, 75, 245, 0.75) 50%, rgba(55, 208, 214, 0.75));
+  pointer-events: none;
+  z-index: 0;
+}
+.st-grainy-gradients .specimen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='6' height='6' filter='url(%23d)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+.st-grainy-gradients .specimen > * {
+  position: relative;
+  z-index: 2;
+}
+.st-grainy-gradients .sp-title {
+  color: #fff;
+}
+
+/* ── 29 手绘插画：手抖线条 + 不规则圆角框 + 虚线底稿 ──────── */
+.st-hand-drawn .rounded-xl,
+.st-hand-drawn .rounded-lg {
+  border: 1.6px solid rgba(43, 38, 32, 0.5);
+  border-radius: 14px 10px 16px 9px / 10px 15px 9px 16px;
+  box-shadow: 2.5px 2.5px 0 0 rgba(43, 38, 32, 0.14);
+}
+.st-hand-drawn .display {
+  letter-spacing: -0.02em;
+}
+.st-hand-drawn .emph {
+  color: var(--signal);
+  text-decoration: underline wavy rgba(209, 69, 59, 0.65) 1.5px;
+  text-underline-offset: 0.18em;
+}
+/* 底稿：一条虚线手稿横在首屏底边 */
+.st-hand-drawn section#top::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 26px;
+  height: 26px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='26' preserveAspectRatio='none'%3E%3Cpath d='M4 18c40-9 90 5 140-3s110 6 170-4 130 5 190-3 140 6 210-4 150 5 230-2' fill='none' stroke='%238a7a63' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='8 6'/%3E%3Ccircle cx='1150' cy='12' r='8' stroke='%23d1453b' stroke-width='1.8' fill='none'/%3E%3Cpath d='M1146 12l4 4 7-9' stroke='%23d1453b' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+.st-hand-drawn .specimen::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='14' preserveAspectRatio='none'%3E%3Cpath d='M2 10c20-5 45 3 70-2s55 3 85-2 45 2 61-1' fill='none' stroke='%238a7a63' stroke-width='1.4' stroke-dasharray='6 4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+
+/* ── 30 动态排版：偏移叠影 + 慢速漂移（0 JS） ──────────────── */
+.st-kinetic-typography .display {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  text-shadow:
+    -0.055em -0.045em 0 rgba(255, 77, 61, 0.85),
+    0.055em 0.045em 0 rgba(34, 224, 255, 0.8);
+}
+.st-kinetic-typography .emph {
+  position: relative;
+  display: inline-block;
+  color: #ff4d3d;
+  text-shadow:
+    0.05em 0.04em 0 rgba(34, 224, 255, 0.85);
+  animation: st-kinetic-drift 5.5s ease-in-out infinite;
+}
+@keyframes st-kinetic-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0.045em, -0.03em);
+  }
+}
+/* 底部一排拖尾短杠 */
+.st-kinetic-typography section#top::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: 240px;
+  height: 3px;
+  transform: translateX(-50%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    #fff 0 26px,
+    transparent 26px 32px
+  );
+  opacity: 0.5;
+  pointer-events: none;
+}
+.st-kinetic-typography .specimen::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ff4d3d 0 14px,
+    transparent 14px 19px,
+    #22e0ff 19px 26px,
+    transparent 26px 31px
+  );
+  opacity: 0.6;
+}
+
+/* ── 31 空间层次：透视平面 + 深投景深 ──────────────────────── */
+.st-spatial-depth .rounded-xl {
+  box-shadow:
+    0 14px 30px -18px rgba(26, 31, 43, 0.4),
+    0 36px 70px -36px rgba(26, 31, 43, 0.32);
+}
+.st-spatial-depth .rounded-lg {
+  box-shadow: 0 10px 24px -16px rgba(26, 31, 43, 0.35);
+}
+/* 一块倾斜的透视平面浮在首屏右上，translateZ 的错觉靠两层阴影 */
+.st-spatial-depth section#top::before {
+  content: "";
+  position: absolute;
+  right: 6%;
+  top: 14%;
+  width: 190px;
+  height: 110px;
+  border: 1.5px solid rgba(26, 31, 43, 0.28);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 14px 30px -18px rgba(26, 31, 43, 0.4),
+    0 40px 80px -40px rgba(26, 31, 43, 0.3);
+  transform: perspective(700px) rotateX(56deg) rotateZ(-24deg);
+  pointer-events: none;
+}
+.st-spatial-depth section#top::after {
+  content: "Layer 03 / depth";
+  position: absolute;
+  left: max(20px, 4%);
+  bottom: 30px;
+  font-family: var(--st-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(26, 31, 43, 0.5);
+  pointer-events: none;
+}
+.st-spatial-depth .specimen {
+  background: #eef1f6;
+}
+.st-spatial-depth .specimen::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 62px;
+  height: 36px;
+  border: 1.5px solid rgba(26, 31, 43, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 10px 22px -14px rgba(26, 31, 43, 0.4),
+    6px 6px 0 -1px rgba(108, 92, 231, 0.35);
+  transform: perspective(300px) rotateX(50deg) rotateZ(-18deg);
+}
+.st-spatial-depth .sp-cap,
+.st-spatial-depth .sp-cta {
+  border-radius: 6px;
+}
